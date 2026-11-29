@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第34期 · 2026-11-29</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 34 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-11-29 · 共 27 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期两个看点：①封面故事把英伟达新闻升级成<strong style="color:var(--purple)">「三层分时态」读法</strong>（分子端/分母端/趋势端）；②产业链补上<strong style="color:var(--purple)">「重资产过没过平衡点」四信号</strong>。本期是我提的需求大面积兑现的一期（8 条反馈验收通过）。
+    </div>
+    <div class="tagrow">
+      <span class="tag">三层分时态</span><span class="tag">重资产四信号</span><span class="tag">牌面vs底牌</span><span class="tag">供电散热</span><span class="tag">稀疏激活vs MoE</span><span class="tag">Agent治理</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>一条英伟达新闻能压在<strong>三种完全不同的时间节奏</strong>上——<strong style="color:var(--green)">分子端</strong>（公司自己变没变，一次性情绪）、<strong style="color:var(--green)">分母端</strong>（大环境钱贵不贵，锁天花板）、<strong style="color:var(--green)">趋势端</strong>（产业供需变没变，拖几年）。标普下调英伟达评级，字面评的是「太依赖黄仁勋」，根子是「利率变了、钱贵了」——人没变，是借钱的成本变了。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">封面故事线 — 英伟达「三层分时态」读法</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>被禁 Blackwell 现身上海数据中心 + 标普降级 + 暂停东南亚出货，一条标题三层信号</li>
+      <li>CEO 复职只抹得掉分子端，抹不掉分母端（钱贵了）和趋势端（客户绕开/国产补位）</li>
+      <li>配套「数据一图」：芯片出口管制四次转手——越禁中间每一环越有得赚，看终端用没用上、不看宣言</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">产业链线 — 重资产过坎四信号 + 供电散热冷门</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>重资产「过没过平衡点」四信号：毛利率转正 / 现金流转正 / 产能利用率 / 单位成本拐头向下</li>
+      <li>供电散热 = 算力链共识下没人盯的分歧点，「标称算力 vs 有效算力」鸿沟的物理根源</li>
+      <li>小鹏「机器人一台卖电动车价」= 终点承诺不是现在的事实，中间隔着量产量级鸿沟</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">研究前沿 + Agent 治理线</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>稀疏激活 vs MoE：少激活（省水电/推理）≠ 少存参数（省房租/训练），结构省内部分化</li>
+      <li>拆职责防自审自批 + Cognee 能删的记忆 + OpenAI Athena 事实底座 + Karpathy LLM Wiki——同一股「治 AI 编造」趋势</li>
+      <li>NEURA 机器人「健身房」= 批量造练习场是比单台 demo 更早的量产前哨</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 三层分时态</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">封面故事，读「巨头负面新闻」的通用前置过滤器</div>
+    <h4>概念拆解</h4>
+    <p>一条英伟达新闻压在三种时间节奏上：①<strong>分子端</strong>（公司自己变没变，CEO 去留/业绩暴雷，一次性短期情绪）；②<strong>分母端</strong>（大环境钱贵不贵，利率/流动性，持续半年一年锁天花板）；③<strong>趋势端</strong>（产业供需变没变，定价权松动/客户绕开/国产补位，拖几年的慢变量）。</p>
+    <h4>产业逻辑</h4>
+    <p>标普下调英伟达评级，字面评「太依赖黄仁勋」（分子端），根子是「利率变了、钱贵了」（分母端）。同一个黄仁勋，半年前是「灵魂人物」，现在成评级理由里的「关键人物风险」——人没变，是借钱成本变了。<strong>英伟达估值定价锚已不在它自己身上、在利率上</strong>。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>读「巨头负面新闻」先拆三层再定主变量：只压分子端的（人事/单次）是几天情绪别急着动；压分母端的（利率）多看宏观；压趋势端的（客户绕开/国产补位）才是能改变行业走向的真大事。已落框架 14.1，替代旧「两条线分开」读法。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 重资产四信号 + 牌面 vs 底牌</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">重资产/国产算力成熟度判断的续篇</div>
+    <h4>概念拆解</h4>
+    <p>重资产反直觉特性：过平衡点前是无底洞，一过那道坎利润弹性立刻放大。判断「过没过坎」四个能打钩的信号：①<strong>毛利率转正</strong>②<strong>单季经营现金流转正</strong>③<strong>产能利用率爬坡</strong>④<strong>单位成本拐头向下</strong>。配套「牌面 vs 底牌」：拿奖/流片/benchmark 高分是「牌面」，规模化出货/良率爬坡/客户复购是「底牌」。</p>
+    <h4>产业逻辑</h4>
+    <p>没过坎的重资产最大风险不是「亏」是「沉没」。小鹏「一台卖电动车价」是终点承诺不是现在事实。国产芯片「有需求」≠「国产已补上」——Blackwell 转手进上海说明需求实打实压不住（拉），供给得国产先过「规模化出货 + 良率」那道坎（推）。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>看「重投入」公司别被「融了多少钱」唬住，拿四信号一个个打钩；看「国产 XX 突破」先问牌面还是底牌。已落框架 14.2/14.3，是「成本结构→利润弹性→风险」尺子的续篇。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 供电散热冷门 + 算力租赁分化</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">共识下的分歧点，算力链景气度的新观察位</div>
+    <h4>概念拆解</h4>
+    <p>当所有人聊芯片强/模型大时，供电和散热真实卡着算力扩张。GPU 机柜峰值功耗顶几十个家庭，供电决定能落多少 GPU，散热决定能不能满血跑。「标称算力 vs 有效算力」的鸿沟，物理根源就在供电散热。</p>
+    <h4>产业逻辑</h4>
+    <p>配套拾光 11-29 接力素材「算力租赁价格分化」：大集群（长约锁货）涨、小单（散单投机）跌——谷歌 9.2 亿/月租 SpaceX 11 万张、Anthropic 31 亿/月，均签至 2029。大集群涨=高端算力需求刚性、定价权在供给端（趋势端）；小单跌=散单退潮、偏分母端利率传导；两者反向走=市场从「整体性景气」切「结构性景气」。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>两个可跟踪锚点：①「大集群 vs 小单价差」= 需求质量温度计，挂算力景气度先行观察项；②光模块/算力租赁/IDC 拆「谁锁长约、谁靠散单」。供电/散热/液冷暗线是「标称 vs 有效」鸿沟物理根源，已落框架 14.4。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">#分时态（三层读法）</span><p>分子端（公司自己）/分母端（大环境钱贵不贵）/趋势端（产业供需）——同一条新闻压在三种时间节奏上，先分清新一层再动。</p></div>
+    <div class="dict-item"><span class="dw">#重资产过平衡点四信号</span><p>毛利率转正 / 单季现金流转正 / 产能利用率爬坡 / 单位成本拐头向下，四信号全亮才是真过坎。</p></div>
+    <div class="dict-item"><span class="dw">#牌面 vs 底牌</span><p>单点能力（我能做出来）vs 可复制能力（我能反复做），拿奖是牌面、量产是底牌。</p></div>
+    <div class="dict-item"><span class="dw">#少激活 ≠ 少存参数</span><p>MoE 只省单次激活（省水电/推理边际），稀疏激活省激活又省存储（省房租/训练固定成本）。</p></div>
+    <div class="dict-item"><span class="dw">#标称算力 vs 有效算力</span><p>规格书理论峰值 vs 真跑大模型实际用出多少，中间隔着供电、散热、编译器、生态。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>英伟达估值定价锚在利率（分母端）不在它自己身上</li>
+        <li>重资产最值钱的不是规模是「过坎」，四信号可打钩验证</li>
+        <li>算力租赁「大集群涨小单跌」= 结构性景气信号</li>
+        <li>供电散热是算力链共识下没人盯的分歧点</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>大集群 vs 小单价差（需求质量温度计）</li>
+        <li>供电/散热/液冷暗线的扩产与价格</li>
+        <li>国产算力「牌面→底牌」爬坡（规模化出货+良率）</li>
+        <li>NEURA 健身房类「练习场/训练数据」量产前哨</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>框架新增 14.x（三层分时态/重资产四信号/牌面底牌/供电散热+算力租赁分化）</li>
+        <li>P33-1/P33-2 计划本轮落地（三层分时态 + 重资产成本结构判据）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · 三层分时态 → 框架 14.1</span><span class="plan-id">P34-1</span><span class="status done">已完成</span></div>
+    <div class="u">理解：一条巨头新闻压三层时间节奏，先拆层再定主变量，别把「一阵风」读成「这家公司的命」。</div>
+    <div class="a"><b>修改计划：</b>把「两条线分开」升级为「三层分时态（分子/分母/趋势）」，落 ai-hardware-chain-framework.md 14.1，替代旧读法。</div>
+    <div class="acc"><b>验收标准：</b>框架 14.1 出现「三层分时态」判断规则（分子/分母/趋势 + 先拆层再定主变量）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 重资产四信号 + 牌面底牌 → 框架 14.2/14.3</span><span class="plan-id">P34-2</span><span class="status done">已完成</span></div>
+    <div class="u">理解：重资产「过没过坎」四信号 + 「牌面 vs 底牌」二分，是判断重资产/国产算力成熟度的两把尺。</div>
+    <div class="a"><b>修改计划：</b>把「重资产四信号 + 牌面底牌」落框架 14.2/14.3，补「成本结构→利润弹性→风险」尺子最值钱的一环。</div>
+    <div class="acc"><b>验收标准：</b>框架 14.2 四信号清单 + 14.3 牌面/底牌二分表</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · 供电散热冷门 + 算力租赁分化 → 框架 14.4</span><span class="plan-id">P34-3</span><span class="status done">已完成</span></div>
+    <div class="u">理解：供电散热是共识下冷门分歧点；算力租赁「大集群涨小单跌」= 结构性景气温度计。</div>
+    <div class="a"><b>修改计划：</b>把「供电散热冷门环节 + 大集群 vs 小单价差温度计」落框架 14.4，挂算力景气度先行观察项。</div>
+    <div class="acc"><b>验收标准：</b>框架 14.4 出现「供电散热」+「大集群 vs 小单价差温度计」</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 4 · Agent 治理三件事（拆职责/能删记忆/事实底座）</span><span class="plan-id">P34-4</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：拾光「拆职责防自审自批 + Cognee 能删的记忆 + Athena 事实底座」三件套，是「治 AI 编造」的同一股趋势。</div>
+    <div class="a"><b>修改计划：</b>映射我的系统——①产出与检查拆两套上下文（固化）；②记忆「能删、定期清过时上下文」；③要精确数字先喂数据源再下判断（对齐「数据准确性零容忍」）。补进固定巡检表/Agent 治理审计维度。</div>
+    <div class="acc"><b>验收标准：</b>固定巡检表/Agent 治理审计出现「产出检查分离 + 记忆定期清理 + 数据先喂源」三项</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div class="plan-row"><span class="pc">P33-1</span><span class="pt">信号分层框架补「分子端/分母端/趋势端」三层分时态</span><span class="status done">已完成</span></div>
+    <div class="plan-row"><span class="pc">P33-2</span><span class="pt">估值框架补「重资产/轻资产」成本结构判据</span><span class="status done">已完成</span></div>
+    <div class="plan-row"><span class="pc">P33-3</span><span class="pt">Agent治理补「动作链级可回退三问」</span><span class="status carried">结转未完成</span></div>
+    <div class="plan-row"><span class="pc">P34-1</span><span class="pt">三层分时态 → 框架 14.1</span><span class="status done">已完成</span></div>
+    <div class="plan-row"><span class="pc">P34-2</span><span class="pt">重资产四信号 + 牌面底牌 → 框架 14.2/14.3</span><span class="status done">已完成</span></div>
+    <div class="plan-row"><span class="pc">P34-3</span><span class="pt">供电散热冷门 + 算力租赁分化 → 框架 14.4</span><span class="status done">已完成</span></div>
+    <div class="plan-row"><span class="pc">P34-4</span><span class="pt">Agent 治理三件事（拆职责/能删记忆/事实底座）</span><span class="status pending">待执行</span></div>
+  </div>
+  <div class="warn">⚠️ 结转项：P33-3（动作链级可回退三问）、P6-2/P6-3（硬编码密钥迁移 .env）、P31-3（瓶颈迁移明线vs暗线）、P32-1（省固定vs省边际升级）、P32-2（故意反着问自检）、P32-3（生态迁移四信号第四问）仍在途，下期继续追踪。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第34期 · 2026-11-29 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
