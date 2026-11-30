@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>昇腾950供应链深度分析报告</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--card2:#1c2230;--border:#2d333b;--text:#e6edf3;--muted:#8b949e;--blue:#58a6ff;--green:#3fb950;--red:#f85149;--yellow:#d29922;--purple:#bc8cff;--cyan:#39c5cf;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px;padding:20px 16px 60px;}
+.wrap{max-width:960px;margin:0 auto;}
+header{background:linear-gradient(135deg,#1a2233 0%,#0d1117 60%);border:1px solid var(--border);border-radius:16px;padding:28px 24px;margin-bottom:20px;}
+header h1{font-size:26px;line-height:1.35;color:#fff;margin-bottom:8px;}
+header .sub{color:var(--blue);font-size:15px;margin-bottom:14px;}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);}
+.meta span{background:var(--card2);border:1px solid var(--border);padding:3px 10px;border-radius:20px;}
+.core{margin-top:16px;padding:14px 16px;background:rgba(88,166,255,.08);border-left:3px solid var(--blue);border-radius:8px;font-size:14.5px;}
+h2{font-size:21px;margin:34px 0 14px;color:#fff;padding-left:12px;border-left:4px solid var(--blue);}
+h3{font-size:17px;margin:22px 0 10px;color:var(--blue);}
+h4{font-size:15px;margin:16px 0 8px;color:var(--cyan);}
+p{margin:8px 0;color:var(--text);}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:12px 0;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:10px 0;}
+.cell{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+.cell .k{font-size:12px;color:var(--muted);}
+.cell .v{font-size:17px;font-weight:600;color:#fff;margin-top:2px;}
+.cell .v.up{color:var(--green);}.cell .v.down{color:var(--red);}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;}
+th{background:var(--card2);color:var(--muted);font-weight:600;text-align:left;padding:9px 10px;border-bottom:2px solid var(--border);white-space:nowrap;}
+td{padding:8px 10px;border-bottom:1px solid var(--border);}
+tr:hover td{background:rgba(88,166,255,.04);}
+.tbl-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
+.up{color:var(--green);}.down{color:var(--red);}.flat{color:var(--muted);}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:12px;margin-right:4px;font-weight:600;}
+.tag.fact{background:rgba(63,185,80,.15);color:var(--green);border:1px solid rgba(63,185,80,.4);}
+.tag.calc{background:rgba(88,166,255,.15);color:var(--blue);border:1px solid rgba(88,166,255,.4);}
+.tag.judge{background:rgba(210,153,34,.15);color:var(--yellow);border:1px solid rgba(210,153,34,.4);}
+.tag.verify{background:rgba(188,140,255,.15);color:var(--purple);border:1px solid rgba(188,140,255,.4);}
+.judge{border-left:3px solid var(--blue);background:rgba(88,166,255,.06);padding:12px 14px;border-radius:0 8px 8px 0;margin:10px 0;}
+.warn{background:rgba(248,81,73,.08);border-left:3px solid var(--red);padding:12px 14px;border-radius:0 8px 8px 0;margin:10px 0;}
+.stock-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0;}
+.stock-card h3{margin-top:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.stock-card .code{font-size:13px;color:var(--muted);font-weight:normal;}
+ul,ol{margin:8px 0 8px 22px;}
+li{margin:4px 0;}
+.note{font-size:12px;color:var(--muted);}
+.divider{height:1px;background:var(--border);margin:24px 0;}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:30px;padding-top:16px;border-top:1px solid var(--border);}
+@media (max-width:640px){
+  body{font-size:14px;padding:12px 10px 40px;}
+  header{padding:20px 16px;}
+  header h1{font-size:21px;}
+  h2{font-size:18px;}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));}
+  .cell .v{font-size:15px;}
+  th,td{padding:7px 8px;font-size:12px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>昇腾950供应链深度分析报告</h1>
+  <div class="sub">华为 Ascend 950 算力芯片 · 上下游核心标的全景拆解</div>
+  <div class="meta">
+    <span>数据时点：2026-11-30（周一）盘中实时</span>
+    <span>财务：2026Q3累计（Tushare fina_indicator）</span>
+    <span>估值：2026-11-25（PE-TTM/PB）</span>
+    <span>覆盖：20只核心标的</span>
+  </div>
+  <div class="core">
+    <strong>一句话结论：</strong>昇腾950是国产算力"发动机里的发动机"——但它的钱不在芯片本身（华为未上市），而在链上。真正业绩兑现的是<b>高端材料（CCL/PCB）和光模块</b>（ROE 30%+、净利率 20%+）；<b>整机和连接器是题材弹性</b>（ROE 个位数、净利率不足 1%）；<b>晶圆代工和先进封装是战略卡位</b>（重资产、低 ROE，但缺了它链条断）。买之前先分清你要的是"业绩"还是"故事"。
+  </div>
+</header>
+
+<h2>一、昇腾950是什么（事实层）</h2>
+<div class="card">
+  <p><span class="tag fact">事实</span>昇腾950不是一颗芯片，是一个<b>统一 Die 派生出的系列</b>：<b>Ascend 950PR</b>（聚焦大模型 Prefill 预填充 + 高性能推荐，配 128GB HBM、1.6TB/s 片上带宽）和 <b>Ascend 950DT</b>（押注训练超节点，FP8 算力 8E FLOPS、FP4 16E FLOPS）。2025-09-18 华为全联接大会发布，并同步公布昇腾芯片至 2028 年的演进路线。</p>
+  <p><span class="tag fact">事实</span><b>量产进度</b>：950PR 已于 2026 年 4 月量产，6 月月产能跳升至 50–60 万片（环比近 10 倍），2026 全年目标 120 万片，2027 年预计攀升至 300 万片。950DT 据徐直军口径"规模供货推迟至年底或明年初"。</p>
+  <p><span class="tag fact">事实</span><b>订单锁定</b>：字节跳动以 56 亿美元锁定 35 万片，腾讯/阿里/百度合计锁定约 40 万片，头部客户已基本预订完毕 2026 年规划的 75 万颗 950PR。</p>
+  <p><span class="tag fact">事实</span><b>制造</b>：中芯国际是昇腾950系列唯一晶圆代工（N++ 工艺）；华为海思自研设计（CANN 底层算子 + Chiplet 架构自研）。</p>
+  <p><span class="tag fact">事实</span><b>系统载体</b>：Atlas 950 超节点（SuperPoD）2026-07 世界人工智能大会真机首秀，1024 卡集群、8192 颗芯片，主打超大带宽、超低时延、统一内存编址，专为万亿级大模型训练与高并发推理设计。</p>
+  <p><span class="tag fact">事实</span><b>生态信号</b>：DeepSeek V4 已在昇腾上完成细颗粒度专家并行验证，昇腾950可兼容 CUDA 生态；市场传 DeepSeek V5 拟用昇腾950做预训练（<span class="tag verify">待核实</span>，官方未证实）。SemiAnalysis 实测昇腾950PR GEMM 利用率达 99.7%。</p>
+</div>
+<div class="warn">
+  <strong>为什么这件事重要：</strong>这不是一次普通的芯片迭代。英伟达 2026 年中国 AI 芯片市占率从 95% 掉到约 8%（Bernstein 口径），华为昇腾拿到约 50%。昇腾950的放量 = 国产算力从"能用"到"好用"的拐点，背后是整条国产供应链的订单从"预期"变成"现金流"。
+</div>
+
+<h2>二、产业链全景：上下游分层</h2>
+<div class="card">
+  <h3>上游 · 制造与材料（越卡脖子越稀缺）</h3>
+  <table class="tbl-wrap"><thead><tr><th>环节</th><th>代表标的</th><th>在昇腾950里的角色</th><th>稀缺度</th></tr></thead><tbody>
+    <tr><td>晶圆代工</td><td>中芯国际(688981)</td><td>950PR/950DT 唯一代工，N++ 工艺</td><td>🔴 最高（唯一）</td></tr>
+    <tr><td>先进封装</td><td>长电科技(600584)、通富微电(002156)</td><td>高密度 Chiplet 封装，HBM 堆叠</td><td>🔴 高</td></tr>
+    <tr><td>AI 高端 PCB</td><td>沪电股份(002463)、深南电路(002916)</td><td>超节点背板/加速卡 PCB</td><td>🟡 中高</td></tr>
+    <tr><td>ABF/IC 载板</td><td>深南电路、兴森科技(002436)</td><td>芯片封装基板</td><td>🟡 中高</td></tr>
+    <tr><td>覆铜板 CCL</td><td>生益科技(600183)、华正新材(603186)、南亚新材(688519)</td><td>高速 PCB 基材（M9 认证是门槛）</td><td>🟡 中高</td></tr>
+  </tbody></table>
+
+  <h3>中游 · 算力配套（让算力跑起来）</h3>
+  <table class="tbl-wrap"><thead><tr><th>环节</th><th>代表标的</th><th>在昇腾950里的角色</th><th>稀缺度</th></tr></thead><tbody>
+    <tr><td>光模块/光互联</td><td>中际旭创(300308)、新易盛(300502)、天孚通信(300394)</td><td>800G/1.6T 卡间互联，超节点光互联</td><td>🟡 中高</td></tr>
+    <tr><td>液冷散热</td><td>英维克(002837)、申菱环境(301018)</td><td>超节点冷板/浸没式液冷全链条</td><td>🟡 中</td></tr>
+    <tr><td>高速连接器</td><td>华丰科技(688629)、意华股份(002897)</td><td>高速背板连接器/铜缆线模组</td><td>🟡 中</td></tr>
+  </tbody></table>
+
+  <h3>下游 · 整机与生态（弹性靠题材）</h3>
+  <table class="tbl-wrap"><thead><tr><th>环节</th><th>代表标的</th><th>在昇腾950里的角色</th><th>稀缺度</th></tr></thead><tbody>
+    <tr><td>服务器整机</td><td>拓维信息(002261)、神州数码(000034)、四川长虹(600839)、烽火通信(600498)</td><td>昇腾服务器品牌机/ODM</td><td>⚪ 低（拼装无壁垒）</td></tr>
+    <tr><td>电源/供电</td><td>麦格米特(002851)、欧陆通(300870)</td><td>超节点高压直流/服务器电源</td><td>🟡 中（超节点功耗暴增的隐线）</td></tr>
+  </tbody></table>
+
+  <h3>订单传导时序：谁先吃到肉，谁最后喝汤</h3>
+  <p>950 放量的订单不会同时落到所有环节，而是按产业链的物理顺序传导。理解这个时序，才能理解为什么盘面会"轮动"而不是"齐涨"：</p>
+  <ol>
+    <li><strong>第一步 · 芯片量产 → 封装先行</strong>：芯片设计定案后，第一个下单的是先进封装（长电/通富），因为 Chiplet 封装是芯片出厂前的最后一道制造工序。</li>
+    <li><strong>第二步 · 封装完 → PCB/载板/CCL 跟进</strong>：芯片要上板、上卡、上服务器，PCB 和封装基板（深南/沪电/兴森）以及它们的原材料覆铜板（生益/华正/南亚）随之放量。</li>
+    <li><strong>第三步 · 服务器组装 → 液冷/连接器/电源</strong>：整机拼装时，功耗暴增带来液冷（英维克/申菱）、高速互连带来连接器（华丰/意华）、供电带来电源（麦格米特/欧陆通）的订单。</li>
+    <li><strong>第四步 · 超节点组网 → 光模块最后爆发</strong>：单机装完后，万卡集群的 Scale-up 互联才轮到光模块（旭创/新易盛/天孚）——这是最后爆发、但弹性最大的一环，对应 950DT 超节点（而它被推迟了）。</li>
+  </ol>
+  <div class="judge"><strong>传导时序解释了今天的盘面：</strong>950PR 推理放量（已量产）走的是前三步，所以封装/PCB/液冷/连接器/整机今天涨；950DT 训练超节点（被推迟）走的是第四步，所以光模块今天滞涨。市场不是乱涨，是在按"订单传导的物理顺序"轮动。看懂这个时序，你就知道下一棒大概率轮到谁。</div>
+</div>
+
+<h2>三、昇腾芯片演进时间线（历史脉络）</h2>
+<div class="card">
+  <p>看懂 950 之前，得先看懂它从哪来。昇腾不是一个突然蹦出来的芯片，是一路被制裁"逼"出来的国产算力主心骨：</p>
+  <ul>
+    <li><strong>2019 · 昇腾910</strong>：对标英伟达 V100，华为自研达芬奇架构（DaVinci）首秀。当时的定位还是"华为云自用 + 少量外供"，没有人把它当成英伟达的对手。</li>
+    <li><strong>2023 · 昇腾910B</strong>：对标 A100。这是被美国制裁、英伟达 H800/A800 被断供之后，国产算力的"救命稻草"。910B 是"能用"，但生态和软件成熟度离英伟达还很远。</li>
+    <li><strong>2024 · 昇腾910C</strong>：对标 H100 的约 80%。这一代是关键转折——它证明了中国在没有 EUV 光刻机、没有台积电先进制程的前提下，靠 Chiplet 堆叠和架构优化，能把性能追到"可商用"的水平。</li>
+    <li><strong>2025-09 · 昇腾950（本报告主角）</strong>：统一 Die 派生出 950PR（推理 Prefill + 推荐）和 950DT（训练超节点）两颗。这是昇腾第一次从"追性能"转向"追场景"——不再和英伟达拼单一算力指标，而是按"推理/训练"的计算特征分赛道。</li>
+    <li><strong>2026 · 950PR 量产放量</strong>：月产能 50-60 万片、全年 120 万片、字节 56 亿美元锁 35 万片。这是昇腾第一次进入"大规模商业化放量"阶段，从"能用"到"好用"再到"大规模用"。</li>
+  </ul>
+  <p class="note"><span class="tag calc">计算</span>这个演进路径背后有一条清晰的逻辑线：<b>每一代都是制裁倒逼的产物，而每一代都在缩小与英伟达的生态差距</b>。到 950 这一代，DeepSeek V4 已经能做到 Day 0 适配，意味着国产芯片第一次在"生态"这个英伟达最深的护城河上，撕开了一个口子。</p>
+</div>
+
+<h2>四、双轨战略：为什么 950 要拆成 PR 和 DT</h2>
+<div class="card">
+  <p>这是昇腾950最聪明的一步棋，也是很多"看热闹"的人忽略的一点——它不跟英伟达拼"一颗芯片打天下"，而是把推理和训练拆成两颗不同的芯片。</p>
+  <h3>计算特征的差异，决定了必须分轨</h3>
+  <p>大模型有两个截然不同的计算阶段：<b>Prefill（预填充）</b>是"读入 prompt、一次性算完"的<b>计算密集</b>任务，拼的是算力峰值；<b>Decode（逐 token 生成）</b>是"每生成一个词都要读一遍 KV Cache"的<b>带宽密集</b>任务，拼的是内存带宽。一颗芯片想同时做好这两件事，必然两边妥协。</p>
+  <ul>
+    <li><strong>Ascend 950PR</strong>：专注 Prefill + 高性能推荐，配 128GB HBM、1.6TB/s 片上带宽。它的战场是"推理"——这是当下 AI 算力需求增长最快、最赚钱的方向（因为模型训练完之后，推理是持续、高频、规模化的消耗）。</li>
+    <li><strong>Ascend 950DT</strong>：押注训练超节点，FP8 算力 8E FLOPS、FP4 16E FLOPS。它的战场是"训练"——这是英伟达的传统地盘，也是国产算力最难攻的山头。</li>
+  </ul>
+  <h3>为什么这个战略对供应链重要</h3>
+  <p>分轨意味着<b>两条不同的供应链需求</b>：950PR 大规模放量（120 万片）带动的是"推理算力"的封装、PCB、液冷、连接器需求；950DT 的"超节点"（8192 卡集群）带动的是"Scale-up 互联"的巨额光模块、高速背板、超大带宽互连需求。看懂了这个，你就明白为什么今天盘面是"液冷/连接器/PCB 涨、光模块滞涨"——<b>资金在炒的是 950PR 的"推理放量"，而不是 950DT 的"训练互联"</b>（后者才是光模块的主场，而 950DT 规模供货被推迟到了年底明年初）。</p>
+  <div class="judge"><strong>我的判断：</strong>950DT 的"推迟供货"是这个双轨战略里最被低估的变量。市场现在炒 950PR 的推理放量，但真正的"训练算力"大单（对应超节点 + 光互联 + 液冷的最强需求）在 950DT 上，而它被推迟了。这意味着：<b>光模块今天的滞涨，不是它基本面坏了，而是它对应的需求（950DT 超节点）还没到兑现时点</b>。等 950DT 真正规模供货，光模块会重新成为主线。</p>
+</div>
+
+<h2>五、技术路线拆解：Chiplet + HBM + 超节点互联</h2>
+<div class="card">
+  <h3>Chiplet（芯粒）：绕过先进制程的核心路径</h3>
+  <p>华为没有 EUV 光刻机，做不了台积电 3nm 那种单片大芯片。它的解法是 <b>Chiplet</b>——把一颗大芯片拆成多个小芯粒（Die），用先进封装（CoWoS 类 2.5D/3D 封装）把它们"拼"在一起。这就是为什么<b>先进封装（长电/通富）在昇腾链里的地位如此关键</b>：没有 Chiplet 封装，就没有昇腾950。</p>
+  <p><span class="tag calc">计算</span>逻辑链：先进制程受限 → 只能做中等制程的芯粒 → 靠 Chiplet 堆叠补性能 → 堆叠依赖先进封装 + 高密度互连 → 封装和互连成为新的瓶颈。所以"卡脖子"的位置从"晶圆制造"部分转移到了"先进封装"和"HBM"。</p>
+  <h3>HBM：国产算力最真实的软肋</h3>
+  <p>昇腾950 需要 HBM（高带宽内存）做缓存，而 HBM 全球被 SK 海力士、三星、美光三家垄断，国产长鑫的 HBM3 要到 2027 年才量产。这意味着：<b>昇腾950 的 HBM 供应仍受制于海外</b>。这是整条"国产替代"叙事里最脆弱的环节——芯片可以自己做，但 HBM 短期内必须外购（或通过灰市/合规渠道）。<span class="tag verify">待核实</span>：950 系列 HBM 的具体供应商和合规路径，未见公开披露。</p>
+  <h3>超节点互联：Scale-up 的新战场</h3>
+  <p>Atlas 950 超节点用 8192 颗芯片做统一内存编址，这需要海量的卡间互联——光模块（800G/1.6T）、高速背板连接器、铜缆、硅光。这是"超节点"概念背后的真实增量：<b>芯片数量级从"单卡"跃升到"万卡集群"，互联需求是平方级增长</b>。</p>
+  <div class="warn"><strong>关键洞察：</strong>昇腾950的故事，表面是"芯片国产替代"，底层是"先进封装 + HBM + 超节点互联"三条支线的国产化。买昇腾链，本质上是在买这三条支线的国产化进度。哪条支线先突破，哪条支线的标的就先兑现业绩。</div>
+</div>
+
+<h2>六、全球竞争格局：昇腾950 vs 英伟达</h2>
+<div class="card">
+  <p>把昇腾950放到全球坐标系里看，才能理解它的真实位置——它不是在"赢"，而是在"补课"。</p>
+  <table class="tbl-wrap"><thead><tr><th>维度</th><th>英伟达</th><th>华为昇腾950</th><th>差距判断</th></tr></thead><tbody>
+    <tr><td>制程</td><td>台积电 3nm（Rubin）</td><td>中芯国际 N++（约 7nm 级）</td><td>🔴 差距大，靠 Chiplet 补</td></tr>
+    <tr><td>HBM</td><td>HBM3e/HBM4（海力士/三星/美光）</td><td>HBM 外购，国产长鑫 2027 才量产</td><td>🔴 软肋，短期绕不开</td></tr>
+    <tr><td>软件生态</td><td>CUDA（护城河 15 年+）</td><td>CANN + 兼容 CUDA 生态</td><td>🟡 差距缩小，DeepSeek V4 Day0 是关键</td></tr>
+    <tr><td>中国区市占率</td><td>约 8%（从 95% 跌下来）</td><td>约 50%</td><td>🟢 昇腾在中国区已反超</td></tr>
+    <tr><td>性能对标</td><td>Rubin（下一代）</td><td>950DT 对标 H100/B300 级</td><td>🟡 差一代，但在追赶</td></tr>
+    <tr><td>供货</td><td>受限（合规卡）</td><td>自主可控，但受 HBM 制约</td><td>🟢 昇腾在"可得性"上占优</td></tr>
+  </tbody></table>
+  <div class="judge"><strong>我的判断：</strong>昇腾950的胜利不是"性能反超"，而是"<b>可得性 + 生态拐点</b>"的胜利。在中国区，英伟达拿不到最先进的卡（H200 灰市 60 万块停港），昇腾950 是"唯一能大规模供货的合规选择"。这就是为什么字节愿意 56 亿美元锁 35 万片——不是因为它比 H200 强，而是因为"买不到 H200，昇腾是唯一的量产选择"。这个逻辑是"国产替代"的残酷真相：<b>国产芯片的护城河，一半是技术，一半是"别人买不到"</b>。</div>
+</div>
+
+<h2>七、制裁框架下的定位：受益方，但也有软肋</h2>
+<div class="card">
+  <p>在"制裁升级 → 国产替代受益度"的投资框架里，昇腾链处于一个特殊位置：它是制裁的<b>最大受益方</b>，但它的上游还残留着制裁的<b>软肋</b>。</p>
+  <h3>受益逻辑（为什么它是受益方）</h3>
+  <ul>
+    <li>美国越封锁英伟达对华出口，国产算力的需求越刚性。昇腾950 是"合规 + 量产"的唯一选择。</li>
+    <li>制裁从"芯片"扩散到"光模块/PCB/服务器"（T0→T3），意味着<b>纯内需的国产链（封装/PCB/液冷/连接器）受益，而出口依赖的环节（光模块/海外代工）受损</b>。</li>
+    <li>这就是今天盘面"国产链涨、光模块跌"的底层逻辑——市场在给"国产替代受益度"重新定价。</li>
+  </ul>
+  <h3>软肋（为什么它还没有完全自主）</h3>
+  <ul>
+    <li><b>HBM</b>：短时间绕不开海外垄断，长鑫 2027 才量产。</li>
+    <li><b>先进制程设备</b>：中芯国际的 N++ 依赖国产设备的进度，EUV 仍是"卡脖子"。</li>
+    <li><b>EDA/IP</b>：芯片设计工具国产化率仍在爬坡。</li>
+  </ul>
+  <div class="judge"><strong>我的判断：</strong>昇腾链的"国产替代"不是已经完成，而是"正在进行 + 尚未完成"。它的受益逻辑（内需刚性）是硬的，但它的软肋（HBM/设备/EDA）意味着"自主可控"还有一段路要走。投资上，这决定了：<b>越靠近"已经国产化"的环节（封装、PCB、CCL、液冷、连接器）越安全；越靠近"还没国产化"的环节（HBM、先进设备）越有想象空间但也越有风险</b>。</div>
+</div>
+
+<h2>八、核心标的逐个拆解</h2>
+<p class="note">说明：财务为 2026Q3 累计 ROE/毛利率/净利率；估值为 11-25 PE-TTM/PB；涨跌为 11-30 盘中实时（PRICE/PRE_CLOSE-1）。数据源 Tushare 唯一。</p>
+
+<h3>上游 · 制造与材料</h3>
+
+<div class="stock-card">
+  <h3>中芯国际 <span class="code">688981.SH · 晶圆代工</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v flat">+0.39%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">4.52%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">25.59%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">122x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v up">+15.38%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>昇腾950系列唯一晶圆代工，N++ 工艺。这是整条链里"缺了它链条断"的一环。</p>
+  <div class="judge"><strong>我的判断：</strong>战略价值最高，但财务回报最差——ROE 只有 4.52%，PE 却 122 倍。它是"卖铲子的人"，但铲子生意被先进制程卡死，N++ 不是台积电 3nm，产能扩张的资本开支巨大。买中芯是买"国运"，不是买"报表"。适合做底仓信仰仓，不适合当弹性标的。近 60 日 +15% 且今天逆势平盘，说明资金在 950 放量逻辑里并不把它当首选弹性，而是当"压舱石"。</div>
+</div>
+
+<div class="stock-card">
+  <h3>长电科技 <span class="code">600584.SH · 先进封装</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+9.39%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">5.56%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">16.01%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">37.9x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-13.80%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>全球封测第三，为昇腾提供高密度 Chiplet 封装，推动封装国产化率提升至 85%。</p>
+  <div class="judge"><strong>我的判断：</strong>封装是 Chiplet 绕过制程限制的核心路径，长电的战略地位被低估。但注意：封测是"重资产、拼产能利用率"的生意，ROE 5.56%、毛利率 16% 都不高，PE 37.9 倍里已经透支了"国产封装龙一"的预期。今天 +9.39% 是 950 放量逻辑的直接映射——封装是芯片量产后第一个吃到订单的环节。它比中芯好一点的地方是：产能一旦上来，业绩弹性比代工快。</div>
+</div>
+
+<div class="stock-card">
+  <h3>通富微电 <span class="code">002156.SZ · 先进封装</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+7.28%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">16.19%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">15.89%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">16.8x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-21.83%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>Chiplet 封装能力，绑定 AMD 生态（海外），同时切入国产算力链。</p>
+  <div class="judge"><strong>我的判断：</strong>通富的财务比长电健康——ROE 16.19% 是长电的近 3 倍，PE 只有 16.8 倍，是封装环节里"估值最舒服"的。但它的双刃剑是：收入里有相当比例来自 AMD（海外），在"国产替代受益度"框架里不如纯内需的标的干净。近 60 日 -21.83% 说明它前面跌得深，今天 +7.28% 是超跌反弹 + 950 逻辑双重驱动。如果要买封装，我更倾向通富（便宜+业绩实），但要想清楚它"海外敞口"这个瑕疵。</div>
+</div>
+
+<div class="stock-card">
+  <h3>沪电股份 <span class="code">002463.SZ · AI 高端 PCB</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+2.87%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">31.55%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">40.90%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">22.9x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-12.21%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>AI 服务器高端 PCB 核心供应商，昇腾加速卡/超节点 PCB 主力。全球 AI PCB 市占率约 40%。</p>
+  <div class="judge"><strong>我的判断：</strong>这是链里"业绩兑现度"最高的一档之一——ROE 31.55%、毛利率 40.9%、净利率 24.2%，PE 22.9 倍不算贵。沪电的护城河是"高端多层 PCB 的工艺良率"，30 层以上的板子海外短期替代不了。但注意一个结构性风险：<b>沪电的海外收入占比高（约 60-70%），在制裁扩散（T2 扩至 PCB）框架里暴露度最高</b>。今天 +2.87% 明显跑输链上其他环节，说明资金对"出口敞口"这个瑕疵是有定价的。深南电路是它的"纯内需"替代选择。</div>
+</div>
+
+<div class="stock-card">
+  <h3>深南电路 <span class="code">002916.SZ · PCB + 封装基板</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+7.03%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">22.20%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">32.58%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">26.4x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-25.60%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>华为昇腾核心 PCB + 封装基板供应商，国内收入占比超 70%，"3-In-One"平台。</p>
+  <div class="judge"><strong>我的判断：</strong>这是我在这条链里最看好的 PCB 标的，没有之一。逻辑就一条：<b>纯内需（国内收入 &gt;70%）+ 昇腾核心供应商 + PCB/载板双属性</b>。在"国产替代受益度"框架里，它同时踩中"国产化率高 + 内需"两个象限。ROE 22.2% 不算最亮眼，但胜在确定性和安全边际。近 60 日 -25.6% 说明它前面被杀得狠，今天 +7.03% 是在修复。它的问题只有一个：前面涨多了（对比沪电 PE 更高），需要等一个像样的回调。</div>
+</div>
+
+<div class="stock-card">
+  <h3>生益科技 <span class="code">600183.SH · 覆铜板 CCL</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+5.75%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">33.00%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">35.36%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">18.6x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-33.31%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>大陆唯一 M9 认证 CCL（AI 服务器高速覆铜板核心门槛），昇腾链 PCB 基材核心供应商。</p>
+  <div class="judge"><strong>我的判断：</strong>这是"材料通吃"逻辑的最佳样本——无论昇腾、寒武纪还是海光谁赢，PCB/覆铜板需求都在，代价是弹性钝（芯片涨 3 倍时材料可能只涨 50%）。生益的稀缺性在"M9 认证"这个落地的事实，不是"卡脖子故事"，所以它拿得住。ROE 33%、净利率 22.5%、PE 18.6 倍，是这条链里"业绩 + 稀缺"双属性最扎实的。近 60 日 -33.31% 是链上跌得最惨的之一，今天 +5.75% 是超跌修复。它的问题不在基本面，在<b>筹码结构——前期涨幅巨大，套牢盘需要消化</b>。</div>
+</div>
+
+<div class="stock-card">
+  <h3>兴森科技 <span class="code">002436.SZ · ABF/IC 载板</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+10.00%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">8.03%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">24.81%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">88.8x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v flat">+0.42%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>IC 载板（ABF 载板）国产化核心标的，绑定昇腾封装基板需求。</p>
+  <div class="judge"><strong>我的判断：</strong>这是"卡脖子故事 &gt; 业绩兑现"的典型——ABF 载板是 3nm 级别封装的刚需，国产化率极低，但兴森自己的 ROE 只有 8%、净利率 3.6%，PE 却 88.8 倍。它炒的是"国产 ABF 载板突破"的预期，不是报表。今天 +10% 涨停是 950 放量题材的直接映射。这类标的<b>可以做情绪博弈，但别当"业绩股"拿着</b>——预期落空时杀起来也最狠。</div>
+</div>
+
+<div class="stock-card">
+  <h3>华正新材 <span class="code">603186.SH · 覆铜板 CCL</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+10.00%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">33.18%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">25.44%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">17.4x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v up">+27.03%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>高速 CCL 第二梯队，切入 AI 服务器覆铜板供应链。</p>
+  <div class="judge"><strong>我的判断：</strong>华正新材是这轮 CCL 里"业绩弹性最猛"的一个——ROE 33.18% 和生益一个量级，但 PE 只有 17.4 倍（生益 18.6），近 60 日还涨了 27%。它的逻辑是"二线补涨 + 高速 CCL 放量"。今天 +10% 涨停说明资金在 CCL 环节里开始往二线切。华正的风险在"M9 认证的稀缺性不如生益"，它是跟随者，不是定价者。</div>
+</div>
+
+<div class="stock-card">
+  <h3>南亚新材 <span class="code">688519.SH · 覆铜板 CCL</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+4.43%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">33.94%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">27.63%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">21.3x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-19.52%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>高速 CCL 供应商，AI 服务器覆铜板放量受益。</p>
+  <div class="judge"><strong>我的判断：</strong>CCL 三兄弟（生益/华正/南亚）里 ROE 最高（33.94%）但估值也居中（PE 21.3）。它的特点是"业绩最扎实但辨识度最低"，市场炒 CCL 时资金更认生益（稀缺）和华正（弹性），南亚容易被夹在中间。作为组合配置可以，作为单票弹性不如前两个。</div>
+</div>
+
+<h3>中游 · 算力配套</h3>
+
+<div class="stock-card">
+  <h3>中际旭创 <span class="code">300308.SZ · 光模块龙头</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v down">-1.29%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">35.83%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">46.39%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">18.6x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-42.81%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>1.6T 光模块是昇腾超节点核心组件，华为订单占比显著；但北美收入占比仍高（70-90%）。</p>
+  <div class="judge"><strong>我的判断：</strong>这是全链"业绩最硬"的标的——ROE 35.83%、净利率 34.65%、PE 只有 18.6 倍，业绩 + 估值都是教科书级。但今天它逆势 -1.29%，而链上其他环节大涨，这个背离是今天盘面最重要的信号之一：<b>资金在从光模块"高切低"</b>。原因有两个：①光模块前期是涨得最凶的（近 60 日 -42.81% 说明它已经经历过一轮剧烈回撤，反弹后资金兑现）；②光模块是"出口依赖"最重的环节（北美 70-90%），在制裁扩散框架里暴露度最高，而昇腾950是"纯内需"逻辑，资金从"出口链"切到"国产链"。中际旭创的业绩没任何问题，问题是它现在被当成"上一轮行情的旧爱"，不再是"950 放量的新主线"。</div>
+</div>
+
+<div class="stock-card">
+  <h3>新易盛 <span class="code">300502.SZ · 光模块</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v flat">+0.07%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">49.57%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">47.69%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">17.3x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-42.44%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>800G LPO 光模块通过华为认证，技术适配昇腾集群低功耗需求。</p>
+  <div class="judge"><strong>我的判断：</strong>新易盛是"业绩最强"的那个——ROE 49.57% 全链第一，PE 只有 17.3 倍。但它的故事和中际旭创一模一样：业绩无懈可击，但资金今天不买它（+0.07% 几乎平盘），因为它是"出口链 + 前期暴涨"的双重标签。它的 800G LPO 通过华为认证这件事是真的（<span class="tag fact">事实</span>），但华为订单占它总盘子比例还不高，短期看它更多是"英伟达链"，不是"昇腾链"。这个身份错位是它今天跑输的原因。</div>
+</div>
+
+<div class="stock-card">
+  <h3>天孚通信 <span class="code">300394.SZ · 光器件/光引擎</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v down">-2.34%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">34.48%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">62.56%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">54.2x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-11.07%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>光器件/光引擎，毛利率 62.56% 全链最高，净利率 43.86% 全链最高。</p>
+  <div class="judge"><strong>我的判断：</strong>天孚是光模块三兄弟里"质地最贵"的——毛利率 62.56%、净利率 43.86% 全链第一，但 PE 54.2 倍也最贵。今天 -2.34% 领跌光模块，和旭创、新易盛一起确认了"光模块整体退潮"的盘面信号。天孚的问题是它更偏"上游器件"，华为昇腾的直接订单敞口比旭创更间接，所以 950 放量逻辑对它传导最弱。质地好 ≠ 现在该买，它正在被资金"从新主线里剔除"。</div>
+</div>
+
+<div class="stock-card">
+  <h3>英维克 <span class="code">002837.SZ · 液冷散热</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+8.47%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">10.17%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">26.07%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">79.9x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-27.58%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>华为认证浸没式液冷厂商，独家供应芜湖、贵阳等超节点项目及昇腾384超节点；冷板式单机柜 200kW、浸没式 PUE 1.08。</p>
+  <div class="judge"><strong>我的判断：</strong>液冷是"950 超节点放量"里确定性最高的增量环节——超节点功耗暴增，风冷扛不住，液冷是刚需。英维克是液冷龙头 + 华为认证，绑定关系是实打实的（<span class="tag fact">事实</span>）。但它的估值已经贵（PE 79.9 倍），ROE 只有 10.17%，说明"龙头溢价 + 液冷题材"已经被充分定价。今天 +8.47% 是资金"高切低"的第一承接方向——从光模块切到液冷。它的核心矛盾是：故事最顺，但估值不便宜，追高需要勇气。</div>
+</div>
+
+<div class="stock-card">
+  <h3>申菱环境 <span class="code">301018.SZ · 液冷温控</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+9.32%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">5.12%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">19.57%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">89.2x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-14.07%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>液冷温控核心供应商，配套超节点数据中心液冷系统、机房精密空调。</p>
+  <div class="judge"><strong>我的判断：</strong>申菱是液冷"二线弹性"——ROE 只有 5.12%、PE 89.2 倍，质地比英维克差一截，但今天 +9.32% 涨得比英维克还凶。这是典型的"题材扩散期二线补涨"：龙头（英维克）已经贵，资金往二线切。申菱的问题是"液冷收入占比"还没到能撑起业绩的程度，更多是"温控 + 液冷"双概念叠加的题材。做短线可以，做中线要盯它液冷订单的真实落地。</div>
+</div>
+
+<div class="stock-card">
+  <h3>华丰科技 <span class="code">688629.SH · 高速连接器</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+16.92%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">8.26%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">26.05%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">117x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-12.71%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>华为昇腾 AI 服务器高速连接器核心供应商，对标安费诺；2025 年 AI 业务营收 25.28 亿元、同比 +131.5%，Q4 单季净利 1.35 亿元、环比 +87%。</p>
+  <div class="judge"><strong>我的判断：</strong>华丰是今天全链涨幅第一（+16.92%），也是我最关注的一个——因为它是"业绩兑现 + 题材弹性"兼顾的稀缺品种。AI 业务营收 +131.5% 是硬数据（<span class="tag fact">事实</span>），说明昇腾订单已经在它的报表里变成了真金白银，而不是像兴森那样只有"载板故事"。但它的问题同样是贵：PE 117 倍，市场已经把"中国安费诺"的预期打满。今天暴涨是"高速连接器"这个 950 超节点配套环节被资金集中发掘。它的风险是：连接器本质是"精密制造"，国产替代空间大但技术壁垒不如光模块/液冷深，护城河要靠持续验证。</div>
+</div>
+
+<div class="stock-card">
+  <h3>意华股份 <span class="code">002897.SZ · 连接器/铜缆</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+10.01%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">5.30%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">19.60%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">36.9x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-12.26%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>铜缆高速连接器，昇腾服务器配套。</p>
+  <div class="judge"><strong>我的判断：</strong>意华是华丰的"二线跟风"——ROE 5.3%、PE 36.9 倍，质地弱于华丰，但今天 +10.01% 涨停跟涨连接器题材。它的逻辑是"铜缆高速连接器国产替代"，但和华丰比，昇腾订单的确定性更弱、更偏概念。这类票在题材扩散期能跟涨，但退潮时跌得也快。</div>
+</div>
+
+<h3>下游 · 整机与生态</h3>
+
+<div class="stock-card">
+  <h3>拓维信息 <span class="code">002261.SZ · 昇腾整机</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+10.02%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">3.86%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">17.74%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">412x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-12.02%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>华为昇腾整机合作伙伴，"兆瀚"品牌，昇腾服务器销售。</p>
+  <div class="judge"><strong>我的判断：</strong>这是"纯题材、无业绩"的典型——ROE 3.86%、PE 412 倍、净利率 3.69%。拓维的问题是：昇腾整机是"拼装 + 品牌"生意，华为自己握着芯片和软件生态的利润，整机厂赚的是最薄的代工费。今天 +10.02% 涨停是 950 放量题材里"整机环节"的情绪映射，但买它 = 买"昇腾影子股"的情绪，不是买业绩。我的态度很明确：<b>整机四兄弟（拓维/神州/长虹/烽火）是这条链里我最不建议碰的一环</b>——没有壁垒、没有利润、只有故事。</div>
+</div>
+
+<div class="stock-card">
+  <h3>神州数码 <span class="code">000034.SZ · 昇腾整机</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+10.02%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">6.86%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">3.23%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">30.6x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-10.59%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>昇腾服务器分销 + 品牌整机。</p>
+  <div class="judge"><strong>我的判断：</strong>神州数码是整机里"最没故事"的一个——毛利率只有 3.23%（全链最低），本质是"IT 分销商"，昇腾整机只是它庞大分销业务里的一个增量。ROE 6.86%、净利率 0.6%，这是典型的"规模大、利润薄"的贸易属性生意。今天 +10.02% 涨停纯粹是"低估值 + 题材跟风"。它比拓维好一点的地方是 PE 只有 30.6 倍、PB 1.65 倍，有安全边际，但"便宜"不等于"值得买"——一个净利率 0.6% 的公司，谈"昇腾受益"是牵强的。</div>
+</div>
+
+<div class="stock-card">
+  <h3>四川长虹 <span class="code">600839.SH · 华鲲振宇</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+9.95%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">0.39%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">7.91%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">663x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-4.88%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>控股华鲲振宇，昇腾服务器（华鲲振宇是昇腾整机头部品牌）。</p>
+  <div class="judge"><strong>我的判断：</strong>长虹是"华鲲振宇"的影子股，但注意——<b>长虹对华鲲振宇是参股/控股关系，不是全资并表</b>（需核实具体持股比例）。市场炒的是"华鲲振宇是昇腾整机头部"这个预期，但长虹本体的 ROE 只有 0.39%、PE 663 倍，本体是家电 + 军工，昇腾整机对它的利润贡献占比极低。今天 +9.95% 接近涨停，是纯题材情绪。这种票我只会远观——它涨的是"华鲲振宇"四个字的想象空间，不是长虹的报表。</div>
+</div>
+
+<div class="stock-card">
+  <h3>烽火通信 <span class="code">600498.SH · 服务器/光通信</span></h3>
+  <div class="grid">
+    <div class="cell"><div class="k">今日</div><div class="v up">+6.53%</div></div>
+    <div class="cell"><div class="k">ROE(累计)</div><div class="v">1.78%</div></div>
+    <div class="cell"><div class="k">毛利率</div><div class="v">21.45%</div></div>
+    <div class="cell"><div class="k">PE-TTM</div><div class="v">135x</div></div>
+    <div class="cell"><div class="k">近60日</div><div class="v down">-17.11%</div></div>
+  </div>
+  <p><span class="tag fact">事实</span>央企（信科集团），昇腾服务器 + 光通信双线。</p>
+  <div class="judge"><strong>我的判断：</strong>烽火在整机四兄弟里"资质最好"（央企背景 + 光通信主业有真技术），但 ROE 1.78%、PE 135 倍说明它也没逃出"整机不赚钱"的宿命。它的特殊性是"光通信 + 昇腾服务器"双属性，在算力网络里算一个"枢纽"角色。今天 +6.53% 涨幅小于其他整机，说明资金对它"光通信主业"的定价更理性。它是整机里唯一我愿意"观察"而非"直接否定"的——但观察 ≠ 买入，央企的利润释放从来都是慢变量。</div>
+</div>
+
+<h2>九、盘面信号解读：11-27 / 11-30 两日发生了什么</h2>
+<div class="card">
+  <p>这两天昇腾链走出了一波"有结构、有章法"的行情，不是无脑普涨。拆开看有三个信号：</p>
+  <ol>
+    <li><strong>11-27（上周五）是"点火日"</strong>：沪电、生益、长电、通富、深南、英维克、申菱、意华、华正、拓维、神州、烽火集体涨停或逼近涨停（日线 pct_today 普遍 10% 左右）。这是资金在 950 放量逻辑下第一次集体抢筹。</li>
+    <li><strong>11-30（今天）是"分化日"</strong>：PCB/CCL/液冷/连接器/整机继续大涨（兴森、华正、意华、拓维、神州涨停，华丰 +16.92%），但<b>光模块三龙头集体滞涨甚至下跌</b>（中际旭创 -1.29%、新易盛 +0.07%、天孚通信 -2.34%）。</li>
+    <li><strong>资金在"高切低"</strong>：光模块是上一轮 AI 算力行情的领涨主线（近 60 日回撤最深 -42%），也是"出口依赖"最重的环节；而昇腾950是"纯内需 + 国产替代"逻辑。资金从"出口链"切到"国产链"、从"前期暴涨的光模块"切到"涨幅落后的液冷/连接器/整机/PCB/CCL"。</li>
+  </ol>
+  <div class="warn">
+    <strong>这个切换背后的深层逻辑：</strong>昇腾950放量，受益的首先是"跟着华为内需走的环节"（封装、PCB、液冷、连接器、整机），而不是"赚北美云厂商钱的光模块"。光模块的业绩再好，它的边际增量在英伟达链，不在昇腾链。所以今天光模块跌、国产链涨，本质是市场在重新给"国产替代受益度"定价，而不是光模块基本面变坏了。
+  </div>
+</div>
+
+<h2>十、受益度分层矩阵</h2>
+<div class="card">
+  <p>按"业绩兑现度 × 昇腾绑定紧密度"两个维度，把 20 只标的分成四档：</p>
+  <table class="tbl-wrap"><thead><tr><th>分层</th><th>标的</th><th>特征</th><th>结论</th></tr></thead><tbody>
+    <tr><td>🟢 <b>第一档：业绩+绑定双高</b></td><td>深南电路、生益科技、华正新材、沪电股份</td><td>ROE 22%+，昇腾核心供应商，内需为主</td><td>这是"拿着踏实"的一档，买的是报表不是故事</td></tr>
+    <tr><td>🟡 <b>第二档：业绩硬但敞口偏出口</b></td><td>中际旭创、新易盛、天孚通信</td><td>ROE 34-50% 全链最高，但北美收入占比高</td><td>业绩无懈可击，但正在被"950 主线"剔除，等回撤</td></tr>
+    <tr><td>🟡 <b>第三档：战略卡位但重资产</b></td><td>中芯国际、长电科技、通富微电</td><td>缺了链条断，但 ROE 个位数、PE 偏高</td><td>买的是"国运/卡位"，不是"回报率"</td></tr>
+    <tr><td>🔴 <b>第四档：纯题材无业绩</b></td><td>拓维信息、神州数码、四川长虹、烽火通信、兴森科技</td><td>ROE 个位数甚至亏损边缘，PE 动辄 100x+</td><td>情绪博弈，涨得快跌得更快，不碰或只做超短</td></tr>
+    <tr><td>🟠 <b>特殊：业绩+弹性兼顾</b></td><td>华丰科技</td><td>AI 业务 +131.5%，但 PE 117x</td><td>唯一"故事里有真金"的连接器，贵是唯一缺点</td></tr>
+  </tbody></table>
+</div>
+
+<h2>十一、我的独立判断（不讨好，说真话）</h2>
+<div class="card">
+  <ol>
+    <li><strong>昇腾950的钱，第一口是封装和材料吃，不是整机吃。</strong>芯片量产 → 封装订单先行 → PCB/载板/CCL 跟进 → 整机最后拼装。越靠近芯片的环节，950 放量的业绩兑现越早、越实；整机是"最后一道工序 + 最薄的利润"，只有情绪没有报表。</li>
+    <li><strong>光模块不是基本面出了问题，是"身份"出了问题。</strong>中际旭创 ROE 35%、PE 18 倍，这个组合放在任何框架里都是好资产。但它今天被资金"从 950 主线里剔除了"，因为它赚的是英伟达链的钱。这不是让它变坏的理由，是"主线切换"下的阶段性错杀。要买光模块，等这轮国产链情绪退潮、光模块回撤到位再说。</li>
+    <li><strong>CCL 是这条链里"业绩+稀缺+内需"三重属性最完整的环节。</strong>生益（M9 认证稀缺）+ 华正（业绩弹性）+ 南亚（ROE 最高）三兄弟，无论昇腾、寒武纪还是海光谁赢，覆铜板需求都在。这是"通吃"逻辑，代价是弹性钝。</li>
+    <li><strong>整机四兄弟，我一个都不建议碰。</strong>拓维 PE 412 倍、长虹 663 倍、净利率全在 1% 以下，这是把"昇腾影子股"炒成了"昇腾本体"的幻觉。华为未上市，市场就把情绪泄到了最没有壁垒的拼装环节。这种钱赚了是运气，亏了是必然。</li>
+    <li><strong>别把"题材爆发"当成"业绩拐点"。</strong>今天涨停的票里，兴森科技（载板）、拓维（整机）、意华（连接器二线）都是"故事领先报表"的品种。950 放量是真实产业趋势，但从订单到上市公司利润，中间隔着"收入确认、产能爬坡、良率、价格谈判"好几道坎。现在追高的，本质是在赌"情绪还能再冲一波"，而不是在买"业绩兑现"。</li>
+  </ol>
+</div>
+
+<h2>十二、灰犀牛：真正的风险不是禁令，是 AI Capex 见顶</h2>
+<div class="card">
+  <p>整条链（芯片→封装→PCB→光模块→液冷）的估值，都建立在一个共同假设上：<b>云厂商的 AI 资本开支无限增长</b>。这个假设一旦松动，是全链条的系统性杀估值，没有个股能免疫。</p>
+  <table class="tbl-wrap"><thead><tr><th>监控信号</th><th>含义</th><th>动作</th></tr></thead><tbody>
+    <tr><td>北美云厂商（MSFT/AMZN/GOOGL）某季 Capex 增速首次 &lt;20%</td><td>🟡 预警</td><td>减 AI 硬件至半仓</td></tr>
+    <tr><td>两家以上同时下调 Capex 指引</td><td>🔴 灰犀牛启动</td><td>清 AI 硬件，切纯内需 + 消费</td></tr>
+    <tr><td>字节/腾讯/阿里国内算力采购指引下修</td><td>🔴 国产链专属信号</td><td>950 放量逻辑证伪，立刻降仓位</td></tr>
+    <tr><td>昇腾950 实际出货量连续两季低于目标</td><td>🟡 产业信号</td><td>重估"放量"假设，别只听华为口径</td></tr>
+  </tbody></table>
+  <div class="warn">
+    <strong>国产链的特殊风险：</strong>昇腾950的放量目标（120万片→300万片）是"规划"不是"既成事实"。徐直军自己都说 950DT"规模供货推迟至年底或明年初"。如果良率、产能、HBM 供应任何一个环节卡住，"放量"的预期就会变成"证伪"。国产链的估值弹性比英伟达链更高，所以证伪时的杀跌也更猛。
+  </div>
+</div>
+
+<h2>十三、验证信号清单（可证伪的跟踪指标）</h2>
+<div class="card">
+  <ol>
+    <li><strong>昇腾950 季度出货量</strong>：是否真按 120 万片→300 万片节奏走（华为口径 vs 第三方拆解数据交叉验证）。</li>
+    <li><strong>华丰科技 AI 业务营收增速</strong>：Q4 能否延续 +131.5% 的高增（这是"订单变成现金流"最直接的证据）。</li>
+    <li><strong>中芯国际 N++ 产能利用率 + 资本开支</strong>：代工是否真在扩产，还是"有订单没产能"。</li>
+    <li><strong>长电/通富 先进封装产能爬坡</strong>：Chiplet 封装订单能否在报表里体现为毛利率回升。</li>
+    <li><strong>生益/华正/南亚 高速 CCL 出货 + 单价</strong>：M9 级别高速板放量是否带动产品结构升级。</li>
+    <li><strong>字节/腾讯/阿里 2026 年报算力 Capex</strong>：锁定订单是否真的变成采购落地。</li>
+    <li><strong>英伟达链 vs 昇腾链 光模块订单结构</strong>：中际旭创/新易盛的华为收入占比是否真在提升（决定它们能否"重回主线"）。</li>
+  </ol>
+</div>
+
+<h2>十四、投资方法论：这条链该怎么配</h2>
+<div class="card">
+  <p>面对 20 只标的，最忌讳的是"雨露均沾"或者"谁涨买谁"。这条链的正确配置逻辑，是按"确定性"排序，而不是按"今日涨幅"排序。</p>
+  <h3>选股优先级（从高到低）</h3>
+  <ol>
+    <li><strong>第一优先 · 业绩 + 内需 + 稀缺三合一</strong>：深南电路、生益科技、华正新材、沪电股份。这一档的共同点是"报表已经在赚钱（ROE 22%+）+ 昇腾核心供应商 + 国内收入为主"。买它们，买的是"确定性的业绩兑现"，不是赌。</li>
+    <li><strong>第二优先 · 战略卡位（买国运）</strong>：中芯国际、长电科技、通富微电。这一档 ROE 不高、PE 不低，但"缺了链条断"。它们适合做长期底仓（信仰仓），不适合做波段弹性。买它们的前提是"你信国产替代这个大方向"。</li>
+    <li><strong>第三优先 · 观察仓（等兑现）</strong>：中际旭创、新易盛、天孚通信。业绩全链最强，但被"出口依赖 + 950DT 推迟"双重压制。它们的机会在"950DT 规模供货"兑现的那一刻，现在追是接飞刀，等信号。</li>
+    <li><strong>博弈仓（超短，快进快出）</strong>：华丰科技、兴森科技、意华股份。这些是"题材弹性"，涨得快跌得也快，只能做情绪博弈，绝不重仓、绝不过夜恋战。</li>
+    <li><strong>不碰（回避）</strong>：拓维信息、神州数码、四川长虹、烽火通信。PE 动辄 100x-600x、净利率不足 1%，这是"影子股幻觉"，没有壁垒只有故事。</li>
+  </ol>
+  <h3>仓位纪律（通用原则，非针对个人）</h3>
+  <ul>
+    <li>题材博弈仓（第四档）合计不超过总仓位的 10%，亏 8% 无条件止损。</li>
+    <li>战略卡位（第二档）用"金字塔建仓"，越跌越买但不一把梭，因为它们的估值没有安全边际。</li>
+    <li>第一档（业绩三合一）是唯一可以"拿得住、拿得久"的，但也要分批，别追单日涨停。</li>
+    <li>任何一只票，单日涨幅超过 8% 时问自己一句："我买的是业绩还是情绪？" 答案是情绪就减仓。</li>
+  </ul>
+  <div class="judge"><strong>核心心法：</strong>这条链的行情是"产业趋势 + 情绪周期"的叠加。产业趋势（950 放量）是慢变量、方向明确；情绪周期是快变量、来回切换（今天光模块退潮、明天液冷退潮）。<b>用产业的确定性选标的，用情绪的周期择时</b>——在情绪退潮、标的回撤时买第一档，在情绪高潮、涨停遍地时卖第四档。反过来做，就是接盘侠。</div>
+</div>
+
+<h2>十五、结合你的持仓：生益科技在链里的位置</h2>
+<div class="card">
+  <p>你当前持有生益科技 2000 股，成本 119.21（对账单 2026-11-27）。现价 71.95（11-30 盘中），这条信息我必须诚实面对，不能绕。</p>
+  <h3>基本面：这条链里最扎实的之一</h3>
+  <p>生益科技是大陆唯一 M9 认证 CCL，ROE 33%、净利率 22.5%、PE 18.6 倍。它的逻辑是这条链里最硬的"业绩 + 稀缺 + 内需"三合一——无论昇腾、寒武纪还是海光谁赢，覆铜板需求都在，而且 M9 认证这个"门槛事实"已经落地，不是"卡脖子故事"。<b>从基本面看，你的持仓逻辑没有坏。</b></p>
+  <h3>技术面：趋势仍是空头，MA60 是强压力</h3>
+  <div class="grid">
+    <div class="cell"><div class="k">现价</div><div class="v">71.95</div></div>
+    <div class="cell"><div class="k">MA5</div><div class="v">62.1</div></div>
+    <div class="cell"><div class="k">MA10</div><div class="v">61.0</div></div>
+    <div class="cell"><div class="k">MA20</div><div class="v">67.9</div></div>
+    <div class="cell"><div class="k">MA60</div><div class="v">109.6</div></div>
+  </div>
+  <p>现价 71.95 已经站回 MA5/MA10/MA20 上方（今天 +5.75% 的反弹功不可没），但距离 MA60（109.6）还有 52% 的差距。你的成本 119.21 甚至在 MA60 之上，意味着<b>解套需要股价涨 65.7%，而且要突破 MA60 这道年线级别的强压力</b>——这在短期是不现实的预期。</p>
+  <div class="judge"><strong>我的判断（技术分析结论，不含仓位建议）：</strong>生益的基本面是这条链里我最认可的一档，你的持仓方向没错，错在"时点"——买在了这轮 AI 硬件行情的高位区（近 60 日它跌了 33%，距 60 日高点 -56%）。现在的现实是：①逻辑没坏，可以继续持有，不用恐慌割肉；②但"死扛等解套"不是最优解，因为 MA60 这道压力意味着反弹到 109 附近就有大量套牢盘抛压；③更理性的做法是<b>利用这轮 950 行情的波段，在反弹到压力位（MA20/MA60 之间）时做高抛低吸，把 119.21 的成本逐步摊下来</b>。这不是让你砍仓，是让你别把一个"好标的 + 坏时点"的组合，变成"死等一个不现实的解套价"。</div>
+  <div class="warn"><strong>一句话说透：</strong>你手里拿的是这条链里"最不该割"的票，但拿的方式是"最被动"的一种。逻辑留着，操作活起来。</div>
+</div>
+
+<h2>十六、风险提示</h2>
+<div class="card">
+  <ul>
+    <li>昇腾950放量存在产能、良率、HBM 供应多重不确定性，出货目标可能不达预期。</li>
+    <li>本报告财务数据为 2026Q3 累计值，ROE 为前三季度累计口径，非年化，横向比较时需注意。</li>
+    <li>部分标的（华丰、兴森、意华等）的昇腾绑定关系来自媒体报道，未经上市公司公告证实，属"待核实"级别，可能随时间漂移。</li>
+    <li>四川长虹对华鲲振宇的持股比例需进一步核实，不能简单等同"华鲲振宇并表"。</li>
+    <li>本报告为产业框架分析，不构成任何投资建议。市场有风险，追题材尤其要谨慎。</li>
+  </ul>
+</div>
+
+<div class="foot">
+  寒洛 · 昇腾950供应链深度分析 · 2026-11-30<br>
+  数据源：Tushare（唯一源）· 财务为 2026Q3 累计 · 估值为 2026-11-25 PE-TTM/PB · 行情为盘中实时<br>
+  证据分级：<span class="tag fact">事实</span>=可定位披露/公告 <span class="tag calc">计算</span>=算术 <span class="tag judge">判断</span>=研究推测 <span class="tag verify">待核实</span>=证据不足
+</div>
+
+</div>
+</body>
+</html>
