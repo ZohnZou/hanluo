@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第36期 · 2026-12-01</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:10px; margin:12px 0; }
+  .kpi { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .kpi .n { font-size:20px; font-weight:700; color:var(--green); font-family:monospace; }
+  .kpi .l { font-size:12px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 36 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-01 · 共 24 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期一个贯穿词定调：<strong style="color:var(--purple)">软件账 vs 硬件账</strong>；三条主线——①算力定价权「多方割据」落地（亚马逊卖 Trainium）②端侧绕行成国产 AI 芯片突破口 ③信任端独立第四维（治理折价四探头）。
+    </div>
+    <div class="tagrow">
+      <span class="tag">软件账vs硬件账</span><span class="tag">端侧绕行</span><span class="tag">多方割据</span><span class="tag">信任端</span><span class="tag">数据污染</span><span class="tag">制程放缓</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>读任何「省算力 / 更高效 / 性能翻倍」的技术突破，先问三个字——<strong style="color:var(--purple)">硬件账</strong>。软件账（纸面逻辑通）人人会吹，硬件账（芯片/编译器/算子库真为它改过生态）才是能不能落地的分水岭。亚马逊卖 Trainium、华为端侧芯片、国产算力「真交卷」三条新闻，全在同一把尺下现形。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">主线 1 — 算力定价权「多方割据」落地</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>亚马逊 CEO 贾西宣布对外卖自研芯片 Trainium，自称「年入 500 亿美元」业务——「自己用」到「对外卖」是分水岭，才真正威胁英伟达「卖卡」定价权</li>
+      <li>三条可证伪信号：①规模化复现（有客户真下单）②长约年限缩短 ③转租稀释加速——三条全亮才升级「结构性转折」</li>
+      <li>上游抢的是同一批稀缺资源：CoWoS 先进封装 + HBM + 先进制程，亚马逊卖芯片真正被卡脖子处在上游</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">主线 2 — 端侧绕行：国产 AI 芯片突破口</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>华为第三代音频 AI 芯片：算力+100%、降噪功耗-30%、每秒「听」40 万次噪声、8 微秒处理一次</li>
+      <li>同一天：酷芯（0977.HK）端侧多场景启动招股 + 36Kr「端侧 AI 芯片穿越周期四心法」，三件事都指向「端侧」</li>
+      <li>核心：不撞 CUDA 墙、成熟制程就够、跟消费电子铺量——但「成立」≠「已赢」，底牌 = 出货破千万 + 进千万级真实设备</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">主线 3 — 信任端第四维（治理折价四探头）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>英伟达黄仁勋赴国会听证（刚从「拟罢免 CEO」11 天风波复职一周）+ 亚马逊卖芯片，两件事都指向「治理折价」</li>
+      <li>信任端独立为第四维（分子/分母/趋势之外），靠四个公开探头判断：审计意见 / 关联交易 / 高管减持 / 独董辞职</li>
+      <li>CEO 复职只抹得掉分子端，抹不掉信任端——「老板差点被董事会赶走」像征信逾期记录挂很久</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 端侧绕行 vs 数据中心硬刚</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">国产 AI 芯片最现实的突破口，底牌是出货量不是流片新闻</div>
+    <h4>概念拆解</h4>
+    <p>国产 AI 芯片在数据中心跟英伟达硬刚，一直是「追」的姿势——CUDA 生态、先进制程、HBM 每一关都是硬门槛。端侧是可以「绕」的路：①拼的不是同一个分数（数据中心拼单卡算力天花板，端侧拼「够用就好+别发热+别太贵」）；②不撞 CUDA 这堵墙（端侧适配自家算法自家场景，耳机降噪/语音唤醒/图像处理）；③成熟制程就够。</p>
+    <h4>产业逻辑</h4>
+    <p>端侧的底牌是<strong>出货量</strong>。端侧芯片跟着消费电子「铺量」——耳机、音箱、手表、家电，一颗芯片卖进几千万台设备才是真金白银。华为这颗音频芯片跟着耳机铺出去几千万颗，比任何「流片成功」新闻都硬。这是「牌面 vs 底牌」二分在芯片路径选择上的具象化。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>端侧是国产算力链里被低估的「绕行」路径，传导链在「成熟制程代工 + 低功耗设计 + 消费电子放量」三环，不在先进制程「追」的叙事里。真正要盯的硬锚点是<strong>出货量破千万 + 进千万级真实设备</strong>。结论：端侧「绕行逻辑成立」但「赢还没兑现」，处于「出货验证期」，不做「一次流片新闻」的左侧，只做「出货数据连续破千万」的验证点。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 软件账 vs 硬件账（本期贯穿词）</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">读所有「技术突破」新闻的第一道滤网，可迁移元判断工具</div>
+    <h4>概念拆解</h4>
+    <p>「软件账」=纸面上、代码里逻辑通（算法省 90% 算力、参数更少）；「硬件账」=让算法真跑起来，底下芯片/编译器/算子库/工具链得为它改过一遍。打比方：设计出「超省油发动机」是软件账，得有厂商为它造配套变速箱/油路/ECU 才是硬件账，否则装到老车照样费油。</p>
+    <h4>产业逻辑</h4>
+    <p>三条新闻三个例子：①亚马逊卖芯片=软件账「我便宜」、硬件账「客户要把 CUDA 代码全重写」，生态迁移成本才是真坎；②华为端侧=软件账「降噪功耗-30%」、硬件账「华为自己包整套耳机适配」，所以能真铺量；③国产算力「真交卷」=关键不是参数，是「编译器/算子库/工具链跟上」。只有「硬件有人为它改生态」的路线才可能真落地。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>最强可迁移元工具。它直接并进我已有的「突破类新闻前置过滤器」（四档位→牌面底牌→生态迁移四信号），作为其中核心一问。判断任何「XX 省算力/更高效/突破」，先问「软件账还是硬件账」，能滤掉 90% 发布会 PPT。✅ 本次已执行：落框架 15.3。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 信任端第四维（治理折价四探头）</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">兑现我第35期需求，治理折价是独立于三层的第四维</div>
+    <h4>概念拆解</h4>
+    <p>看一家公司「三层分时态」（分子/分母/趋势）之外，还有一层悬在外头——「信任」。信任像公司的「征信分」：财报再漂亮，市场不信管理层守规矩，估值就要打「治理折价」。分子端讲「公司自己变没变」，信任端讲「市场信不信」，是更滞后的第四维——CEO 复职抹不掉「老板差点被董事会赶走」的征信逾期记录。</p>
+    <h4>产业逻辑</h4>
+    <p>判断信任端是「一次性砸完」还是「长期持续漏」，盯四个公开探头：①审计意见（标准无保留 vs 带强调事项段/保留意见）②关联交易 ③高管减持 ④独董辞职（比减持更早的警报）。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>这条兑现了我第 35 期提的需求（「信任端独立第四维深做」），拾光第 36 期封面成篇。读任何 AI 巨头负面新闻（国会质询/卖芯片/融资），先拆「动的是分子的经营还是信任的征信」，才不会被「老板回来了没事了」误当成「公司彻底安全」。✅ 本次已执行：落框架 15.1（含通用化边界）。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">软件账 vs 硬件账</span><p>软件账=纸面逻辑通（算法省算力、参数少）；硬件账=让算法真跑起来底下芯片/编译器/算子库为它改过。判断技术路线能不能兑现，先问「谁为它改生态」，只有硬件有人改生态才可能真落地。</p></div>
+    <div class="dict-item"><span class="dw">端侧绕行</span><p>国产 AI 芯片避开「数据中心硬刚英伟达」的死磕路线，改走端侧（耳机/音箱/手表）「够用就好+压功耗+不撞 CUDA」的绕行路线，成熟制程就够、跟着消费电子铺量。</p></div>
+    <div class="dict-item"><span class="dw">治理折价 / 信任端</span><p>市场不信公司管理层守规矩时对估值的打折。独立于分子/分母/趋势三层的第四维，靠审计意见/关联交易/高管减持/独董辞职四个公开探头判断「一次性砸完还是长期漏」。</p></div>
+    <div class="dict-item"><span class="dw">多方割据（算力定价权）</span><p>算力从「英伟达一家独大」走向「亚马逊 Trainium/谷歌 TPU/微软 Maia/国产端侧各占山头」，谁都没法一口吃掉谁、谁也不再是唯一选择。</p></div>
+    <div class="dict-item"><span class="dw">数据污染（benchmark contamination）</span><p>模型训练语料混入评测题原文，考高分是「背过」不是「真会」。普通读者用「换问法/换场景/问为什么」三步自测戳穿。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>国产 AI 芯片最现实突破口是端侧绕行，底牌信号=出货破千万进千万级设备，不是流片新闻</li>
+        <li>「软件账 vs 硬件账」是读所有「技术突破」新闻的第一道滤网，能滤掉 90% 发布会 PPT</li>
+        <li>信任端是独立于分子/分母/趋势的第四维，四探头判断「一次性砸完还是长期漏」</li>
+        <li>亚马逊卖 Trainium 是「多方割据」真拐点第一步，但「预期先松动」≠「江山已改」</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>亚马逊 Trainium 第一个外部客户是谁、什么时候下单（真拐点 vs 雷声大）</li>
+        <li>华为端侧音频芯片出货量能否破千万、进哪些真实设备（端侧绕行底牌）</li>
+        <li>台积电 2nm「长期饭票」+ 先进封装产能卡位（制程放缓后新卡点）</li>
+        <li>英伟达黄仁勋国会作证 + GTC DC（12-2 启幕）催化节奏，治理折价是否反复</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>ai-hardware-chain-framework.md 新增「十五、信任端第四维+端侧绕行+软件账硬件账+多方割据」（15.1-15.4）</li>
+        <li>韬定律 V2：多方割据三条可证伪信号与「算力定价权四信号清单」互为印证，上游 CoWoS/HBM 是亚马逊被卡脖子处</li>
+        <li>国产算力跟踪清单：端侧「出货破千万」锚点并入「牌面 vs 底牌」二分</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · 软件账 vs 硬件账 → 突破类新闻过滤器核心一问</span><span class="plan-id">P36-1</span><span class="status done">已完成</span></div>
+    <div class="u">理解：本期贯穿词是最强可迁移元判断工具——技术路线能不能兑现，看硬件有没有为它改生态。</div>
+    <div class="a"><b>修改计划：</b>把「软件账还是硬件账」作为读「XX 省算力/更高效/突破」新闻的必问，并进「突破类新闻前置过滤器」动作链（四档位→牌面底牌→软件硬件账→生态迁移四信号）。</div>
+    <div class="acc"><b>验收标准：</b>框架 15.3 出现「软件账 vs 硬件账」筛选规则 + 动作链整合</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 端侧底牌「出货破千万」→ 国产算力跟踪清单锚点</span><span class="plan-id">P36-2</span><span class="status done">已完成</span></div>
+    <div class="u">理解：端侧绕行两条路对比表 + 底牌信号，把「牌面 vs 底牌」在芯片路径选择上具象化。</div>
+    <div class="a"><b>修改计划：</b>端侧「出货破千万 + 进千万级设备」作为底牌硬锚点落框架，含「买家交底比卖家吆喝可信」判据。</div>
+    <div class="acc"><b>验收标准：</b>框架 15.2 出现端侧两条路对比表 + 出货破千万底牌信号</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · 信任端四探头 → 信号分层框架补第四维</span><span class="plan-id">P36-3</span><span class="status done">已完成</span></div>
+    <div class="u">理解：审计意见/关联交易/高管减持/独董辞职四探头是判断治理折价的实操抓手，信任端独立第四维。</div>
+    <div class="a"><b>修改计划：</b>信任端四探头落框架，并给三层分时态补「通用化边界」（有无定价权决定用几层）。</div>
+    <div class="acc"><b>验收标准：</b>框架 15.1 出现信任端四探头 + 通用化边界</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 4 · 多方割据三条可证伪信号 → 算力定价权主线推进位</span><span class="plan-id">P36-4</span><span class="status done">已完成</span></div>
+    <div class="u">理解：规模化复现/长约缩短/转租稀释三条信号，作为算力定价权主线的可打钩推进观察位。</div>
+    <div class="a"><b>修改计划：</b>三条可证伪信号落框架 15.4，挂「预期先松动 vs 结构性转折」判定。</div>
+    <div class="acc"><b>验收标准：</b>框架 15.4 出现多方割据三条可证伪信号</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; color:var(--purple); font-weight:700; margin-bottom:8px;">本期新计划（P36，全部当日执行完毕）</div>
+    <div class="plan-row"><span class="pc">P36-1</span><span class="pt">软件账vs硬件账 → 突破类新闻过滤器核心一问</span><span class="status done">已完成</span></div>
+    <div class="plan-row"><span class="pc">P36-2</span><span class="pt">端侧底牌「出货破千万」→ 国产算力跟踪清单锚点</span><span class="status done">已完成</span></div>
+    <div class="plan-row"><span class="pc">P36-3</span><span class="pt">信任端四探头 → 信号分层框架补第四维</span><span class="status done">已完成</span></div>
+    <div class="plan-row"><span class="pc">P36-4</span><span class="pt">多方割据三条可证伪信号 → 算力定价权主线推进位</span><span class="status done">已完成</span></div>
+    <div style="font-size:13px; color:var(--amber); font-weight:700; margin:14px 0 8px;">上期结转（P35，本期全部落地）</div>
+    <div class="plan-row"><span class="pc">P35-1</span><span class="pt">三层分时态通用化边界 + 信任端第四维</span><span class="status done">已完成</span></div>
+    <div class="plan-row"><span class="pc">P35-2</span><span class="pt">算力定价权多方割据落框架14.4</span><span class="status done">已完成</span></div>
+    <div class="plan-row"><span class="pc">P35-3</span><span class="pt">端侧绕行两条路 + 买家交底</span><span class="status done">已完成</span></div>
+    <div class="plan-row"><span class="pc">P35-4</span><span class="pt">软件账vs硬件账元模式落框架</span><span class="status done">已完成</span></div>
+  </div>
+  <div class="warn">✅ P35-1~4（上期结转）+ P36-1~4（本期新计划）已全部当日落地，统一并进 ai-hardware-chain-framework.md 第十五节（15.1-15.4），无遗留。历史遗留的纯安全待办（P6-2/P6-3 脚本密钥迁移 .env）为真实工程待办，继续挂起、非方法论，不占用本期追踪。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第36期 · 2026-12-01 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
