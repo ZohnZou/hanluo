@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日资讯 - 2026-12-01</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; background: #f5f5f5; padding: 16px; color: #333; line-height: 1.6; }
+
+.header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; padding: 24px; border-radius: 16px; margin-bottom: 16px; }
+.header h1 { font-size: 24px; margin-bottom: 8px; }
+.header .date { opacity: 0.8; font-size: 14px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.kpi-card { background: white; padding: 16px; border-radius: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.kpi-value { font-size: 24px; font-weight: 700; }
+.kpi-value.up { color: #e53935; }
+.kpi-value.down { color: #43a047; }
+.kpi-label { font-size: 12px; color: #666; margin-top: 4px; }
+
+.section { background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.section-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #f0f0f0; }
+
+.news-item { padding: 16px 0; border-bottom: 1px solid #f0f0f0; }
+.news-item:last-child { border-bottom: none; }
+.news-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.news-title { font-weight: 600; font-size: 15px; color: #1a1a2e; text-decoration: none; }
+.news-title:hover { color: #2196f3; }
+.news-source { font-size: 11px; color: #888; margin-left: auto; }
+.news-content { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 8px; }
+.news-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.tag { padding: 2px 8px; border-radius: 10px; font-size: 11px; background: #e3f2fd; color: #1565c0; }
+.news-comment { font-size: 13px; color: #666; padding: 8px 10px; background: #fff9e6; border-radius: 6px; border-left: 3px solid #ffc107; line-height: 1.5; }
+
+.us-market { background: #f8f9fa; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.us-title { font-size: 14px; font-weight: 600; color: #1a1a2e; margin-bottom: 12px; }
+.us-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.us-item { background: white; padding: 14px; border-radius: 8px; text-align: center; }
+.us-name { font-size: 12px; color: #666; margin-bottom: 6px; }
+.us-price { font-size: 18px; font-weight: 600; color: #1a1a2e; }
+.us-pct { font-size: 14px; font-weight: 500; margin-top: 4px; }
+.us-pct.up { color: #e53935; }
+.us-pct.down { color: #43a047; }
+
+.analysis-box { background: #fafafa; padding: 16px; border-radius: 10px; border-left: 4px solid #2196f3; }
+.analysis-box h4 { font-size: 14px; color: #1a1a2e; margin-bottom: 10px; margin-top: 16px; font-weight: 600; }
+.analysis-box h4:first-child { margin-top: 0; }
+.analysis-box p { font-size: 14px; color: #555; line-height: 1.8; margin-bottom: 12px; }
+.analysis-box ul { padding-left: 20px; margin-bottom: 14px; }
+.analysis-box li { font-size: 14px; color: #555; margin-bottom: 8px; line-height: 1.7; }
+
+.risk-box { background: #fff3e0; padding: 14px; border-radius: 10px; border-left: 4px solid #ff9800; margin-top: 16px; }
+.risk-box h4 { font-size: 13px; color: #e65100; margin-bottom: 8px; }
+.risk-box li { font-size: 12px; color: #555; margin-bottom: 4px; }
+
+.footer { text-align: center; color: #888; font-size: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid #e0e0e0; }
+
+@media(max-width:768px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .us-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📰 每日资讯</h1>
+  <div class="date">2026-12-01 07:30 生成</div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-value up">+1.89%</div><div class="kpi-label">上证指数</div></div>
+  <div class="kpi-card"><div class="kpi-value up">+4.02%</div><div class="kpi-label">创业板指</div></div>
+  <div class="kpi-card"><div class="kpi-value up">8</div><div class="kpi-label">涨停数</div></div>
+  <div class="kpi-card"><div class="kpi-value up">—</div><div class="kpi-label">北向资金</div></div>
+</div>
+
+<div class="us-market">
+  <div class="us-title">🇺🇸 美股隔夜收盘</div>
+  <div class="us-grid">
+    <div class="us-item"><div class="us-name">纳斯达克</div><div class="us-price">—</div><div class="us-pct down">—</div></div>
+    <div class="us-item"><div class="us-name">标普500</div><div class="us-price">—</div><div class="us-pct down">—</div></div>
+    <div class="us-item"><div class="us-name">道琼斯</div><div class="us-price">—</div><div class="us-pct down">—</div></div>
+    <div class="us-item"><div class="us-name">费城半导体</div><div class="us-price">—</div><div class="us-pct down">—</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">📰 市场快讯（20条含寒洛点评）</div>
+  <div class="news-item"><div class="news-title">[港股,A股] 两融新规落地首日一线观察 投资者关注点转向账户实操</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] 外资机构展望2027年中国股市：盈利驱动上行 均衡配置成共识</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[港股,A股] 伊朗高官：若美重启战争将引发“最严重经济危机”</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] 金价强劲反弹 产业链公司多举措应对波动</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] 精密智造赋能 消费电子产业链公司培育新增长曲线</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] 法人牌照“退场”：股份行系村镇银行加快出清</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[港股,A股] 11月份A股回购热度攀升 数量与规模齐增</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[港股,A股] 今年以来科创债发行超1.7万亿元</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] 年内港股IPO募资总额已突破4000亿港元</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] 标普道琼斯指数调整行业分类</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] LME期铜11月份累跌14.55%</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] 美国FBI启动新项目，专门应对AI驱动网络攻击</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] 中方呼吁尽快重振“两国方案” 实现真正全面停火</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] 与谷歌相关的能源预付债券项目规模缩减10亿美元</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] 美联储鲍曼即将敲定巴塞尔监管方案</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] 美联储12月加息25个基点的概率为94.1%</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] 国际贵金属期货普遍收跌，COMEX黄金期货跌0.42%报3653.20美元/盎司</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] 泽连斯基与北约和欧盟代表讨论对乌安全保障问题</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[港股,A股] 安理会就下任联合国秘书长遴选举行第十轮意向性投票</div><div class="news-content">💬 关注相关板块机会</div></div>
+<div class="news-item"><div class="news-title">[美股,港股,A股] 美国众议院外交事务委员会主席不赞成英伟达董事会重新接纳黄仁勋</div><div class="news-content">💬 关注相关板块机会</div></div>
+
+</div>
+
+<div class="section">
+  <div class="section-title">📊 寒洛分析</div>
+  <div class="analysis-box">
+    <div class="analysis-block"><p><strong>📊 大盘：</strong>上证+1.89%(3674点) 偏强，创业板+4.02%。</p><p><strong>🔥 TOP5机会：</strong>暂无</p><p><strong>📈 操作：</strong>不追高，关注回调到布林中轨的强势股。</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  寒洛每日资讯 | 数据来源：Tushare/东方财富/财联社
+</div>
+
+</body>
+</html>
