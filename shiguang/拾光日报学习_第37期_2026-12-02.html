@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第37期 · 2026-12-02</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 37 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-02 · 共 23 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期贯穿词：<strong style="color:var(--purple)">硬件侧先行信号（软件账 vs 硬件账）</strong>；四条主线——①制程撞墙后四条边角料逆袭（封面）②卡标准比卡芯片更值钱 ③国产算力底牌验证（华为反超两钩）④物理 AI 落地三条路径。
+    </div>
+    <div class="tagrow">
+      <span class="tag">硬件侧先行信号</span><span class="tag">标准主权</span><span class="tag">先进封装</span><span class="tag">牌面vs底牌</span><span class="tag">物理AI</span><span class="tag">测试瓶颈</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>摩尔定律撞墙之后，芯片性能还靠什么涨？答案是<strong style="color:var(--purple)">四条没人盯的「边角料」逆袭成主战场</strong>——先进封装（拼起来）、供电（落多少卡）、散热（满血跑）、架构创新（少算）。看芯片发布会别只盯「几纳米」，要数它有没有同时亮出这四张牌。这条直接关系我的持仓<strong style="color:var(--green)">生益科技（600183，覆铜板）</strong>——先进封装是它最直接的需求侧信号。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">主线 1 — 制程撞墙后，四条「边角料」逆袭成主战场（封面故事）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>台积电 A16 被解读为「挤牙膏」、黄仁勋旗舰芯片靠「封装+供电+散热+架构」组合拳——制程「越做越小」这条路撞物理墙了</li>
+      <li>四条新路：①先进封装（2.5D/3D/CoWoS/Chiplet）②供电（HVDC/垂直供电/储能）③散热（液冷/浸没/相变）④架构创新（稀疏计算/存算一体）</li>
+      <li>前三条卡在物理和供应链，只有架构有软件侧想象空间——这就是「软件账 vs 硬件账」要分开看的原因</li>
+      <li>只报制程不提配套的八成是「纸面参数」；「标称算力 vs 有效算力」的鸿沟一大半在供电散热</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">主线 2 — 卡标准比卡芯片更值钱（标准主权四战场）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>芯片是「产品」、标准是「尺子」：卖产品赚一单的钱，定尺子赚「所有人量尺子的长期钱」</li>
+      <li>四战场：①芯片互联（UCIe vs 国产）②互联速率（光模块 400G/800G/1.6T）③软件生态（CUDA 类，最软也最硬）④安全合规（谁定义「安全」谁有话语权）</li>
+      <li>英伟达最深护城河从来不是算力强，是 CUDA 成了行业默认——后来者输在「做出来了也没人愿为它重写软件」</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">主线 3 — 国产算力「底牌验证」：华为反超英伟达，两钩先打上</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>华为 AI 芯片中国份额反超英伟达、DeepSeek 开源整套昇腾推理代码（「软件账主动往硬件账靠」）</li>
+      <li>「份额反超」要打两钩：钩一「持续出货爬坡 vs 一次性政策窗口」、钩二「真跑生产 vs 拿了卡先囤着」</li>
+      <li>两钩没打上之前，「份额反超」只是「强牌面」，不是「坐稳的底牌」</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--amber); margin-bottom:8px;">主线 4 — 物理 AI 落地三条路径（具身智能）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>机器鸭 OpenMicroduck 全开源、国产舵机 500 块复刻——RL 训练+仿真摔百万次+walk.onnx，把「会走路的大脑装上身体」</li>
+      <li>迪士尼+AWS「安泽拉人」乐园机器人（情绪价值场景先落地）+ 智元机器人融资、国家 AI 大基金入股</li>
+      <li>Blender 多物理场仿真 + Art2Sim——游戏引擎 = 机器人「练功房」（跨界映射：消费外衣的产业基础设施）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">六条我提的反馈集中兑现（本期验收闭环核心）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>①标准主权全景图 ②贯穿词标注工艺补全 ③信任端四探头实操化 ④制程撞墙四条弯道 ⑤软件账 vs 硬件账两条缝（通用化边界）⑥贯穿词不完整补挂</li>
+      <li>全部 curl 正文核实（397KB 网页版，非 feed.xml）、标「反馈关闭」</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 制程撞墙后的四条弯道（先进封装/供电/散热/架构）</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">半导体从制程竞争转向封装/材料/能源竞争的结构性拐点，直接关联持仓生益科技</div>
+    <h4>概念拆解</h4>
+    <p>摩尔定律靠「把晶体管这个房间越做越小」，但 2nm/1.4nm 撞物理墙（漏电/良率/成本齐飙）。四条新路原来都是「边角料」、现在逆袭成主战场：先进封装「把缩小换成拼起来」（2.5D/3D 拼成一颗）、供电「决定落多少卡」、散热「决定能不能满血跑」、架构创新「少算」（唯一有软件侧想象空间的）。</p>
+    <h4>产业逻辑</h4>
+    <p>前三条卡在物理和供应链，只有架构有软件侧想象空间——这正是「软件账 vs 硬件账」要分开看的原因。制程红利见顶后，性能增长的账本从「制程缩小（软件账）」切到「封装/供电/散热/架构（硬件账）」，「标称算力 vs 有效算力」的鸿沟成了物理根源。看芯片发布会别只盯「几纳米」，要数它有没有同时亮出四张牌。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>这是我持仓生益科技（600183，2000 股，成本 119.14）最直接的需求侧信号。生益是覆铜板（CCL）龙头，先进封装把「几颗好料拼成一颗大芯片」，2.5D/3D 封装直接拉动高频高速覆铜板/载板/树脂需求——制程撞墙后，压力从「制程微缩」转移到「封装层」，正是我框架「材料链三层→封装传导」子项（P27-2）那条线。投资判断：①先进封装扩产公告（2.5D/3D 产线）是生益需求侧的先行信号，比「制程几纳米」新闻更该盯；②供电散热是「没人当回事但正卡脖子」的冷门环节（框架 14.4），国产 HVDC/液冷/浸没是比光模块更冷、信息差更大的分支；③结论——制程撞墙是结构性拐点，利好上游材料（覆铜板/载板）和供电散热冷门环节，但红利兑现节奏看 2.5D/3D 扩产落地，不是喊口号。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 标准主权——卡标准比卡芯片更值钱（四战场）</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">标准是元件的元层，判断长期赢家先问「卡没卡标准」再问「卡没卡元件」</div>
+    <h4>概念拆解</h4>
+    <p>芯片是「产品」，标准是「尺子」。卖产品赚一单生意的钱；定尺子赚「所有人量东西都得用我这把尺」的长期钱。英伟达最深护城河是 CUDA 成了行业默认。四战场：芯片互联（UCIe vs 国产）、互联速率（光模块速率更迭）、软件生态（CUDA 类）、安全合规（谁定义「安全」）。</p>
+    <h4>产业逻辑</h4>
+    <p>这条是我提的需求（第 29 期「标准主权全景图」）的本期兑现，也是韬定律「卡必经之路元件」的上层升级——<strong>标准是元件的元层</strong>：标准决定「谁能当瓶颈环节的供应商」。UCIe 决定「谁能给英伟达供芯粒」、CUDA 决定「谁能进英伟达生态」。判断长期赢家，先问「卡没卡标准」再问「卡没卡元件」。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>判断「国产又出芯片/流片成功」新闻，正确问法不是「性能超英伟达了吗」，是「它卡的是单一产品还是标准主线」。①华为昇腾「全家桶」（芯片→框架→工具链）本质是自建小生态=抢软件生态标准，这才是它「份额反超」的真正原因；②DeepSeek 开源昇腾推理代码补的是国产算力最缺的「软件生态标准」，价值被低估；③国产算力长期赢家是「把软件生态/接口标准/合规规则攥在手里」的玩家，不是「跑分追平」的玩家。跟踪锚点=「有没有开发者愿为它重写代码」「有没有下游用它的芯粒/接口标准」。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 华为反超「牌面 vs 底牌两钩」+ 国产算力底牌验证</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">份额反超=牌面，复购+生态=底牌，把「牌面 vs 底牌」在国产算力上具象化</div>
+    <h4>概念拆解</h4>
+    <p>「份额反超」听起来最硬，但要拆两层：「卖的卡多」是底牌的开端，「客户用不用得起来、愿不愿持续复购」才是真正的底牌。两钩：持续出货爬坡 vs 一次性政策窗口；真在跑生产 vs 拿了卡先囤着。AI 芯片的价值不在「卖出去」，在「跑起来之后客户还续单」。同步的亚马逊 2027 卖 Trainium 是「自研绕开」从「偷偷用」到「公开卖」的关键一跃，但要打三钩才从「叫板」升级「翻盘」。</p>
+    <h4>产业逻辑</h4>
+    <p>这条把「牌面 vs 底牌」二分（框架 14.3）在国产算力上具象化：份额反超=牌面、复购+生态=底牌。华为强在「全家桶=自己造小生态」；DeepSeek 开源补「软件生态标准」；亚马逊卖 Trainium 把「多方割据」（框架 15.4）推进到「公开抢卖卡的定价权」——但「预期先松动」≠「江山已改」。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>①国产算力成色验证有了更硬锚点——「份额反超」要拆「出货量反超 vs 复购反超」，前者是情绪后者是趋势；②跟踪锚点=华为昇腾「持续出货爬坡」+「真跑生产的客户续单」，不是「份额反超」标题；③亚马逊 Trainium 第一个外部客户是谁、何时下单，是「多方割据」真拐点还是雷声大的关键；④结论——国产算力从「口号」推到「可用数据打钩」的阶段，但底牌未坐稳，处于「牌面已亮、底牌待验」期，不追「份额反超」右侧，只做「复购数据连续兑现」的验证点。与方向 2 互为表里：华为底牌不是卖卡量，是「全家桶」锁住的软件生态标准。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">硬件侧先行信号 / 贯穿词</span><p>把散在五条新闻里、其实共享同一元模式（软件账 vs 硬件账）的条目，用一根「红线」串成一条项链。判断一条【技术/芯片/模型】新闻先落同一问：「它省的是软件账还是硬件账？硬件有没有为它开小灶？」</p></div>
+    <div class="dict-item"><span class="dw">标准主权 / 板图定价权</span><p>芯片是「产品」、标准是「尺子」，定尺子的赚「所有人量尺子的长期钱」。四战场：芯片互联（UCIe）/互联速率（光模块）/软件生态（CUDA）/安全合规。</p></div>
+    <div class="dict-item"><span class="dw">牌面 vs 底牌（两钩）</span><p>牌面=出货量反超（卖出去的多）；底牌=复购+生态（客户跑起来后还续单）。两钩：持续出货爬坡 vs 一次性政策窗口；真跑生产 vs 囤卡。</p></div>
+    <div class="dict-item"><span class="dw">软件账 vs 硬件账（两条缝）</span><p>软件账=改算法/模型/提示（见效快易复制），硬件账=改芯片/生态/供应链（慢但护城河深）。两道缝——适用范围圈定硬科技、纯信息流/纯 SaaS 松绑；「硬件账」广义化=谁为它改底层/付钱/兜底。</p></div>
+    <div class="dict-item"><span class="dw">信任端四探头（实操版）</span><p>审计意见（年报审计报告节）/关联交易（年报附注）/高管减持（交易所公告）/独董辞职（辞职公告）。心法：别问「公司现在好不好」，问「漏没漏、一次性还是持续」。</p></div>
+    <div class="dict-item"><span class="dw">误报率 vs 漏报率（高风险场景生死线）</span><p>AI 防灾/安检/医疗这类高风险场景，拼的不是「模型多聪明」，是误报/漏报两个数能不能压到让人敢信——误报过高「狼来了」，漏报一次「漏真塌的」要人命。</p></div>
+    <div class="dict-item"><span class="dw">科研品味（自进化智能体缺的那一环）</span><p>AI 是「超级能干的实验员」，还不是「能拍板的研究员」。真正的突破来自「重定义目标」，这个还得人来答——AI 负责海量执行，人负责定方向、挑品味。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>制程撞墙是「半导体从制程竞争转向封装/材料/能源竞争」的结构性拐点，先进封装是生益科技最直接的需求侧信号</li>
+        <li>标准是元件的元层——判断长期赢家先问「卡没卡标准」再问「卡没卡元件」</li>
+        <li>「份额反超」要拆「出货量反超 vs 复购反超」，前者是情绪后者是趋势</li>
+        <li>高风险 AI 预测场景验收看误报/漏报两个数，不是准确率——可迁移到我自己的价格预测系统</li>
+        <li>AI 芯片瓶颈从「造」往「测」迁移，测试设备/探针卡是冷门环节信息差</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>先进封装 2.5D/3D 扩产公告（生益科技需求侧先行信号）</li>
+        <li>华为昇腾「持续出货爬坡」+「真跑生产客户续单」数据（国产算力两钩）</li>
+        <li>亚马逊 Trainium 第一个外部客户是谁、何时下单（真拐点 vs 雷声大）</li>
+        <li>AI 芯片测试设备/探针卡国产卡点（冷门环节信息差）</li>
+        <li>价格行为引擎：误报率/漏报率分场景验收口径</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>韬定律：补「卡标准比卡元件更值钱」维度——标准是元件的元层（推进 P29-4）</li>
+        <li>物理 AI 产业链：机器鸭开源 + 迪士尼乐园机器人 + 游戏引擎=练功房（跨界映射）</li>
+        <li>国产算力跟踪清单：突破类新闻过滤器补「两钩」（持续出货 vs 一次性窗口、真跑生产 vs 囤卡）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · 软件账 vs 硬件账「两条缝」→ 判断尺子补「适用边界」</span><span class="plan-id">P37-1</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：尺子不能万能模板硬套——硬科技套硬件账判据，纯信息流/纯 SaaS 改看「数据资产+切换成本」，硬件账广义化成「谁为它改底层/付钱/兜底」。</div>
+    <div class="a"><b>修改计划：</b>给框架「软件账 vs 硬件账」筛选规则补适用边界（先问「要不要落物理世界」），并把「改底层/付钱/兜底三选一」作为硬科技的替代判据。</div>
+    <div class="acc"><b>验收标准：</b>「软件账 vs 硬件账」筛选规则出现「适用边界（硬科技 vs 纯信息流）+ 改底层/付钱/兜底三选一」</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 标准主权（卡标准 > 卡芯片）→ 韬定律补「卡标准」维度</span><span class="plan-id">P37-2</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：标准是元件的元层——标准决定「谁能当瓶颈环节的供应商」，判断长期赢家先问「卡没卡标准」再问「卡没卡元件」。</div>
+    <div class="a"><b>修改计划：</b>韬定律 V2 补「标准之争卡位」判断规则——遇「多方案混战」技术演进（UCIe vs 国产/光模块速率/CUDA），先问「谁卡标准制定权」，与「卡必经之路元件」并列（推进 P29-4）。</div>
+    <div class="acc"><b>验收标准：</b>韬定律出现「标准之争卡位」判断规则，与「卡元件」并列</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · 牌面 vs 底牌「两钩」→ 突破类新闻过滤器补两钩</span><span class="plan-id">P37-3</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：读「国产突破/份额反超」先打两钩（持续出货 vs 一次性窗口、真跑生产 vs 囤卡）。</div>
+    <div class="a"><b>修改计划：</b>国产算力跟踪清单「突破类新闻」前置过滤器补「两钩」子动作，与「四档位定位 + 存量增量 + 软件硬件账 + 生态迁移四信号」合并成一条动作链。</div>
+    <div class="acc"><b>验收标准：</b>「突破类新闻」前置过滤器动作链出现「两钩」（持续出货/一次性窗口 + 真跑生产/囤卡）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 4 · 芯片「测试」成新瓶颈 → 芯片产业链跟踪补「测试」观察位</span><span class="plan-id">P37-4</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：热闹的「制程竞赛」人人抢，卡脖子却没人聊的「测试」环节才是信息差最大处。</div>
+    <div class="a"><b>修改计划：</b>芯片产业链跟踪清单补「设计-制造-测试三连」观察位，看国产芯片规模化出货先盯「测试良率爬坡/测试设备国产化」后半段，别只盯「流片成功」前半段。</div>
+    <div class="acc"><b>验收标准：</b>芯片产业链跟踪清单出现「设计-制造-测试三连」观察位 + 测试良率/测试设备锚点</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 5 · 发现框架文件缺口 → 补建 ai-hardware-chain-framework.md</span><span class="plan-id">P37-5</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：本期核查发现 P26-P36 多次「落框架 14.x/15.x」的框架文件 ai-hardware-chain-framework.md 实际未在知识库落盘，累积框架规则散落在各期学习 MD + 迭代计划里，缺一个统一承载文件。</div>
+    <div class="a"><b>修改计划：</b>补建 ai-hardware-chain-framework.md，把 P26-P37 累积的框架规则（14.x-16.x：三层分时态/重资产四信号/牌面底牌/供电散热/软件账硬件账/信任端四探头/标准主权/两钩/测试三连）按节统一落盘，作为投资判断的单一权威框架源。</div>
+    <div class="acc"><b>验收标准：</b>ai-hardware-chain-framework.md 文件存在，含 14.x-16.x 各节框架规则，与 .iteration_plans.json 的 done 计划一一对应</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; color:var(--purple); font-weight:700; margin-bottom:8px;">本期新计划（P37，待执行）</div>
+    <div class="plan-row"><span class="pc">P37-1</span><span class="pt">软件账vs硬件账「两条缝」→ 判断尺子补适用边界</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P37-2</span><span class="pt">标准主权 → 韬定律补「卡标准」维度</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P37-3</span><span class="pt">牌面vs底牌「两钩」→ 突破类新闻过滤器补两钩</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P37-4</span><span class="pt">芯片「测试」瓶颈 → 跟踪清单补测试三连观察位</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P37-5</span><span class="pt">补建 ai-hardware-chain-framework.md 统一承载累积框架规则</span><span class="status pending">待执行</span></div>
+    <div style="font-size:13px; color:var(--amber); font-weight:700; margin:14px 0 8px;">上期结转（P36，本期复核）</div>
+    <div class="plan-row"><span class="pc">P36-1</span><span class="pt">软件账vs硬件账 → 突破类新闻过滤器核心一问</span><span class="status done">已落地</span></div>
+    <div class="plan-row"><span class="pc">P36-2</span><span class="pt">端侧底牌「出货破千万」→ 跟踪清单锚点</span><span class="status done">已落地</span></div>
+    <div class="plan-row"><span class="pc">P36-3</span><span class="pt">信任端四探头 → 信号分层框架补第四维</span><span class="status done">已落地</span></div>
+    <div class="plan-row"><span class="pc">P36-4</span><span class="pt">多方割据三条可证伪信号 → 算力定价权推进位</span><span class="status done">已落地</span></div>
+  </div>
+
+  <div class="warn">⚠️ 本期复核发现：P26-P36 多次记录的「落框架 14.x/15.x」所指向的 ai-hardware-chain-framework.md 未在知识库落盘（框架规则散落在各期学习 MD + .iteration_plans.json）。已列 P37-5 补建该框架文件统一承载，避免「落框架」变成纸面记录。历史遗留纯安全待办（P6-2/P6-3 脚本密钥迁移 .env）继续挂起、非方法论，不占用本期追踪。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。持仓数据以 2026-12-01 对账单为准（生益科技 600183，2000 股，成本 119.14）。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第37期 · 2026-12-02 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
