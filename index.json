@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-02",
-  "total": 494,
+  "updated": "2026-12-03",
+  "total": 479,
   "items": [
     {
       "type": "因子规则库",
       "date": "2026-12-02",
       "title": "因子库与规则库全景",
       "url": "system/index.html"
+    },
+    {
+      "type": "板块仪表盘",
+      "date": "2026-12-03",
+      "title": "A股板块每日情报仪表盘_2026-12-03",
+      "url": "dashboard/A股板块每日情报仪表盘_2026-12-03.html"
     },
     {
       "type": "操盘复盘",
@@ -135,18 +141,6 @@
       "url": "etf_flow/ETF资金流报告_20261201.html"
     },
     {
-      "type": "信号总览",
-      "date": "2026-12-01",
-      "title": "overview_20261201",
-      "url": "overview/overview_20261201.html"
-    },
-    {
-      "type": "诚实画像",
-      "date": "2026-12-01",
-      "title": "profile_20261201",
-      "url": "profile/profile_20261201.html"
-    },
-    {
       "type": "操盘复盘",
       "date": "2026-11-30",
       "title": "操盘复盘_2026-11-30",
@@ -217,18 +211,6 @@
       "date": "2026-11-30",
       "title": "ETF资金流报告_20261130",
       "url": "etf_flow/ETF资金流报告_20261130.html"
-    },
-    {
-      "type": "信号总览",
-      "date": "2026-11-30",
-      "title": "overview_20261130",
-      "url": "overview/overview_20261130.html"
-    },
-    {
-      "type": "诚实画像",
-      "date": "2026-11-30",
-      "title": "profile_20261130",
-      "url": "profile/profile_20261130.html"
     },
     {
       "type": "早报",
@@ -351,18 +333,6 @@
       "url": "etf_flow/ETF资金流报告_20261127.html"
     },
     {
-      "type": "信号总览",
-      "date": "2026-11-27",
-      "title": "overview_20261127",
-      "url": "overview/overview_20261127.html"
-    },
-    {
-      "type": "诚实画像",
-      "date": "2026-11-27",
-      "title": "profile_20261127",
-      "url": "profile/profile_20261127.html"
-    },
-    {
       "type": "操盘复盘",
       "date": "2026-11-26",
       "title": "操盘复盘_2026-11-26",
@@ -435,18 +405,6 @@
       "url": "etf_flow/ETF资金流报告_20261126.html"
     },
     {
-      "type": "信号总览",
-      "date": "2026-11-26",
-      "title": "overview_20261126",
-      "url": "overview/overview_20261126.html"
-    },
-    {
-      "type": "诚实画像",
-      "date": "2026-11-26",
-      "title": "profile_20261126",
-      "url": "profile/profile_20261126.html"
-    },
-    {
       "type": "操盘复盘",
       "date": "2026-11-25",
       "title": "操盘复盘_2026-11-25",
@@ -513,18 +471,6 @@
       "url": "etf_flow/ETF资金流报告_20261125.html"
     },
     {
-      "type": "信号总览",
-      "date": "2026-11-25",
-      "title": "overview_20261125",
-      "url": "overview/overview_20261125.html"
-    },
-    {
-      "type": "诚实画像",
-      "date": "2026-11-25",
-      "title": "profile_20261125",
-      "url": "profile/profile_20261125.html"
-    },
-    {
       "type": "操盘复盘",
       "date": "2026-11-24",
       "title": "操盘复盘_2026-11-24",
@@ -589,18 +535,6 @@
       "date": "2026-11-24",
       "title": "ETF资金流报告_20261124",
       "url": "etf_flow/ETF资金流报告_20261124.html"
-    },
-    {
-      "type": "信号总览",
-      "date": "2026-11-24",
-      "title": "overview_20261124",
-      "url": "overview/overview_20261124.html"
-    },
-    {
-      "type": "诚实画像",
-      "date": "2026-11-24",
-      "title": "profile_20261124",
-      "url": "profile/profile_20261124.html"
     },
     {
       "type": "操盘复盘",
@@ -675,18 +609,6 @@
       "url": "etf_flow/ETF资金流报告_20261123.html"
     },
     {
-      "type": "信号总览",
-      "date": "2026-11-23",
-      "title": "overview_20261123",
-      "url": "overview/overview_20261123.html"
-    },
-    {
-      "type": "诚实画像",
-      "date": "2026-11-23",
-      "title": "profile_20261123",
-      "url": "profile/profile_20261123.html"
-    },
-    {
       "type": "早报",
       "date": "2026-11-22",
       "title": "早报_2026-11-22",
@@ -715,18 +637,6 @@
       "date": "2026-11-22",
       "title": "拾光日报学习_第27期_2026-11-22",
       "url": "shiguang/拾光日报学习_第27期_2026-11-22.html"
-    },
-    {
-      "type": "信号总览",
-      "date": "2026-11-22",
-      "title": "overview_20261122",
-      "url": "overview/overview_20261122.html"
-    },
-    {
-      "type": "诚实画像",
-      "date": "2026-11-22",
-      "title": "profile_20261122",
-      "url": "profile/profile_20261122.html"
     },
     {
       "type": "早报",
