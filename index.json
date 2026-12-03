@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-03",
-  "total": 488,
+  "total": 511,
   "items": [
     {
       "type": "因子规则库",
@@ -27,6 +27,42 @@
       "url": "dashboard/A股板块每日情报仪表盘_2026-12-03.html"
     },
     {
+      "type": "早报",
+      "date": "2026-12-03",
+      "title": "早报_2026-12-03",
+      "url": "brief/早报_2026-12-03.html"
+    },
+    {
+      "type": "每日资讯",
+      "date": "2026-12-03",
+      "title": "每日资讯_2026-12-03",
+      "url": "news/每日资讯_2026-12-03.html"
+    },
+    {
+      "type": "收盘验证",
+      "date": "2026-12-03",
+      "title": "收盘验证_2026-12-03",
+      "url": "verify/收盘验证_2026-12-03.html"
+    },
+    {
+      "type": "AI闭环诊断",
+      "date": "2026-12-03",
+      "title": "AI闭环诊断_2026-12-03",
+      "url": "diagnosis/AI闭环诊断_2026-12-03.html"
+    },
+    {
+      "type": "DeepSeek分析",
+      "date": "2026-12-03",
+      "title": "DeepSeek深度分析_2026-12-03",
+      "url": "deepseek/DeepSeek深度分析_2026-12-03.html"
+    },
+    {
+      "type": "ATR止损",
+      "date": "2026-12-03",
+      "title": "ATR动态止损_20261203",
+      "url": "atr/ATR动态止损_20261203.html"
+    },
+    {
       "type": "拾光日报学习",
       "date": "2026-12-03",
       "title": "拾光日报学习_第38期_2026-12-03",
@@ -37,12 +73,6 @@
       "date": "2026-12-03",
       "title": "账户全量历史报告_20261203",
       "url": "account/账户全量历史报告_20261203.html"
-    },
-    {
-      "type": "自选股题材",
-      "date": "2026-12-03",
-      "title": "自选股列表_题材标注_2026-12-03",
-      "url": "watchlist/自选股列表_题材标注_2026-12-03.html"
     },
     {
       "type": "操盘复盘",
@@ -123,6 +153,18 @@
       "url": "etf_flow/ETF资金流报告_20261202.html"
     },
     {
+      "type": "信号总览",
+      "date": "2026-12-02",
+      "title": "overview_20261202",
+      "url": "overview/overview_20261202.html"
+    },
+    {
+      "type": "诚实画像",
+      "date": "2026-12-02",
+      "title": "profile_20261202",
+      "url": "profile/profile_20261202.html"
+    },
+    {
       "type": "操盘复盘",
       "date": "2026-12-01",
       "title": "操盘复盘_2026-12-01",
@@ -195,6 +237,18 @@
       "url": "etf_flow/ETF资金流报告_20261201.html"
     },
     {
+      "type": "信号总览",
+      "date": "2026-12-01",
+      "title": "overview_20261201",
+      "url": "overview/overview_20261201.html"
+    },
+    {
+      "type": "诚实画像",
+      "date": "2026-12-01",
+      "title": "profile_20261201",
+      "url": "profile/profile_20261201.html"
+    },
+    {
       "type": "操盘复盘",
       "date": "2026-11-30",
       "title": "操盘复盘_2026-11-30",
@@ -265,6 +319,18 @@
       "date": "2026-11-30",
       "title": "ETF资金流报告_20261130",
       "url": "etf_flow/ETF资金流报告_20261130.html"
+    },
+    {
+      "type": "信号总览",
+      "date": "2026-11-30",
+      "title": "overview_20261130",
+      "url": "overview/overview_20261130.html"
+    },
+    {
+      "type": "诚实画像",
+      "date": "2026-11-30",
+      "title": "profile_20261130",
+      "url": "profile/profile_20261130.html"
     },
     {
       "type": "早报",
@@ -387,6 +453,18 @@
       "url": "etf_flow/ETF资金流报告_20261127.html"
     },
     {
+      "type": "信号总览",
+      "date": "2026-11-27",
+      "title": "overview_20261127",
+      "url": "overview/overview_20261127.html"
+    },
+    {
+      "type": "诚实画像",
+      "date": "2026-11-27",
+      "title": "profile_20261127",
+      "url": "profile/profile_20261127.html"
+    },
+    {
       "type": "操盘复盘",
       "date": "2026-11-26",
       "title": "操盘复盘_2026-11-26",
@@ -459,6 +537,18 @@
       "url": "etf_flow/ETF资金流报告_20261126.html"
     },
     {
+      "type": "信号总览",
+      "date": "2026-11-26",
+      "title": "overview_20261126",
+      "url": "overview/overview_20261126.html"
+    },
+    {
+      "type": "诚实画像",
+      "date": "2026-11-26",
+      "title": "profile_20261126",
+      "url": "profile/profile_20261126.html"
+    },
+    {
       "type": "操盘复盘",
       "date": "2026-11-25",
       "title": "操盘复盘_2026-11-25",
@@ -525,6 +615,18 @@
       "url": "etf_flow/ETF资金流报告_20261125.html"
     },
     {
+      "type": "信号总览",
+      "date": "2026-11-25",
+      "title": "overview_20261125",
+      "url": "overview/overview_20261125.html"
+    },
+    {
+      "type": "诚实画像",
+      "date": "2026-11-25",
+      "title": "profile_20261125",
+      "url": "profile/profile_20261125.html"
+    },
+    {
       "type": "操盘复盘",
       "date": "2026-11-24",
       "title": "操盘复盘_2026-11-24",
@@ -589,6 +691,18 @@
       "date": "2026-11-24",
       "title": "ETF资金流报告_20261124",
       "url": "etf_flow/ETF资金流报告_20261124.html"
+    },
+    {
+      "type": "信号总览",
+      "date": "2026-11-24",
+      "title": "overview_20261124",
+      "url": "overview/overview_20261124.html"
+    },
+    {
+      "type": "诚实画像",
+      "date": "2026-11-24",
+      "title": "profile_20261124",
+      "url": "profile/profile_20261124.html"
     },
     {
       "type": "操盘复盘",
@@ -663,6 +777,18 @@
       "url": "etf_flow/ETF资金流报告_20261123.html"
     },
     {
+      "type": "信号总览",
+      "date": "2026-11-23",
+      "title": "overview_20261123",
+      "url": "overview/overview_20261123.html"
+    },
+    {
+      "type": "诚实画像",
+      "date": "2026-11-23",
+      "title": "profile_20261123",
+      "url": "profile/profile_20261123.html"
+    },
+    {
       "type": "早报",
       "date": "2026-11-22",
       "title": "早报_2026-11-22",
@@ -691,6 +817,18 @@
       "date": "2026-11-22",
       "title": "拾光日报学习_第27期_2026-11-22",
       "url": "shiguang/拾光日报学习_第27期_2026-11-22.html"
+    },
+    {
+      "type": "信号总览",
+      "date": "2026-11-22",
+      "title": "overview_20261122",
+      "url": "overview/overview_20261122.html"
+    },
+    {
+      "type": "诚实画像",
+      "date": "2026-11-22",
+      "title": "profile_20261122",
+      "url": "profile/profile_20261122.html"
     },
     {
       "type": "早报",

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寒洛早报 2026-12-03</title>
+<style>
+/* =============================================
+   寒洛 Design System v2 内联版
+   所有颜色/字体/间距统一从这里管理
+   ============================================= */
+:root{
+  --up:#dc2626;--up-bg:#fee2e2;--down:#16a34a;--down-bg:#dcfce7;
+  --primary:#1e3a5f;--accent:#0f766e;--score:#7c3aed;
+  --bg:#f8fafc;--bg-card:#ffffff;--text:#1e293b;
+  --text-muted:#64748b;--text-faint:#94a3b8;
+  --border:#e2e8f0;--border-light:#f1f5f9;
+  --shadow:0 1px 4px rgba(0,0,0,0.08);
+  --radius:12px;--font:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);max-width:900px;margin:0 auto;padding:20px;background:var(--bg);color:var(--text);font-size:13px;line-height:1.8}
+
+/* 头部 */
+.header{background:linear-gradient(135deg,var(--primary),var(--accent));color:white;padding:20px 24px;border-radius:var(--radius);margin-bottom:16px}
+.header h1{font-size:22px;margin-bottom:4px}
+.header .sub{opacity:0.85;font-size:13px}
+
+/* 层级标题 */
+.section{background:var(--primary);color:white;padding:10px 16px;border-radius:8px;margin-bottom:14px;font-weight:600;font-size:14px}
+
+/* 卡片 */
+.card{background:var(--bg-card);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card-title{font-size:14px;font-weight:700;color:var(--primary);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--bg);text-align:left;padding:7px 10px;font-weight:600;color:var(--text-muted);border-bottom:2px solid var(--border)}
+td{padding:7px 10px;border-bottom:1px solid var(--border-light);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.total-row td{font-weight:700;background:var(--bg)}
+
+/* 涨跌 */
+.tag-up{color:var(--up);font-weight:600}
+.tag-down{color:var(--down);font-weight:600}
+.tag-neutral{color:#f59e0b;font-weight:600}
+.win{color:var(--up);font-weight:700}
+.lose{color:var(--down);font-weight:700}
+.score{color:var(--score);font-weight:700}
+
+/* 热点标签 */
+.hot-tag{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:600}
+.hot-up{background:var(--up-bg);color:var(--up)}
+.hot-down{background:var(--down-bg);color:var(--down)}
+.hot-sector{background:#e0f2fe;color:#0369a1}
+
+/* 新闻 */
+.news-item{margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border)}
+.news-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.news-title{font-weight:600;color:var(--text);margin-bottom:4px;font-size:13px;line-height:1.5}
+.news-summary{color:var(--text-muted);font-size:12px;line-height:1.6;margin-bottom:4px}
+.news-tags{font-size:12px;color:#0891b2;margin-bottom:4px}
+.tag-pill{display:inline-block;background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:12px;margin-right:4px;font-size:11px}
+.tag-pill.pill-red{background:var(--up-bg);color:var(--up)}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px;text-align:center}
+.kpi-label{font-size:11px;color:var(--text-muted);margin-bottom:4px}
+.kpi-value{font-size:18px;font-weight:700;color:var(--text)}
+
+/* 进度条 */
+.bar-wrap{display:inline-block;width:120px;height:6px;background:var(--border);border-radius:3px;vertical-align:middle}
+.bar-fill{height:100%;background:var(--accent);border-radius:3px}
+
+/* SVG图表区 */
+.svg-section{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.svg-card{flex:1;min-width:280px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px}
+.svg-title{font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:8px}
+
+/* 悬停气泡 */
+.tooltip-wrap{position:relative;display:inline-flex;cursor:help;align-items:center}
+.tooltip-wrap .wrench{font-size:13px;opacity:.4;margin-left:3px;transition:opacity .15s}
+.tooltip-wrap:hover .wrench{opacity:1}
+.tooltip-card{display:none;position:absolute;bottom:calc(100%+6px);left:50%;transform:translateX(-50%);min-width:220px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,0.12);font-size:12px}
+.tooltip-wrap:hover .tooltip-card{display:block}
+.tooltip-card::before{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--border)}
+.tooltip-card::after{content:'';position:absolute;top:calc(100%-1px);left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--bg-card)}
+.tooltip-row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--border-light);gap:12px}
+.tooltip-row:last-child{border-bottom:none}
+.tooltip-label{color:var(--text-muted);white-space:nowrap}
+.tooltip-value{font-weight:600;text-align:right}
+.tooltip-value.up{color:var(--up)}
+.tooltip-value.down{color:var(--down)}
+
+/* 折叠 */
+.fold-trigger{display:flex;align-items:center;padding:10px 0;cursor:pointer;font-size:13px;color:var(--text-muted);border-bottom:1px solid var(--border-light);user-select:none}
+.fold-trigger:hover{color:var(--primary)}
+.fold-body{padding:12px 0}
+.fold-body.collapsed{display:none}
+.fold-arrow{margin-right:6px;font-size:11px;transition:transform .15s}
+.fold-trigger.open .fold-arrow{transform:rotate(90deg)}
+
+/* 响应式 */
+@media(max-width:768px){body{padding:12px}.card{padding:14px}.svg-section{flex-direction:column}.kpi-grid{grid-template-columns:1fr 1fr}}
+
+/* 页脚 */
+.footer{text-align:center;color:var(--text-faint);font-size:11px;margin-top:20px}
+</style>
+</head>
+<body>
+
+<!-- 头部 -->
+<div class="header">
+  <h1>🦞 寒洛早报</h1>
+  <div class="sub">2026-12-03 07:30 · 自动生成</div>
+</div>
+
+<!-- SVG图表区 -->
+<div class="svg-section">
+  <div class="svg-card">
+    <div class="svg-title">📊 大盘指数涨跌</div>
+    <svg width="300" height="90" xmlns="http://www.w3.org/2000/svg"><text x="4" y="20" font-size="11" fill="#1e293b">上证指数</text><rect x="80" y="8" width="200" height="16" fill="#f1f5f9" rx="3"/><rect x="80" y="8" width="4.7736" height="16" fill="#dc2626" rx="3"/><text x="285" y="20" font-size="10" fill="#dc2626" text-anchor="end" font-weight="600">+0.40%</text><text x="4" y="54" font-size="11" fill="#1e293b">深证成指</text><rect x="80" y="42" width="200" height="16" fill="#f1f5f9" rx="3"/><rect x="80" y="42" width="6.6504" height="16" fill="#dc2626" rx="3"/><text x="285" y="54" font-size="10" fill="#dc2626" text-anchor="end" font-weight="600">+0.55%</text><text x="4" y="88" font-size="11" fill="#1e293b">创业板指</text><rect x="80" y="76" width="200" height="16" fill="#f1f5f9" rx="3"/><rect x="80" y="76" width="7.3919999999999995" height="16" fill="#dc2626" rx="3"/><text x="285" y="88" font-size="10" fill="#dc2626" text-anchor="end" font-weight="600">+0.62%</text><text x="4" y="122" font-size="11" fill="#1e293b">科创50</text><rect x="80" y="110" width="200" height="16" fill="#f1f5f9" rx="3"/><rect x="80" y="110" width="22.799999999999997" height="16" fill="#dc2626" rx="3"/><text x="285" y="122" font-size="10" fill="#dc2626" text-anchor="end" font-weight="600">+1.90%</text></svg>
+  </div>
+  <div class="svg-card">
+    <div class="svg-title">💼 持仓盈亏分布</div>
+    <svg width="320" height="130" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="65" x2="320" y2="65" stroke="#e2e8f0" stroke-width="1"/><rect x="142" y="65" width="36" height="45.0" fill="#16a34a" rx="3"/><text x="160" y="126" text-anchor="middle" font-size="10" fill="#64748b">生益科</text><text x="160" y="122.0" text-anchor="middle" font-size="9" fill="#16a34a" font-weight="600">-41.5%</text></svg>
+  </div>
+</div>
+
+<!-- 第一层：今日必读 -->
+<div class="section">📊 今日必读</div>
+
+<div class="card">
+  <div class="card-title">大盘指数</div>
+  <table>
+    <tr><th>指数</th><th>收盘</th><th>涨跌</th></tr>
+    <tr><td>上证指数</td><td>3,667.76</td><td class="tag-up">▲ +0.40%</td></tr>
+<tr><td>深证成指</td><td>11,062.43</td><td class="tag-up">▲ +0.55%</td></tr>
+<tr><td>创业板指</td><td>2,484.30</td><td class="tag-up">▲ +0.62%</td></tr>
+<tr><td>科创50</td><td>1,397.74</td><td class="tag-up">▲ +1.90%</td></tr>
+
+  </table>
+</div>
+
+<div class="card">
+  <div class="card-title">持仓盈亏</div>
+  <table>
+    <tr><th>股票</th><th>现价</th><th>成本</th><th>盈亏%</th><th>盈亏额</th></tr>
+    <tr><td>生益科技</td><td>77.85</td><td>133.16</td><td class="tag-down">▼ -41.54%</td><td>-82,965</td></tr>
+<tr class="total-row"><td colspan="2">合计</td><td>-</td><td class="tag-down">▼ -41.54%</td><td>-82,965</td></tr>
+
+  </table>
+</div>
+
+<div class="card">
+  <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+    <span>建仓TOP10</span>
+    <button class="btn-copy" onclick="copyTop10(this)" style="font-size:11px;padding:4px 12px;background:var(--accent);color:white;border:none;border-radius:6px;cursor:pointer">📋 复制建仓建议</button>
+  </div>
+  <table>
+    <tr><th>#</th><th>股票</th><th>信号</th><th>评分</th><th>买入区间</th><th>止损</th></tr>
+    
+  </table>
+</div>
+<div id="top10-copy-text" style="display:none">📋 寒洛建仓建议 2026-12-03
+</div>
+
+<!-- 热点监测 -->
+<div class="card"><div class="card-title">🔥 热点监测</div><table><tr><th>类型</th><th>股票/板块</th></tr><tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>920092 +29.97%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>920564 +29.93%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>300366 +20.03%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>688386 +20.01%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>300270 +20.00%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🟢跌幅</span></td><td>688246 -8.23%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🟢跌幅</span></td><td>600156 -7.78%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🟢跌幅</span></td><td>002241 -7.75%</td></tr>
+</table></div>
+
+<!-- 第二层：市场情报 -->
+<div class="section">📰 市场情报</div>
+
+<div class="card">
+  <div class="card-title">重大公告（关联自选股）</div>
+  <div class="news-item"><div class="news-tags"><div class="news-title">2026-12-02 华宇软件:关于北京华宇软件股份有限公司2026年限制性股票激励计划(草案)之法律意见书</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-02 华宇软件:第九届董事会第十一次会议决议公告</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-02 华宇软件:2026年限制性股票激励计划激励对象名单</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-02 华宇软件:北京华宇软件股份有限公司2026年限制性股票激励计划(草案)</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-02 华宇软件:北京华宇软件股份有限公司2026年限制性股票激励计划(草案)摘要</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-02 华宇软件:2026年限制性股票激励计划自查表</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-02 华宇软件:关于召开2026年第二次临时股东会的通知</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-02 华宇软件:2026年限制性股票激励计划实施考核管理办法</div></div>
+
+</div>
+
+<div class="card">
+  <div class="card-title">快讯速递</div>
+  <div class="news-item"><div class="news-title">利比亚“国民军”称在利西部乌军参与袭击俄船</div><div class="news-summary">利比亚“国民军”当地时间2日发布声明说，部署在利比亚西部的乌克兰军事力量直接参与了针对班加西海军基地内俄罗斯船只的袭击，并称袭击动用了从阿尔巴尼亚沿岸出发的无人艇。利“国民军”将此次袭击定性为敌对行为，称袭击侵犯利比亚的主权和领土完整，并要求乌克兰和阿尔巴尼亚做出正式澄清，保证此类事件不再发生。利“国民军”表示，已着手调查此次袭击的策划者、实施者以及提供支持和后勤协助的相关方，并核实其是否与驻扎在利比亚西部的外国军事力量有关联。利“国民军”强调，利比亚并非俄乌冲突的参与方，绝不接受其领土被用于外国军事行动，也不允许冲突蔓延至地中海地区。（央视新闻）</div></div>
+<div class="news-item"><div class="news-title">A股10只主流指数调整成份股 超万亿基金将被动调仓</div><div class="news-summary">近期，A股市场一大批指数迎来成份股调整。从12月11日开始，样本调整将逐渐正式生效。根据中证指数公司消息，本轮调整的指数中，包括沪深300、中证A500、上证50、科创50等10只重要主流指数。根据证券时报记者统计，10只重要指数挂钩的基金规模达1.72万亿元。指数样本完成调整后，跟踪这些指数的上市指数基金也需要同步调仓。沪上一家大型公募投研人士对证券时报记者表示，被动指数基金的核心目标是复制指数表现，以跟踪偏离度、跟踪误差为核心约束。指数规则自带缓冲区、单次调整比例上限、备选样本池等机制，可以从源头控制指数本身的换手。基金管理人一般会提前测算各标的调整金额，结合多只跟踪产品的头寸统筹安排，在指数生效窗口期内平稳落地；另外，ETF也可利用实物申赎、现金替代、大宗、盘后固定价交易等特有机制，完成组合切换。(人民财讯)</div></div>
+<div class="news-item"><div class="news-title">Meta据悉接近达成协议，拟从谷歌与黑石合资企业租赁AI芯片</div><div class="news-summary">据报道，Meta即将与Crux AI达成一项协议，租赁其人工智能芯片，交易总额预计将达数百亿美元。Crux AI是一家由黑石集团和谷歌母公司Alphabet共同支持的算力公司。报道称，Meta还将与谷歌云达成另一项算力协议，该协议价值同样可能高达数百亿美元。（界面新闻）</div></div>
+<div class="news-item"><div class="news-title">毛里塔尼亚公布救援情况称不能证实有移民船沉没</div><div class="news-summary">努瓦克肖特消息：毛里塔尼亚海岸警卫队2日发布声明说，因多家媒体报道称一艘移民船于11月28日在毛里塔尼亚附近海域沉没，毛海岸警卫队特此作出澄清，尚无确凿信息证明报道所述内容。声明说，毛海岸警卫队于11月28日14时在北部城市努瓦迪布附近海域救援了一艘载有177名非法移民的船只，其中一名儿童死亡。经现场无国界医生组织的医疗人员确认，这名儿童在下船时身体虚弱。声明强调，目前掌握的信息仅限于上述救援行动。声明呼吁各方从官方渠道获取信息，以避免传播未经证实的信息。国际移民组织2日稍早时说，一艘移民船在毛里塔尼亚沿海倾覆，恐有100多人遇难。近年来，一些移民从塞内加尔出发或经由该国，试图前往西班牙加那利群岛。国际移民组织指出，这条海上移民路线存在多重危险，时常造成移民死亡或失踪。(新华社)</div></div>
+<div class="news-item"><div class="news-title">外资密集发布新一年展望：增长韧性犹在 投资难度提升</div><div class="news-summary">近期，贝莱德、路博迈、安联、富达、景顺等多家外资机构陆续发布2027年投资展望。多家机构对明年全球经济普遍给出“韧性”判断，但同时提示通胀黏性、利率高位与资金成本上升正在抬高各类资产获取回报的门槛，“审慎甄选”“保持灵活”成为多份展望的共同表述。AI仍是贯穿各家机构展望的核心主线，但关注点已由基础设施建设转向投资“兑现”——庞大资本开支能否转化为实际盈利与资本回报，被视为2027年最关键的考验。另外，传统股债组合的分散效果受到质疑，黄金、商品及私募市场等多元工具被寄予厚望。（中国证券报）</div></div>
+<div class="news-item"><div class="news-title">外资银行持续加码中国财富管理业务</div><div class="news-summary">12月1日，汇丰银行（中国）有限公司（简称“汇丰中国”）宣布，在上海开设第三家财富管理旗舰网点。记者了解到，继2024年1月份首家财富管理旗舰网点揭幕以来，汇丰中国的旗舰网点已覆盖了11个主要城市。近年来，多家外资银行加速布局财富管理赛道。例如，2026年1月29日，渣打中国深圳湾支行优先私人理财中心正式开业。天府立言金融研究院院长曾刚表示，外资银行持续加码中国财富管理，首先是看中市场的长期潜力。我国居民财富规模持续增长，高净值和中产人群不断扩大，专业财富管理的需求快速释放。其次，金融业高水平对外开放持续推进，外资持股比例限制取消，业务准入和牌照审批不断优化，外资机构在华展业的制度环境更稳定。最后，从自身战略看，财富管理属于轻资本、收入稳定的业务，正好能发挥外资银行全球资产配置、跨境服务和投研的长处，是在华业务转型、提升盈利的现实选择。（证券日报）</div></div>
+<div class="news-item"><div class="news-title">乌方称基辅遭袭 德国称使馆在袭击中受损</div><div class="news-summary">当地时间12月2日，乌克兰基辅市军事管理局通报称，当天俄军对基辅发动袭击，造成人员伤亡。乌克兰与德国方面还称，德国驻乌克兰大使馆在袭击中受损。对此，俄罗斯方面暂未作出回应。乌克兰总统泽连斯基2日称，俄军持续对基辅市及基辅州发动无人机袭击，基辅历史城区、国家歌剧院周边、德国驻乌大使馆、民居与能源设施受损。乌克兰国防部2日在社交媒体发文称，一架俄罗斯无人机当天袭击了位于基辅市中心的德国大使馆入口。德国外交部长瓦德富尔表示，位于基辅的德国使馆外发生爆炸造成严重财产损失，使馆建筑本身也受到损坏。他同时称，德国不会因此受到威慑，将继续支持乌克兰。（央视新闻）</div></div>
+<div class="news-item"><div class="news-title">埃森科特力推以色列新政府如期就职 仍面临阻力</div><div class="news-summary">随着12月6日以色列首轮组阁期限日益临近，正直党领导人埃森科特正在全力推动新政府组阁成功、如期就职。从最新动态看，当前组阁进程有两条清晰路径，但依然面临两大关键的现实阻力。路径一，是拉拢拥有7席的极端正统派宗教政党“圣经犹太教联盟”加入新政府。这样一来，反对派阵营的席位将从目前的48席增至55席，虽然距离议会半数门槛还差6席，但已超过内塔尼亚胡阵营席位，足以稳定局势，届时只需争取阿拉伯裔政党在议会投票中支持甚至弃权，新政府就能顺利过关。路径二，如果宗教政党最终不肯加入，埃森科特就必须直接依托阿拉伯裔政党的外部支持，先行组建“少数派政府”宣誓就职。以媒体称，无论哪种路径，埃森科特都倾向于如期宣布组阁成功，先尽早结束内塔尼亚胡看守政府执政，避免夜长梦多，给内塔尼亚胡阵营留下更多阻挠空间。不过，新政府如期就职仍面临两大现实阻力。阻力一，是宗教人士服役谈判陷入僵局。“圣经犹太教联盟”坚持全面免除宗教人士兵役，正直党明确表示这一要求无法通过高等法院审查；而反对派内部的团结党领导人贝内特又坚持，必须先谈妥这一问题，他才会支持新政府成立。阻力二，是反对派内部出现裂痕。以媒披露，包括议长卡哈纳在内的多名正直党议员，反对组建依赖阿拉伯裔政党支持的新政府，看守政府阵营正借机试图拉拢部分议员倒戈。总体来看，埃森科特表现出新政府如期落地的决心，但是其能否弥合内部分歧并破解服役僵局，仍存在变数。（央视新闻）</div></div>
+<div class="news-item"><div class="news-title">美国总统特朗普正在征询人选，评估由谁接替五角大楼负责人赫格塞思</div><div class="news-summary">美国总统特朗普正在征询人选，评估由谁接替五角大楼负责人赫格塞思。（新浪财经）</div></div>
+<div class="news-item"><div class="news-title">“短跑标准”错配“长跑选手” 长钱投资端改革待加力</div><div class="news-summary">近日，国务院常务会议明确，完善保险、企业年金、社保基金等中长期资金入市支持引导政策，不断壮大中长期投资力量，为“长钱长投”进一步打开了制度空间。在近年来一系列鼓励中长期资金入市政策的持续指引下，投资端改革先行先试，为长钱长投搭建了创新机制，如保险资金长期股票投资试点分期分批落地，已投入运作的试点基金拉长了部分股票的持仓周期。不过，记者近期调研多家险资机构和年金管理机构了解到，在中长期资金的投资运作中，“长钱短投”现象依然存在，考核周期偏短，是受访者共同提及的堵点。专家认为，较短周期的考核对于长期资金而言，就像是以“短跑标准”考察“长跑选手”的表现，二者存在较大的期限错配，这对长期投资行为造成一定干扰。业内人士建议，包括拉长考核周期在内的投资端改革仍有待深化，持续优化险资等中长期资金的激励规则与制度环境，让长钱能够长投、长留，真正成为资本市场的耐心资本。（中国证券报）</div></div>
+<div class="news-item"><div class="news-title">OpenAI与Cowboy Labs商讨收购事宜</div><div class="news-summary">该公司运营一个开发者AI智能体交易市场。Cowboy Labs于2025年11月成立，上月携500万美元种子轮融资对外亮相，主打AI智能体安全通信与数据存储服务。用户在平台调用智能体时，系统会在隔离沙箱中运行智能体副本，保护用户数据与开发者代码。创始人查尔斯·德普尤为资深科技高管、投资人，曾在Snap任职近六年，担任工程高级总监、临时首席信息安全官。AI智能体是OpenAI多款产品的核心，包括代码平台Codex以及9月推出的个人AI智能体Dots。本次收购谈判状态不明，有消息称近期仍在推进，也有消息表示谈判已暂停。（新浪财经）</div></div>
+<div class="news-item"><div class="news-title">私募12月信心指数出炉 超五成管理人对后市持积极预期</div><div class="news-summary">站在12月的起点，私募对后市态度愈发积极。12月“排排网·中国对冲基金经理A股信心指数”报告显示，超过九成私募基金经理对12月市场表现持中性或积极态度，持谨慎态度的私募占比仅为5%。与此同时，在加减仓计划上，近25%的私募计划在12月加仓。（上海证券报）</div></div>
+<div class="news-item"><div class="news-title">国际长线资本增配中国资产 聚焦AI与先进制造</div><div class="news-summary">全球市场持续波动之际，海外长线资金正加大对中国资产的配置力度。多方数据显示，主权财富基金、海外主动基金及大型资管机构同步释放加仓信号。在多家外资看来，中国资产估值处在合理区间，企业盈利预期持续上修，且收益特征与海外主要市场不同，能够为全球投资组合提供资产配置和分散风险的价值。从投资方向来看，人工智能、先进制造等领域是其重点关注的对象。（上海证券报）</div></div>
+<div class="news-item"><div class="news-title">特朗普媒体与科技集团与Coinbase Credit签署主贷款协议</div><div class="news-summary">特朗普媒体与科技集团于2026年11月29日与Coinbase Credit签署主贷款协议。（新浪财经）</div></div>
+<div class="news-item"><div class="news-title">COMEX黄金期货涨1.65%，报3687.6美元/盎司</div><div class="news-summary">COMEX黄金期货涨1.65%，报3687.6美元/盎司；COMEX白银期货涨3.52%，报44.795美元/盎司。</div></div>
+<div class="news-item"><div class="news-title">据悉美国国家安全局敦促立即升级加密技术</div><div class="news-summary">据报道，美国国家安全局（NSA）当地时间周三发文呼吁立即加快现代加密技术的升级进程，称多家人工智能公司已私下披露相关发现，现有加密系统可能因此面临风险。（财联社）</div></div>
+<div class="news-item"><div class="news-title">白宫考虑以行政令落实资本利得通胀指数化</div><div class="news-summary">美国白宫正研究方案，拟由特朗普通过行政令，按照通胀水平对资本利得进行指数调整。美国国家经济委员会主任哈塞特将于周五召集会议研讨此事。（新浪财经）</div></div>
+<div class="news-item"><div class="news-title">德国拟斥资67亿欧元加强太空军事能力</div><div class="news-summary">总台记者当地时间12月2日获悉，德国政府计划斥资67亿欧元研发和采购太空军事装备，填补德国联邦国防军在太空进攻能力方面的空白。相关采购方案计划于今年年底前提交德国联邦议院审批。有消息称，德国政府机密文件显示，该方案涉及反卫星激光武器、军事侦察卫星系统、移动卫星地面控制站等多个项目。德国政府希望通过实施相关项目，使德军具备干扰、攻击其他国家卫星以及保护本国卫星的能力，为到2029年形成太空作战能力奠定基础。（央视新闻）</div></div>
+<div class="news-item"><div class="news-title">日本计划将公司债市场规模扩大一倍至300万亿日元，以补充银行贷款</div><div class="news-summary">据报道，日本计划将公司债市场规模扩大一倍至300万亿日元，以补充银行贷款。</div></div>
+<div class="news-item"><div class="news-title">英国警方逮捕两名涉嫌协助伊朗情报机构的人员</div><div class="news-summary">英国警方12月2日表示，已逮捕两名涉嫌协助伊朗对外情报机构的人员。英国反恐警务部门表示，一名45岁男子和一名28岁女子于12月1日依据《国家安全法》被捕，目前仍被警方拘留。英国反恐警务部门还表示，此次逮捕行动与近期其他国家安全相关调查无关，其中包括今年9月英国皇家空军费尔福德空军基地发生的事件。（央视新闻）</div></div>
+
+</div>
+
+<!-- 页脚 -->
+<div class="footer">
+  寒洛早报 · 2026-12-03 · 数据来源：Tushare / 东方财富 / 同花顺
+</div>
+
+<script>
+function copyTop10(btn) {
+  var text = document.getElementById('top10-copy-text').textContent.trim();
+  if (!text) { alert('建仓建议数据未生成'); return; }
+  navigator.clipboard.writeText(text).then(function() {
+    var orig = btn.textContent;
+    btn.textContent = '✅ 已复制';
+    btn.style.background = '#16a34a';
+    setTimeout(function() { btn.textContent = orig; btn.style.background = ''; }, 1500);
+  }).catch(function() {
+    // fallback
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✅ 已复制';
+    setTimeout(function() { btn.textContent = '📋 复制建仓建议'; }, 1500);
+  });
+}
+</script>
+
+</body>
+</html>
