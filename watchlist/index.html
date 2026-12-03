@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>自选股题材 - 寒洛交付中心</title>
+<title>自选股池 - 寒洛交付中心</title>
 <style>
   :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -29,8 +29,8 @@
 </head>
 <body>
   <a class="back" href="../">← 返回总目录</a>
-  <div class="list-title">自选股题材</div>
-  <div class="list-sub">共 1 份 · 按日期倒序 · <span style="color:var(--red)">NEW</span>=新增未读，点开即消除</div>
+  <div class="list-title">自选股池</div>
+  <div class="list-sub">共 2 份 · 按日期倒序 · <span style="color:var(--red)">NEW</span>=新增未读，点开即消除</div>
   <div id="list"></div>
   <div class="foot">寒洛 · 自动更新</div>
 <script>
@@ -51,8 +51,8 @@ function isNew(date, url) {
   return d >= cutoff && !getReadSet().has(url);
 }
 
-const TYPE = "自选股题材";
-const data = {"items": [{"type": "自选股题材", "date": "2026-12-03", "title": "自选股列表_题材标注_2026-12-03", "url": "watchlist/自选股列表_题材标注_2026-12-03.html"}]};
+const TYPE = "自选股池";
+const data = {"items": [{"type": "自选股池", "date": "2026-12-03", "title": "自选股池", "url": "watchlist/自选股池.html"}, {"type": "自选股池", "date": "2026-12-03", "title": "自选股列表_题材标注_2026-12-03", "url": "watchlist/自选股列表_题材标注_2026-12-03.html"}]};
   const items = data.items.filter(i => i.type === TYPE).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   const list = document.getElementById('list');
   items.forEach(i => {
