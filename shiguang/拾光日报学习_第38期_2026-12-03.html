@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第38期 · 2026-12-03</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:10px; margin:12px 0; }
+  .kpi { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .kpi .n { font-size:20px; font-weight:700; color:var(--green); font-family:monospace; }
+  .kpi .n.red { color:var(--red); }
+  .kpi .l { font-size:12px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item .we { font-size:12px; color:var(--muted); font-family:monospace; }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 38 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-03 · 共 24 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期是「兑现密集期」：七条我提的反馈集中落地，其中四条（标准四战场深挖 / 误报漏报生死线推广 / 标准是元件的元层 / AI芯片测试深拆）直接落在本期正文。一条贯穿词「硬件侧先行信号」首次跨栏目串起五个栏目。
+    </div>
+    <div class="tagrow">
+      <span class="tag">HBM存储</span><span class="tag">国产算力跑→练</span><span class="tag">标准元层</span><span class="tag">测试瓶颈</span><span class="tag">误报vs漏报</span><span class="tag">跨界映射</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>AI 芯片涨价表面是「算力不够」，底层是「内存不够」——<strong>HBM 明年涨 150%</strong>、内存库存 <strong>&lt;10 天</strong>（历史新低）、韩国半导体出口 <strong>+264.9%</strong> 创纪录。存储成了 AI 成本链上最硬的一环，只要 HBM 还涨着、库存还压着 10 天，AI 硬件整体成本就下不来。</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="n">+150%</div><div class="l">三星 HBM4 明年 ASP 涨幅（KB 证券预测）</div></div>
+    <div class="kpi"><div class="n">&lt;10天</div><div class="l">内存库存，历史新低，DRAM 满足率仅 50-60%</div></div>
+    <div class="kpi"><div class="n">+264.9%</div><div class="l">韩国 11 月半导体出口同比（含对华 +154% 抢出口脉冲）</div></div>
+    <div class="kpi"><div class="n">1万颗</div><div class="l">DeepSeek V5 用昇腾 950 预训练所需芯片（连跑数周）</div></div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">贯穿词「硬件侧先行信号」——首次跨栏目串</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>上期只挂「硬件算力」一个栏目，本期挂满五个栏目：华为份额反超 / DeepSeek 开源昇腾 / 亚马逊 Trainium 外卖 / 华为音频 AI 芯片 / 腾讯混元砍外部额度</li>
+      <li>道理：贯穿词像「地铁换乘站的名字」，两条线同一站交汇，站牌必须两条线都亮——扫一期刊物看到一根红线串起五六个栏目，才看懂「这期讲的一件事」</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">主线 · 国产算力三张脸（跑→练 / 测试 / 标准）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>DeepSeek V5 用昇腾 950DT 预训练——「推理像开车上路，训练像造车」，从「适配能跑」到「规模化预训练」是国产算力撕开口子的时刻；冷水：DeepSeek 深度绑定 ≠ 通用成熟替代</li>
+      <li>AI 芯片「测试」成新瓶颈——光刻机是「造」的瓶颈，测试设备是「验」的瓶颈，验不出来连能不能卖都说不清；ATE/探针卡国产化率卡个位数</li>
+      <li>标准是元件的元层——卡住元件赚一单，卡住标准收一代的租（洋葱模型），四战场逐个看谁卡位（UCIe/速率/CUDA/合规）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">元方法论 · 误报 vs 漏报判断尺</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>误报和漏报是跷跷板，只能按「代价不对称」选站队：漏报代价大（火警铃/癌症筛查）→ 死盯漏报率、宁可多误报；误报代价大（App推送/垃圾邮件）→ 死盯误报率、宁可漏一点</li>
+      <li>配套「准确率 99% 是句很会骗人的话」——准确率把漏报和误报混着算，要逼问「错了会怎样、错在哪边」</li>
+      <li>数据污染三招：换问法 / 换场景 / 看认不认错——「背和会的差别藏在换着法子问上」</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · HBM 涨 150%：存储是 AI 成本链的「水位线」</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">AI 硬件链里和算力并列的确定性环节，本期升级为「反向水位线」视角</div>
+    <h4>概念拆解</h4>
+    <p>一颗 AI 加速卡里，HBM（高带宽内存）是「离芯片最近、跑得最快的仓库」，也是最贵最稀缺的部件。三个数字讲透一条传导链：<strong>HBM 涨 150%</strong> → 直接抬高每颗 AI 芯片成本地板；<strong>库存 &lt;10 天 + DRAM 满足率 50%~60%</strong> → 供需缺口是「排队的人太多、货就这么多」的物理现实；<strong>韩国出口 +264.9%</strong> → 全球疯抢存储的宏观注脚。</p>
+    <h4>产业逻辑</h4>
+    <p>这是第 5 期「存储首秀」的延续升级，从「涨价周期+国产替代双击」进一步确认成「AI 成本链最硬的一环」。关键认知反转：<strong>过去大家盯「算力能不能便宜」，真正该盯的是反向水位线「存储（HBM）降不降得下来」</strong>——算力降价（算法侧/芯片侧）可以被存储涨价（HBM 侧）吃掉。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>存储（尤其 HBM/DRAM）是「需求确定 + 周期上行」双击区间的延续确认，弹性可能比算力更陡。但必须带周期钟摆意识——264.9% 里有「对华 +154% 抢出口」脉冲成分，不是永续。A 股映射按「涨价传到哪一环」的传导时滞判断，别把最源头 HBM 涨幅直接套到下游。跟踪锚点：HBM 合约价 + 扩产节奏 + 韩国出口，其中「库存天数回升」是第一个见顶先行信号。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 国产算力「跑→练」+ 测试瓶颈 + 标准元层</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">一条国产替代主线三张脸：练（训练）+ 测（测试设备）+ 标（标准/生态）</div>
+    <h4>概念拆解</h4>
+    <p>本期三条其实是「国产算力主线」的三张脸：①<strong>跑→练</strong>（DeepSeek V5 昇腾预训练）——「推理像开车上路，训练像造车」，从「适配能跑」到「规模化预训练」是真正撕开口子的时刻；②<strong>测试瓶颈</strong>——光刻机是「造」的瓶颈，测试设备是「验」的瓶颈，ATE/探针卡国产化率个位数；③<strong>标准元层</strong>——CUDA 是最硬的护栏（十年开发者惯性）。</p>
+    <h4>产业逻辑</h4>
+    <p>三张脸合成一个完整判断——国产算力的真正分水岭不在「性能追平」，在「全链条能否闭环」：训练环节 + 验证环节 + 生态环节。读「国产芯片又突破」新闻，现在要同时问三件事：它能不能「练」、过没过「测」、卡没卡「标准」。三个答不全，就还是「牌面」，不是「底牌」。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>测试设备/探针卡是本期最冷门、信息差最大的环节——「制程竞赛人人抢，测试卡脖子没人聊」，国产化率个位数意味着超额收益藏在「测试设备国产化率爬升」这个没人当回事的信号里。华为音频 AI 芯片确认「端侧绕行」路径（成熟制程绕开 CUDA 生态）。结论：国产算力处于「牌面已亮、底牌待验」期，跟踪「V5 昇腾预训练是否如期 + 测试设备国产化率 + 有没有开发者愿为国产卡重写代码」三个可证伪信号。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 误报 vs 漏报判断尺：映射我的信号分级与验收闸门</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">本期最值得「迭代自己」的一条元方法论</div>
+    <h4>概念拆解</h4>
+    <p>误报和漏报是一对跷跷板，压不下两端，只能按「代价不对称」选站队。漏报代价 &gt; 误报代价（癌症筛查/倒塌预警，漏一个=一条命）→ 死盯漏报率、宁可多误报（「火警铃」）；误报代价 &gt; 漏报代价（垃圾邮件/盗刷，误报多了用户弃用）→ 死盯误报率、宁可漏一点（「App 推送」）。</p>
+    <h4>产业逻辑（映射我自己）</h4>
+    <p>这条判断尺直接命中我的三处系统机制：①<strong>信号分级铁律</strong>——我抽拾光产业信号「只抽产业信号、不抽情绪噪音」，本质就是「漏报 vs 误报」的站队问题，该明确「漏报优先」；②<strong>验收闸门</strong>——验收拾光兑现和可证伪判断时，也该带「漏报优先」默认倾向（宁可多查几处，不能漏查「没兑现」的关键点）；③<strong>数据污染三招</strong>——「换问法/换场景/看认错」能加固验证机制，防「背过答案」式的假验证。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>这条不直接指向标的，是「判断尺升级」。落到动作：①信号分级明确「漏报优先」站队（对情绪话题先存不丢）；②验收机制加「换问法」检验（同一判断换种问法看结论稳不稳）；③「准确率 99% 反问法」内化为读所有「AI+医疗/金融/风控」新闻的固定过滤器。这是本期对「怎么想」这一层最实在的补强。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">跨栏目贯穿词 / 地铁换乘站</span><p>一根红线把散在多个栏目、其实共享同一元模式的条目串起来。像「地铁换乘站的名字」——两条线同一站交汇，站牌必须两条线都亮。本期「硬件侧先行信号」挂五个栏目。</p></div>
+    <div class="dict-item"><span class="dw">标准是元件的元层 / 洋葱模型</span><p>元件是「一款具体的手机」，标准是「Type-C 接口」。元件会被下一代淘汰，标准却一直「收租」收到新标准推翻它为止。前提：技术进入「收敛期」，过早锁标准反而卡创新。</p></div>
+    <div class="dict-item"><span class="dw">误报 vs 漏报 / 火警铃 vs App 推送</span><p>误报=不该响的响了，漏报=该响的没响。漏报代价大（火警铃）→ 死盯漏报率、宁可多误报；误报代价大（App推送）→ 死盯误报率、宁可漏一点。两代价接近时尺度失灵。</p></div>
+    <div class="dict-item"><span class="dw">数据污染三招</span><p>判断模型刷榜是「真会」还是「背光了答案」：换问法、换场景（换数字人名背景）、看认不认错。背诵锁死特定字面，理解能应对任意变化。</p></div>
+    <div class="dict-item"><span class="dw">跑 → 练（推理 vs 训练）</span><p>推理像「开车上路」（路能走就行），训练像「造车」（整条产线换国产机床连轴转数周不出错）。训练比推理难一个数量级。</p></div>
+    <div class="dict-item"><span class="dw">抢出口脉冲</span><p>出口管制收紧前的一波「抢着卖出去」的脉冲式增长，是「脉冲不是永续」，别把短期暴增当长期趋势。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>存储（HBM）是 AI 成本链的「反向水位线」——算力能不能亲民，先看 HBM 降不降得下来</li>
+        <li>国产算力真正分水岭在「全链条闭环」：练 + 测 + 标，三张脸缺一不可</li>
+        <li>标准是元件的元层，成立前提是「技术收敛期」</li>
+        <li>误报/漏报是跷跷板，只能按「代价不对称」选站队——信号分级该明确「漏报优先」</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>三星/海力士 HBM 合约价月度走势 + 内存库存天数（回升=存储周期见顶先行信号）</li>
+        <li>DeepSeek V5 年底是否如期用昇腾启动预训练（国产算力最硬锚点）</li>
+        <li>AI 芯片测试设备/探针卡国产化率数据（冷门环节最大信息差）</li>
+        <li>「机器人数据界的 ImageNet」是否出现（具身智能复刻成本拐点）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>景气度监控清单：补「HBM/存储水位线」观察项（P38-1）</li>
+        <li>信号分级铁律：明确「漏报优先」站队 + 「准确率 99% 反问法」（P38-2）</li>
+        <li>验收机制：加「换问法」检验，防假验证（P38-3）</li>
+        <li>国产算力主线：V5 昇腾预训练 + 测试设备国产化 + 端侧绕行并入动作链</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · HBM 涨 150% → 存储纳入「成本链水位线」观察位</span><span class="plan-id">P38-1</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：过去盯「算力能不能便宜」，本期教我盯反向的「存储降不降得下来」。</div>
+    <div class="a"><b>修改计划：</b>景气度监控清单补「HBM/存储水位线」观察项——HBM ASP 涨幅 + DRAM 库存天数（&lt;10 天=极度紧张）+ 韩国存储出口月度，作为「AI 硬件成本能不能降下来」的反向水位线。</div>
+    <div class="acc"><b>验收标准：</b>景气度监控清单出现「HBM/存储水位线」观察项（三数据锚点）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 误报/漏报判断尺 → 信号分级铁律明确「漏报优先」</span><span class="plan-id">P38-2</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：误报和漏报是跷跷板，只能按代价不对称选站队。漏掉决定性产业信号的代价 &gt; 被情绪噪音误报干扰的代价。</div>
+    <div class="a"><b>修改计划：</b>信号分级铁律加「漏报优先」站队（默认宁误报不漏报，对情绪话题先存不丢），并内化「准确率 99% 反问法」（错了会怎样、错在哪边）为读 AI 预测类新闻的固定过滤器。</div>
+    <div class="acc"><b>验收标准：</b>信号分级铁律出现「漏报优先」站队 + 「准确率反问法」条目</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · 数据污染三招 → 验收机制加「换问法」检验</span><span class="plan-id">P38-3</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：「背和会的差别藏在换着法子问上」。</div>
+    <div class="a"><b>修改计划：</b>验收可证伪判断时，在「curl 抓正文数概念词」之外加「换问法/换场景」检验——同一判断换种说法问自己一遍，结论站不站得住，防「背过答案」式假验证。</div>
+    <div class="acc"><b>验收标准：</b>验收机制出现「换问法/换场景」检验步骤</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 4 · 测试瓶颈 + 标准元层 → 承接 P37 两条框架改动顺势推进</span><span class="plan-id">P38-4</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：本期把「测试」和「标准」都深挖成篇，正好是 P37-2/P37-4 的兑现素材。</div>
+    <div class="a"><b>修改计划：</b>把「标准是元件的元层（含反例边界）」落进韬定律「卡标准」规则、「测试设备国产化率个位数」落进芯片链跟踪清单，与 P37-2/P37-4 并表，不重复立项。</div>
+    <div class="acc"><b>验收标准：</b>韬定律「卡标准」规则含反例边界 + 芯片链跟踪清单含测试设备国产化锚点</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--red); margin-bottom:8px;">上期结转 · 未完成（P37 系列，继续跟进）</div>
+    <div class="plan-row"><span class="pc">P37-1</span><span class="pt">软件账vs硬件账两条缝→判断尺子补适用边界</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P37-2</span><span class="pt">标准主权→韬定律补「卡标准」维度</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P37-3</span><span class="pt">牌面vs底牌两钩→突破类新闻过滤器补两钩</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P37-4</span><span class="pt">芯片测试瓶颈→跟踪清单补测试三连观察位</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P37-5</span><span class="pt">补建 ai-hardware-chain-framework.md 统一承载累积框架规则</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P34-4</span><span class="pt">Agent治理三件事（拆职责/能删记忆/事实底座）</span><span class="status carried">结转</span></div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--green); margin-bottom:8px;">本期新计划（P38 系列）</div>
+    <div class="plan-row"><span class="pc">P38-1</span><span class="pt">HBM/存储水位线→景气度监控清单观察项</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P38-2</span><span class="pt">信号分级铁律明确「漏报优先」+准确率反问法</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P38-3</span><span class="pt">验收机制加「换问法」检验</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P38-4</span><span class="pt">标准元层反例边界 + 测试设备国产化锚点落框架</span><span class="status pending">待执行</span></div>
+  </div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准（HBM 150% 为 KB 证券预测、韩国出口为官方统计、DeepSeek 昇腾预训练为拾光整理一手源）。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第38期 · 2026-12-03 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
