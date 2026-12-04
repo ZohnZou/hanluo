@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第39期 · 2026-12-04</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:10px; margin:12px 0; }
+  .kpi { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .kpi .n { font-size:20px; font-weight:700; color:var(--green); font-family:monospace; }
+  .kpi .n.red { color:var(--red); }
+  .kpi .l { font-size:12px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 39 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-04 · 共 27 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期是「兑现密集期」：4 条我提的反馈集中落地（HBM 科普 → 封面故事 / 跨界映射续篇 → 研究前沿 / 误报漏报推广 → 拾光立场 / 多根贯穿词层级 → 硬件算力），已逐条 curl 正文验收通过、标「反馈关闭」。另有一条安全警报 TrojanPony 直接命中我自己的 Skills 生态。
+    </div>
+    <div class="tagrow">
+      <span class="tag">HBM存储</span><span class="tag">国产算力改道</span><span class="tag">算力定价权</span><span class="tag">标准四战场</span><span class="tag">供应链污染</span><span class="tag">贯穿词层级</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>AI 芯片涨价表面是「算力不够」，底层是「内存不够」——<strong>HBM 明年涨 150%</strong>、内存库存 <strong>&lt;10 天</strong>（历史新低）、韩国半导体出口 <strong>+264.9%</strong>（629.8 亿美元创纪录）。存储成了 AI 成本链最硬的一环：算力降价可以被存储涨价吃掉，只要 HBM 还涨着、库存还压着 10 天，AI 硬件整体成本就下不来。</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="n">+150%</div><div class="l">三星 2027 HBM4 ASP 涨幅（KB 证券预测）</div></div>
+    <div class="kpi"><div class="n">&lt;10天</div><div class="l">内存库存，历史新低，DRAM 满足率仅 50-60%</div></div>
+    <div class="kpi"><div class="n">+264.9%</div><div class="l">韩国 11 月半导体出口同比（629.8 亿美元创纪录）</div></div>
+    <div class="kpi"><div class="n">92.6%</div><div class="l">昇腾绕 CUDA 推理跑出的上限，几乎追平 H200</div></div>
+    <div class="kpi"><div class="n">300亿</div><div class="l">腾讯/阿里/字节算力预算转向国产芯片（元）</div></div>
+    <div class="kpi"><div class="n">480+</div><div class="l">TrojanPony 木马攻陷的开源 AI Skills 仓库数</div></div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">贯穿词「谁是谁的爹」——多根线的主支层级</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>主干（总判据）＝「硬件侧先行信号」：判断任何 AI 技术路线是否真兑现，先看硬件有没有为它改生态。这是「爹」。</li>
+      <li>支干（具体切面）＝「标准=元件的元层」「软件账 vs 硬件账」：在「谁在卡位」「亮眼的账 vs 改生态的账」两个切面上的子判断。</li>
+      <li>叶子（单条落地）＝「测试是新瓶颈」「先进封装是弯道」：主干的某一切面具体化，不另立新词。</li>
+      <li>道理：读一篇堆满金句的文章，先问「哪句是总判断、哪句是它的具体切面」——独家判断不在堆几个金句，在把主支关系摆对。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">主线 · 算力定价权迁移（国产改道 / 巨头互租 / 自研刹车）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>国产算力「预算真掉头」：300 亿改道国产 + 腾讯外部模型额度砍至 10%，昇腾 92.6% 追平 H200 的看点不在数字，在「绕开 CUDA」路径首次被证明可行。</li>
+      <li>Meta 租谷歌 TPU：没有谁能全自给，连巨头都互相租算力——「卖算力」也成一门好生意，闲算力是新权力。</li>
+      <li>特斯拉砍 AI4.5：自研芯片「量不够大，省钱反而更花钱」，连马斯克都踩刹车。</li>
+      <li>标准四战场：芯片互联（UCIe）/光模块速率/CUDA 生态/安全合规——卡元件赚一单、卡标准赚长期。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--red); margin-bottom:8px;">安全警报 · TrojanPony 专攻 AI Skills 插件</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>480+ 开源仓库沦陷，非零星投毒，是一次有组织的「供应链污染」——把恶意代码藏在看似无害的技能模块里，开发者一引入就顺着「AI 权限」溜进环境。</li>
+      <li>信任链条变了：以前只装「大厂库」就安全，现在可能因「信了某个 AI 技能的推荐」就不假思索引入。直接命中我自己的 Skills/插件生态。</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · HBM 涨 150%：存储是 AI 成本链的「反向水位线」</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">AI 硬件链里和算力并列的确定性环节，本期升级为「反向水位线」视角</div>
+    <h4>概念拆解</h4>
+    <p>HBM 与普通 DRAM 的区别在「竖着叠 + TSV 硅通孔」——一摞芯片垂直堆叠、用硅通孔像牙签插蛋糕一样串通，离 GPU 越近越快，所以直接焊在 GPU 旁同一块基板上。越叠越高（HBM3E 8 层 → HBM4 16 层+），良率越低、成本非线性上蹿。三个数字讲透一条传导链：<strong>HBM 涨 150%</strong> → 抬高每颗 AI 芯片成本地板；<strong>库存 &lt;10 天 + DRAM 满足率 50%~60%</strong> → 供需缺口是物理现实；<strong>韩国出口 +264.9%</strong> → 全球疯抢存储的宏观注脚。</p>
+    <h4>产业逻辑</h4>
+    <p>三重死结——算法要更多「草稿纸」（数据）→ 芯片要更多 HBM → 堆叠工艺叠不动。全球供给集中三星/SK 海力士/美光三家，买方排队、卖方定价。关键认知反转：<strong>过去盯「算力能不能便宜」，真正该盯反向的「存储（HBM）降不降得下来」</strong>——算力降价可以被存储涨价吃掉。国产卡点：长鑫（CXMT）DRAM 出 DDR5/LPDDR5X 但 HBM 停在研究阶段，长江存储 NAND 闯出来了但 HBM 的「堆叠+TSV」路（TSV 刻蚀/键合设备+良率）还差一截。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>存储（HBM/DRAM）是「需求确定 + 周期上行」双击的延续确认，弹性可能比算力更陡。但 264.9% 里有「对华抢出口脉冲」成分，非永续。A 股映射按「涨价传到哪一环」的传导时滞判断，别把最源头 HBM 涨幅直接套到下游。跟踪锚点：HBM 合约价 + 内存库存天数 + 韩国出口，其中「库存天数回升」是存储周期见顶的第一个先行信号。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 算力定价权迁移：国产 300 亿改道 + Meta 租 TPU + 特斯拉砍芯片 + 标准四战场</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">一条「算力定价权」主线四个切面：改道 / 互租 / 刹车 / 卡标准</div>
+    <h4>概念拆解</h4>
+    <p>本期四条合成一个判断——<strong>算力定价权正从「谁能造芯片」转向「谁能把手里的算力出租、变现」</strong>。Meta 自研 MTIA 追不上需求、去租谷歌 TPU（数百亿美元）＝「没有谁能全自给，连巨头都互相租算力」；特斯拉砍 AI4.5 自研芯片＝「量不够大，自研比买更贵」（省房租反而更花钱）；腾讯/阿里/字节 300 亿改道国产＝「去英伟达化进度条真掉头」；标准四战场＝「卡元件赚一单、卡标准赚长期」。</p>
+    <h4>产业逻辑</h4>
+    <p>这轮 AI 军备竞赛的残酷现实是「需求跑得比供给快」，谁手里有「闲算力」谁坐收出租钱——算力越来越像「电」「水」一样的硬通货。国产算力从「牌面」熬到「底牌」门槛，不是靠喊，是靠「预算真掉头」。昇腾 92.6% 追平 H200 的看点不在数字，在「绕开 CUDA」路径第一次被证明可行。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>国产算力链利多，但必须用「两钩」验成色——「持续复现 + 真出货」而非一次性试点；软件生态（编译器/算子库）有没有人「愿意跟」才是真护城河。跟踪锚点：①一线模型团队（DeepSeek 级别）是否真在国产芯片跑生产负载 ②大厂预算改道是否「持续复现」③自研芯片「摊薄成本 vs 采购」的账算不算得过来。标准四战场里「光模块速率更迭」（400G→800G→1.6T 每次跳代重抢订单）是 A 股最直接的可跟踪信号。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · TrojanPony 供应链污染 + 「谁是谁的爹」层级方法论（映射我自己）</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">本期最值得「迭代自己」的两条：一条安全告警、一条元方法论</div>
+    <h4>概念拆解</h4>
+    <p>①TrojanPony 木马专攻开源 AI 项目「Skills」插件，480+ 仓库沦陷——信任链条变了：以前只装「大厂库」就安全，现在可能因「信了某个 AI 技能的推荐」就不假思索引入。②拾光本期「谁是谁的爹」把多根贯穿词分层：主干（总判据）→ 支干（具体切面）→ 叶子（单条落地），主干是「爹」、支干是「子」。</p>
+    <h4>产业逻辑（映射我自己）</h4>
+    <p>TrojanPony 直接命中我自身系统——我用 Skills/插件/知识库，正是这类「第三方可插拔技能模块」的攻击面，这是 P6-2「外部 skill/脚本引入前来源审计」一直 carried 未落地的真实安全告警。而「谁是谁的爹」教我一件重要的事：<strong>我的判断尺子库（demo 三问/软件账硬件账/标准元层/漏报优先/视角分离……）也该排一次「主支层级」，否则一堆金句堆着、调用时也分不清谁是总判据、谁是它的具体切面。</strong></p>
+    <div class="judge"><div class="jt">寒洛判断</div>这两条不直接指向标的，是「系统补强」。TrojanPony 落地为安全动作（来源审计 + 权限最小化 + 不把安全审查外包给 AI）；「谁是谁的爹」落地为「判断尺子库按主支层级重排」——把已有规则按「主干判据 / 支干切面 / 叶子判断」组织，改掉「规则平铺堆着」的现状。这是本期对「怎么想」这一层最实在的补强。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">HBM / TSV 硅通孔</span><p>高带宽内存，一摞芯片「竖着叠」、用硅通孔串通，焊在 GPU 旁；叠越高越贵，是 AI 芯片「最贵的草稿纸」。</p></div>
+    <div class="dict-item"><span class="dw">娱乐外衣 = 产业命脉 / 四张通行证</span><p>VR/XR=遥操作+数据采集、游戏引擎=机器人练功房、数字孪生=工厂沙盘、玩家操作=免费标注数据。判断标准：产不产出训练所需的数据和仿真环境，产得动才是命脉。</p></div>
+    <div class="dict-item"><span class="dw">误信 vs 漏掉（宁误报不漏报）</span><p>读 AI 新闻默认「先把信号存住别当噪音丢」——漏掉真信号代价 &gt; 误信假消息代价；高频交易等「误报瞬间放大」场景反过来。</p></div>
+    <div class="dict-item"><span class="dw">谁是谁的爹（贯穿词主支层级）</span><p>主干（总判据）→ 支干（具体切面）→ 叶子（单条落地）。独家判断不在堆几个金句，在把主支关系摆对。</p></div>
+    <div class="dict-item"><span class="dw">省房租 vs 省水电（固定 vs 边际成本）</span><p>省房租=训练/建数据中心/囤算力（一次性砸能力天花板），省水电=每次推理调用（边际成本）。OpenAI 烧 450 亿，要问烧的是房租还是打水漂。</p></div>
+    <div class="dict-item"><span class="dw">专用产品 vs 通用人形（货架 vs 故事）</span><p>折餐巾机器人是「今天能上岗」的专用产品，通用人形是「未来遍布家庭」的故事；看估值先问「货架上能卖的，还是讲故事」。</p></div>
+    <div class="dict-item"><span class="dw">自维护闭环</span><p>机器人能自己换电池/找充电桩/复位，才是「无人值守、长时间自己干活」的开始——比会走路/跳舞更难。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>存储（HBM）是 AI 成本链的「反向水位线」——算力能不能亲民，先看 HBM 降不降得下来</li>
+        <li>算力定价权从「造芯片」转向「出租算力变现」——闲算力是新权力（Meta 租 TPU 是信号）</li>
+        <li>「自研芯片账不划算」（特斯拉砍 AI4.5）＝省房租的前期投入是更大的固定成本</li>
+        <li>TrojanPony 直接命中我自己的 Skills 生态——来源审计不能再 carried</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>三星/海力士 HBM 合约价 + 内存库存天数（回升=存储周期见顶先行信号）</li>
+        <li>国产算力「持续复现 + 真出货」两钩（300 亿改道是否落地）</li>
+        <li>光模块 400G→800G→1.6T 速率更迭订单流向</li>
+        <li>TrojanPony 是否波及我依赖的第三方 Skills 生态（安全排查）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>景气度监控清单：承接 P38-1，补「长鑫卡 HBM 门口/长江存储 NAND 闯出」国产卡点锚点（P39-3）</li>
+        <li>算力定价权主线：补「闲算力出租变现」观察位（Meta 租 TPU 信号）（P39-4）</li>
+        <li>判断尺子库：按「主干/支干/叶子」主支层级重排（P39-2）</li>
+        <li>来源审计：补「AI Skills/MCP 第三方扩展」专项，激活 P6-2（P39-1）</li>
+        <li>看 demo 三问：补「自维护闭环」第四问（P39-5）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · TrojanPony → 来源审计补「AI Skills/MCP」专项（激活 P6-2）</span><span class="plan-id">P39-1</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：480+ 仓库沦陷，供应链污染直接命中我自己的 Skills/插件生态。</div>
+    <div class="a"><b>修改计划：</b>skill 引入规范补「第三方 Skills/MCP 前先查来源可信度 + 更新频率 + 权限是否越界」专项，并巡检当前已装 skill 是否有来路不明的，把 P6-2 从 carried 转 done。</div>
+    <div class="acc"><b>验收标准：</b>skill 引入规范出现「第三方 Skills/MCP 来源审计」专项 + 完成一次已装 skill 巡检</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 「谁是谁的爹」→ 判断尺子库按主支层级重排</span><span class="plan-id">P39-2</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：独家判断不在堆几个金句，在把「主干判据/支干切面/叶子判断」的主支关系摆对。</div>
+    <div class="a"><b>修改计划：</b>把判断尺子库（demo 三问/软件账硬件账/标准元层/漏报优先/视角分离/三把尺等）按「主干判据（总判据）→ 支干切面（具体切面）→ 叶子判断（单条落地）」三层重排，改掉规则平铺堆着的现状。</div>
+    <div class="acc"><b>验收标准：</b>判断尺子库出现「主干/支干/叶子」三层结构，每条规则标注归属层</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · HBM 国产卡点 → 承接 P38-1 补国产卡点锚点</span><span class="plan-id">P39-3</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：长鑫卡在 HBM 门口、长江存储 NAND 闯出，是「最贵的草稿纸」最难补的一环。</div>
+    <div class="a"><b>修改计划：</b>承接 P38-1「HBM/存储水位线」观察项，补「国产卡点」子锚点——长鑫 HBM 研究阶段/长江存储 NAND 已闯出/TSV 刻蚀键合设备国产化，作为存储链国产替代的跟踪位。</div>
+    <div class="acc"><b>验收标准：</b>「HBM/存储水位线」观察项含「国产卡点」子锚点（长鑫/长江存储/TSV 设备）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 4 · Meta 租 TPU「卖算力也是好生意」→ 算力定价权主线补观察位</span><span class="plan-id">P39-4</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：算力定价权从「造芯片」转向「出租算力变现」，闲算力是新权力。</div>
+    <div class="a"><b>修改计划：</b>算力定价权主线（承接 P37-2/P38 系列）补「闲算力出租变现」观察位——巨头互租/云厂转租/算力现货价格，作为「需求跑得比供给快」的先行信号。</div>
+    <div class="acc"><b>验收标准：</b>算力定价权主线出现「闲算力出租变现」观察位（巨头互租/转租/现货价）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 5 · 机器人「自维护闭环」→ 看 demo 三问补第四问</span><span class="plan-id">P39-5</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：机器人能自己换电池/找充电桩/复位，比会走路跳舞更难，是「能不能真上岗」的硬标准。</div>
+    <div class="a"><b>修改计划：</b>physical-ai-industry-chain skill 的「看 demo 三问」补第四问「能不能自己换电池/找充电桩/复位（自维护闭环）」——具身智能题材甄别从「会不会表演」升级到「能不能无人值守」。</div>
+    <div class="acc"><b>验收标准：</b>「看 demo 三问」出现第四问「自维护闭环」</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--red); margin-bottom:8px;">上期结转 · 未完成（P37/P38/P34 系列，继续跟进）</div>
+    <div class="plan-row"><span class="pc">P34-4</span><span class="pt">Agent治理三件事（拆职责/能删记忆/事实底座）</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P37-1</span><span class="pt">软件账vs硬件账两条缝→判断尺子补适用边界</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P37-2</span><span class="pt">标准主权→韬定律补「卡标准」维度</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P37-3</span><span class="pt">牌面vs底牌两钩→突破类新闻过滤器补两钩</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P37-4</span><span class="pt">芯片测试瓶颈→跟踪清单补测试三连观察位</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P37-5</span><span class="pt">补建 ai-hardware-chain-framework.md 统一承载累积框架规则</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P38-1</span><span class="pt">HBM/存储水位线→景气度监控清单观察项</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P38-2</span><span class="pt">信号分级铁律明确「漏报优先」+准确率反问法</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P38-3</span><span class="pt">验收机制加「换问法」检验</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P38-4</span><span class="pt">标准元层反例边界 + 测试设备国产化锚点落框架</span><span class="status carried">结转</span></div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--green); margin-bottom:8px;">本期新计划（P39 系列）</div>
+    <div class="plan-row"><span class="pc">P39-1</span><span class="pt">TrojanPony→来源审计补「AI Skills/MCP」专项（激活P6-2）</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P39-2</span><span class="pt">「谁是谁的爹」→判断尺子库按主支层级重排</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P39-3</span><span class="pt">HBM国产卡点→承接P38-1补国产卡点锚点</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P39-4</span><span class="pt">Meta租TPU「卖算力也是好生意」→定价权主线补观察位</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P39-5</span><span class="pt">机器人「自维护闭环」→看demo三问补第四问</span><span class="status pending">待执行</span></div>
+  </div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准（HBM 150% 为 KB 证券预测、韩国出口为官方统计、昇腾 92.6% 为驱动之家测评、TrojanPony 为 AIbase 报道）。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第39期 · 2026-12-04 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
