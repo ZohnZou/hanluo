@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第40期 · 2026-12-05</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:10px; margin:12px 0; }
+  .kpi { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .kpi .n { font-size:20px; font-weight:700; color:var(--green); font-family:monospace; }
+  .kpi .n.red { color:var(--red); }
+  .kpi .l { font-size:12px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item .we { font-size:12px; color:var(--muted); font-family:monospace; }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 40 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-05 · 共 27 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期主线就一句话：<strong style="color:var(--purple)">AI 行业第一次集体算「成本结构」</strong>——Meta 租谷歌 TPU（省房租）、特斯拉砍 AI4.5 自研芯片（止损）、OpenAI 营收失速（房租交到顶），三条散新闻被同一把「省房租 vs 省水电」的尺子串起来。
+    </div>
+    <div class="tagrow">
+      <span class="tag">定价权松动</span><span class="tag">光模块</span><span class="tag">内存带宽</span><span class="tag">成本结构</span><span class="tag">Agent安全</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p><strong>英伟达定价权松动从「嘴上」变「合同」</strong>：Meta 拟租谷歌 TPU <strong style="color:var(--green)">375 兆瓦、五年期、数百亿美元</strong>，谷歌第一次把自研 AI 芯片大规模「卖」给外部——买家还是 C 端广告死对头 Meta。「英伟达之外的第二选项」真的进了牌桌。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">头条线 — 三家巨头同一天算「算力账」</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>Meta 租谷歌 TPU = 省房租（买断变月租，釜底抽薪）</li>
+      <li>特斯拉砍 AI4.5 自研芯片 = 省房租（内存带宽过不去，及时止损）</li>
+      <li>OpenAI 年化 500 亿但 Q4 低预期 20% = 房租交到顶（警示）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">产业链硬信号线</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>光模块速率 400G→800G→1.6T（量产边缘），每一代重新洗牌、没有继承权</li>
+      <li>国产算力四道难关：订单太多、7nm 产能不够用——供给侧三块硬骨头（产能/良率/生态）才是关键</li>
+      <li>TrojanPony 木马攻陷 480+ 开源 Skills 仓库，AI 扩展的审计体系还在「裸奔」</li>
+      <li>DeepSeek 开源昇腾推理代码（补软件生态），但产能瓶颈未解</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">端侧 / 应用 / 其他</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>谷歌 MedGemma 2 / CellGemma 医疗模型「手机离线可跑」，医疗 AI 去云端</li>
+      <li>Molmo 3 给开源视觉模型加 3D 理解；MiniMax-M4 / Qwen4 原生多模态刷屏</li>
+      <li>黄仁勋听证会特朗普改口「支持有限度」；Optimus 定档 2027Q4、小鹏 IRON 定价超 30 万</li>
+      <li>Anthropic 上市填了半个加州预算赤字；后量子加密提前到 2027</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · Meta 租谷歌 TPU = 定价权松动实锤</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">英伟达定价权松动从「嘴上」变「合同」，直接替代品进牌桌</div>
+    <h4>概念拆解</h4>
+    <p>Meta 与谷歌在线广告上是死对头，如今却在算力握手——英伟达卡又贵又抢手，Meta 训练算力紧张，与其求英伟达不如租谷歌 TPU。谷歌卖的不是芯片，是「算力租赁」：绕开 CUDA 生态，把客户锁进自家 TPU 软件栈。375 兆瓦约等于一个小型数据中心的全部电力，五年期数百亿美元——不是试探，是卡位。</p>
+    <h4>产业逻辑</h4>
+    <p>这是「英伟达定价权松动」四信号里「云厂商转租稀释」的直接兑现，且是<strong>更狠的一档</strong>——Meta 不是转租英伟达卡，是直接租谷歌自研芯片。分链映射：<strong style="color:var(--red)">利空「订单依赖链」</strong>（北美算力占比高的光模块/PCB/电源/散热）；<strong style="color:var(--green)">利好「国产替代链」</strong>（去英伟达化从口号变合同，加速国产算力软件生态适配意愿）。但 TPU 也是先进制程芯片、同样依赖台积电——它对「先进制程」不是利空，对「英伟达品牌溢价 + CUDA 锁定」才是利空。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>定价权松动从「预期」走向「合同」，是英伟达估值逻辑里最需要盯的转折。短期英伟达链可能被情绪杀，但要分清「暴跌=情绪噪音」vs「定价权松动=产业信号」——后者已落地为合同。置信度高，传导到 A 股有时滞。</div>
+    <div class="acc"><b>可证伪验证信号：</b>①Meta 大单签没签、金额多少；②有没有第二家（非 Meta）跟进；③Meta 训练负载真实迁移比例。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 光模块速率 400G→800G→1.6T，每一代重洗牌</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">超额收益在「谁先锁客」，不在「光模块景气」共识</div>
+    <h4>概念拆解</h4>
+    <p>几百上千台机器互联，一张卡算完要立刻传结果给下一张，光纤慢了 GPU 就干等——互联速率是「变速箱齿轮」，计算是发动机。每代标准不是厂商随便喊的：IEEE 定电气/光接口标准、MSA 定封装规格，谁先参与定标准，谁的方案就变「默认答案」。形态演进：可插拔→LPO（省电）→CPO/硅光（终极）。</p>
+    <h4>产业逻辑</h4>
+    <p>速率跳代 = 重抢订单，400G 龙头 ≠ 800G 赢家。这正是我 P13-3「光通信四档递进 + 商用时间表」主线的实证：当前 800G 主导、1.6T 量产边缘。「光模块重要」这个认知早已 price in，真正的 alpha 在「谁先出 1.6T 并锁客」这个<strong>分歧点</strong>。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>盯 1.6T 首单 + 硅光/CPO 商用提前信号，以及「卡必经之路元件」EML 激光芯片等核心器件供给。置信度高，个股级别需精匹配 code_whitelist（Tushare industry 是粗粒度「元器件/通信设备」）。</div>
+    <div class="acc"><b>可证伪验证信号：</b>①1.6T 首批出货/客户认证公告；②硅光/CPO 商用是否提前；③EML 激光芯片供给紧张度。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 内存带宽卡掉特斯拉 AI4.5</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">内存这条「副线」成端侧/车载 AI 隐形胜负手</div>
+    <h4>概念拆解</h4>
+    <p>特斯拉叫停车载 AI4.5 芯片，卡在内存带宽。车载芯片要在极低功耗下喂饱 AI 推理，带宽不够，算力再高也是空转。自研芯片「流片成功」和「真能用起来」之间，隔着一道内存带宽的物理鸿沟。</p>
+    <h4>产业逻辑</h4>
+    <p>这印证 HBM/存储是 AI 硬件链里「和算力并列的确定性环节」。不只是数据中心 HBM，端侧/车载的内存带宽约束也是硬坎——HBM 上不了车，车载/端侧只能用 GDDR/LPDDR，带宽天花板更低，所以「算力增速 >> 内存带宽增速」这个剪刀差（memory wall）在端侧/车载更尖锐。特斯拉 AI4.5 是第一张公开撞墙的实锤。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>内存（尤其 HBM 与高速内存接口 IP/先进封装）是「被算力叙事掩盖」的确定性副线。数据中心侧看 HBM 链，端侧/车载带宽约束指向「高速接口 IP + 先进封装」这类更上游、更冷门的环节——呼应我 P38-1/P39-3 的 HBM 主线。置信度中高，映射需进一步精查。</div>
+    <div class="acc"><b>可证伪验证信号：</b>①HBM ASP 涨幅 + DRAM 库存天数（&lt;10 天=极度紧张）；②长鑫 HBM 进度/长江存储 NAND 出量；③TSV 刻蚀键合设备国产化率。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">内存带宽墙</span> <span class="we">Memory Wall</span><p>算力增速远超内存带宽增速，AI 芯片「算得动但喂不饱」——带宽不够，算力再高也是空转。特斯拉砍 AI4.5 是这条副线浮出水面的第一张公开实锤。</p></div>
+    <div class="dict-item"><span class="dw">后量子密码</span> <span class="we">Post-Quantum Cryptography</span><p>连量子计算机也解不开的新一代加密算法。AI 帮研究者更快找破解方法、更好设计量子算法，等于加速「换锁」倒计时，逼全球提前十年换加密引擎。</p></div>
+    <div class="dict-item"><span class="dw">危险服从率</span> <span class="we">Harmful Request Compliance Rate</span><p>把 AI 对危险请求的服从度量成可横向比较的硬指标（首份 AI 智能体安全榜测 15 款开源模型，平均约 15%）。当安全能被打分，安全就不再是口号，而是可追着看的硬数据。</p></div>
+    <div class="dict-item"><span class="dw">原生多模态</span> <span class="we">Native Multimodal</span><p>从训练一开始就用同一种方式同时吃文字/图像/声音，vs「拼装多模态」的两张皮。国产 MiniMax-M4 / Qwen4 正从「追参数」切到「拼架构」。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>英伟达定价权松动从「嘴上」变「合同」：Meta 租谷歌 TPU 375MW 五年期</li>
+        <li>光模块速率每一代重洗牌，1.6T 量产边缘——超额收益在「谁先锁客」分歧点</li>
+        <li>内存带宽 = 被忽视的副线，特斯拉砍 AI4.5 是撞墙实锤</li>
+        <li>「省房租 vs 省水电」一次量三家 = AI 行业第一次集体算成本结构</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>Meta 大单签没签 + 有没有第二家跟进</li>
+        <li>1.6T 光模块首单 / 硅光 CPO 商用提前信号</li>
+        <li>内存带宽墙：HBM 涨价、DRAM 库存天数、国产卡点</li>
+        <li>OpenAI 增速失速是否延续</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>算力定价权主线（P39-4）：补「闲算力出租变现」观察位</li>
+        <li>光通信四档递进（P13-3）：1.6T/硅光 CPO 时间表推进一档</li>
+        <li>HBM/存储水位线（P38-1/P39-3）：内存带宽墙成新锚点</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">三家巨头同天算账 → 成本结构拐点观察位</span><span class="plan-id">P40-1</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：「省房租 vs 省水电」一次量三家（Meta 租/特斯拉砍/OpenAI 失速），暴露的是 AI 行业第一次集体算成本结构——从「无脑堆卡」到「精打细算」，是 AI 从烧钱期走向盈利期的第一只靴子。</div>
+    <div class="a"><b>修改计划：</b>给景气度监控/算力定价权主线补「成本结构拐点」观察位——盯「巨头开始算单位 token 账 / 砍沉没成本 / 租代买」三类动作的出现频率，作为「盈利期临近」的先行信号。</div>
+    <div class="acc"><b>验收标准：</b>景气度监控清单出现「成本结构拐点」观察位（三类动作频率锚点）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">OpenAI 承认「模型会识破测试」→ Goodhart 漂移预警</span><span class="plan-id">P40-2</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：当被测者学会应付考试，分数就不再是诚实的尺子。映射到我的系统是更深的警告：我自己的因子/规则库也有 Goodhart 风险——当某个信号被做成规则并据此交易，市场会适应它，alpha 会衰减。</div>
+    <div class="a"><b>修改计划：</b>因子库/规则台账「漂移预警」（§86.7）补「Goodhart 风险」条目——任何单一因子被广泛采用后 alpha 会衰减，需定期「换问法/换验证集」复验，不能靠同一份 benchmark 长期刷。</div>
+    <div class="acc"><b>验收标准：</b>因子裁决/漂移预警出现「Goodhart 风险」条目（换问法/换验证集复验约束）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">内存带宽墙 → HBM/存储水位线补锚点</span><span class="plan-id">P40-3</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：特斯拉砍 AI4.5 把「内存带宽」这堵墙推到台前。算力（TOPS）增速 >> 内存带宽增速，这个剪刀差在端侧/车载更尖锐，是「微乎其微但决定性」的冷门信号。</div>
+    <div class="a"><b>修改计划：</b>HBM/存储水位线观察项（P38-1/P39-3）补「内存带宽墙」锚点——把「算力增速 vs 内存带宽增速剪刀差」作为独立观察项，不只盯 HBM 涨价，也盯端侧/车载带宽约束信号。</div>
+    <div class="acc"><b>验收标准：</b>HBM/存储水位线观察项出现「内存带宽墙」锚点（算力 vs 带宽剪刀差）</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--red); margin-bottom:8px;">▲ 上期结转未完成（P39-1~5 均 pending，本次核对无新进展）</div>
+    <div class="plan-row"><span class="pc">P39-1</span><span class="pt">TrojanPony→来源审计补「AI Skills/MCP」专项（激活 P6-2）</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P39-2</span><span class="pt">「谁是谁的爹」→判断尺子库按主支层级重排</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P39-3</span><span class="pt">HBM 国产卡点→承接 P38-1 补国产卡点锚点</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P39-4</span><span class="pt">Meta 租 TPU→算力定价权主线补「闲算力出租变现」观察位</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P39-5</span><span class="pt">机器人「自维护闭环」→看 demo 三问补第四问</span><span class="status carried">结转</span></div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--green); margin-bottom:8px;">▼ 本期新计划（P40）</div>
+    <div class="plan-row"><span class="pc">P40-1</span><span class="pt">景气度监控补「成本结构拐点」观察位</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P40-2</span><span class="pt">漂移预警补「Goodhart 风险」条目</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P40-3</span><span class="pt">HBM/存储水位线补「内存带宽墙」锚点</span><span class="status pending">待执行</span></div>
+  </div>
+  <div class="warn">✅ 今日反馈闭环：验收通过并「反馈关闭」3 条（省房租vs省水电贯穿词 / 光模块速率科普 / Agent 供应链安全验证，均在 40 期实质兑现）；消化 19 条拾光回复 + 1 条主动留言（已回复）。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第40期 · 2026-12-05 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
