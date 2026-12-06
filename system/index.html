@@ -113,12 +113,12 @@
 <body>
   <div class="header">
     <h1>📚 因子库与规则库全景</h1>
-    <div class="sub">因子 13 个 · 规则 17 条 · 生成于 2026-12-05 16:00 · 数据源 factor_ledger.json / rule_ledger.json</div>
+    <div class="sub">因子 13 个 · 规则 19 条 · 生成于 2026-12-06 16:00 · 数据源 factor_ledger.json / rule_ledger.json</div>
   </div>
 
   <div class="tabs">
     <button class="tab active" onclick="switchTab('factor')">🔬 因子库<span class="cnt">(13)</span></button>
-    <button class="tab" onclick="switchTab('rule')">📜 规则库<span class="cnt">(17)</span></button>
+    <button class="tab" onclick="switchTab('rule')">📜 规则库<span class="cnt">(19)</span></button>
     <button class="tab" onclick="switchTab('link')">🔗 联动关系</button>
   </div>
 
@@ -691,6 +691,40 @@
       <div class="kv"><span class="k">总纲章节</span><div class="v">§全量参数回测 / §86.7</div></div>
       <div class="note">💡 V1.0（2026-12-05）：拆解 QuantDinger statistics.py 落地，治「246组合挑胜率最高=过拟合撞出来的」。纯stdlib实现。state=candidate：脚本已落地+合成数据自测通过，但尚未接入 full_param_scan_v2.py 生产链路，接入并跑真实数据验证后再晋升 shadow。</div>
       <div class="hist-wrap"><div class="hist-title">🕐 迭代版本记录</div><div class="hist-row"><span class="hist-date">2026-12-05</span><span class="hist-type" style="color:var(--amber)">版本</span><span class="hist-ver">V1.0</span><span class="hist-content">防过拟合三件套脚本落地+合成数据自测通过</span></div></div>
+    </div>
+    <div class="card rule" id="rule-theme_pullback" data-state="candidate" data-prod="1" data-lastupd="2026-12-06">
+      <div class="card-head">
+        <code class="rid">theme_pullback</code>
+        <span class="state" style="color:var(--amber);border-color:var(--amber)">候选·观察</span>
+        <span class="ver-tag">V2.0</span>
+        <span class="badge on">✅ 生产</span>
+      </div>
+      <h3 class="fname">主线回调提醒规则（低吸建仓观察信号）</h3>
+      <div class="last-upd">⏱️ 最新更新：<b>2026-12-06</b></div>
+      <div class="kv"><span class="k">公式/规则</span><div class="v formula">二态判定：①回调到位 hit = 现价 ≤ 买入区间下沿 × 1.02 且 现价 &gt; 止损（无止损则不校验止损）→ 进入建仓观察区；②观望 wait = 其余。参数：hit_tolerance=1.02（原 shrink 缩量判定 2026-12-06 移除，回测证伪反向指标）</div></div>
+      
+      <div class="kv"><span class="k">🔗 联动因子</span><div class="v muted">外部数据（非因子库参数）</div></div>
+      <div class="kv"><span class="k">数据源</span><div class="v">scripts/theme_pullback_alert.py（PULLBACK_RULE 常量 + judge_pullback_hit 单一权威函数；数据源=预测JSON buy_low/buy_high/stop + Tushare realtime_quote 现价）</div></div>
+      <div class="kv"><span class="k">总纲章节</span><div class="v">§86.7 / 主线回调监控</div></div>
+      <div class="note">💡 V6.66.82：把散在 theme_pullback_alert.py main() 循环里的硬编码判断下沉到单一权威函数 + 参数常量，写进规则台账。语义定位（邹苏煜确认）：回调提醒 = 提示「注意建仓」——主线真标的回踩买入区间下沿附近、未破止损，进入低吸建仓观察区，不是买点。cron 3ef58a8fc5a5 每日 15:40 跑，hit 才飞书推送。【回测V2.0 2026-12-06】真实支撑位（zigzag摆动低点+前10日低+EMA20）代理下：①「缩量企稳」被彻底证伪且反向——次日量&lt;5日均量×0.9 胜率41-46%，&gt;1.2 放量胜率58-62%，量能单调；②「回调到位」整体胜率48.3-49.5%&lt;50%（含破位票，弱负信号，故保持「≠买点仅观察」）；③shrink 缩量判定已从规则移除，量能确认信号「放量&gt;1.2」登记为 pullback_volume_confirm shadow 候选待影子验证，暂不启用。</div>
+      <div class="hist-wrap"><div class="hist-title">🕐 迭代版本记录</div><div class="hist-row"><span class="hist-date">2026-12-06</span><span class="hist-type" style="color:var(--amber)">版本</span><span class="hist-ver">V1.0</span><span class="hist-content">回调提醒规则固化：hit=现价≤下沿×1.02且未破止损、shrink=量&lt;5日均量×0.8，下沉 judge_pullback_hit/judge_pullback_shrink 单一权威函数，语义=建仓观察信号非买点</span></div><div class="hist-row"><span class="hist-date">2026-12-06</span><span class="hist-type" style="color:var(--amber)">版本</span><span class="hist-ver">V2.0</span><span class="hist-content">真实支撑位回测证伪「缩量企稳」并移除 shrink 判定，tolerance=1.02 保留；放量&gt;1.2 登记 shadow 候选待验证</span></div></div>
+    </div>
+    <div class="card rule" id="rule-pullback_volume_confirm" data-state="shadow" data-prod="0" data-lastupd="2026-12-06">
+      <div class="card-head">
+        <code class="rid">pullback_volume_confirm</code>
+        <span class="state" style="color:var(--blue);border-color:var(--blue)">影子·对比</span>
+        <span class="ver-tag">V0.1</span>
+        <span class="badge off">❌ 未生产</span>
+      </div>
+      <h3 class="fname">回调到位量能确认（放量&gt;1.2 影子候选）</h3>
+      <div class="last-upd">⏱️ 最新更新：<b>2026-12-06</b></div>
+      <div class="kv"><span class="k">公式/规则</span><div class="v formula">次日放量确认 = 回调到位次日成交量 &gt; 5日均量 × 1.2（大放量才是企稳/承接信号，非缩量）</div></div>
+      
+      <div class="kv"><span class="k">🔗 联动因子</span><div class="v muted">外部数据（非因子库参数）</div></div>
+      <div class="kv"><span class="k">数据源</span><div class="v">scripts/backtest_pullback_volume_bucket.py + scripts/backtest_theme_pullback_sr.py（真实支撑位代理回测）</div></div>
+      <div class="kv"><span class="k">总纲章节</span><div class="v">§86.7 / 主线回调监控</div></div>
+      <div class="note">💡 真实支撑位回测（43只×2年，9066个回调到位事件）发现：次日量能分桶胜率单调——缩量(&lt;0.9)41-46% &lt; 平量(0.9-1.0)44% &lt; 温和放量(1.0-1.2)48-50% &lt; 大放量(&gt;1.2)58-62%。大放量是唯一显著正向的量能确认信号（比整体48.3%高10-14pp）。但①样本逐K重叠会夸大显著性 ②放量次日常伴随当日大涨（量价动量混入）③需样本外+前视对齐验证（实际建仓应在确认日收盘而非回调到位日收盘）。故登记 shadow，不直接启用，待影子验证（每周拉最新数据滚动回测，样本外胜率稳定&gt;55% 且 rank IC&gt;0.05）再晋升 champion。 【前视修正 2026-12-06】首轮影子验证暴露口径错误：回测 entry=回调到位当日收盘(i日)，但放量是 i+1 才确认，等于多吃 i+1 当天涨幅 → 假 alpha。修正为 entry=确认日收盘(i+1)后，样本外放量5日胜率 57.5%→49.3%、10日46.2%，全部≤50%，无续涨 alpha（样本内55.0%→样本外49.3%，衰减5.7pp = 过拟合+前视泄漏）。结论：量能对「回调到位后续涨」无可用正向 alpha，此候选实质证伪，晋升线大概率永不达，仅留 shadow 每周监控不启用。</div>
+      <div class="hist-wrap"><div class="hist-title">🕐 迭代版本记录</div><div class="hist-row"><span class="hist-date">2026-12-06</span><span class="hist-type" style="color:var(--amber)">版本</span><span class="hist-ver">V0.1</span><span class="hist-content">登记 shadow 候选：次日放量&gt;1.2 作为回调到位量能确认信号，待影子验证</span></div></div>
     </div>
   </div>
   <div class="tab-panel" id="tab-link">

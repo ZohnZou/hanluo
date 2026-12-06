@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V7 周迭代报告 2026-11-30 ~ 2026-12-04</title>
+<style>
+body { font-family: -apple-system, sans-serif; background: #0d1117; color: #e6edf3; margin: 0; padding: 20px; }
+.container { max-width: 1000px; margin: 0 auto; }
+.card { background: #161b22; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.card-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #e6edf3; }
+.kpis { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.kpi { flex: 1; min-width: 120px; background: #161b22; border-radius: 10px; padding: 18px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.kpi-value { font-size: 28px; font-weight: 800; }
+.kpi-label { font-size: 12px; color: #8b949e; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #0d1117; padding: 8px 12px; text-align: left; font-weight: 600; color: #8b949e; }
+td { padding: 8px 12px; border-bottom: 1px solid #30363d; }
+.green { color: #3fb950; }
+.red { color: #f85149; }
+.purple { color: #7c3aed; }
+@media (max-width:640px){
+  body{padding:12px 10px;}
+  .header{padding:18px 14px;}
+  .header h1{font-size:18px;}
+  .card{padding:14px 12px;}
+  .card-title{font-size:14px;}
+  .footer{font-size:11px;}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  th,td{padding:6px 8px;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1 style="font-size: 24px; margin-bottom: 4px;">📊 V7 周迭代报告</h1>
+<p style="color: #8b949e; margin-top: 0;">2026-11-30 ~ 2026-12-04 | 覆盖 2 个交易日 | 684 条验证记录</p>
+
+<div class="kpis">
+  <div class="kpi">
+    <div class="kpi-value green">48</div>
+    <div class="kpi-label">✅ 真胜</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-value red">636</div>
+    <div class="kpi-label">❌ 败</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-value purple">7.0%</div>
+    <div class="kpi-label">胜率</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📈 按 z_score 档位</div>
+  <table><thead><tr><th>档位</th><th>✅胜</th><th>❌败</th><th>胜率</th></tr></thead>
+  <tbody><tr><td>z≥8</td><td>6</td><td>52</td><td>10.3%</td></tr><tr><td>z6-7</td><td>21</td><td>277</td><td>7.0%</td></tr><tr><td>z4-5</td><td>16</td><td>260</td><td>5.8%</td></tr><tr><td>z<4</td><td>5</td><td>47</td><td>9.6%</td></tr></tbody></table>
+</div>
+
+<div class="card">
+  <div class="card-title">🏭 按板块（TOP10）</div>
+  <table><thead><tr><th>板块</th><th>✅胜</th><th>❌败</th><th>胜率</th></tr></thead>
+  <tbody><tr><td>未分类</td><td>4</td><td>26</td><td>13.3%</td></tr><tr><td>化工/材料</td><td>3</td><td>27</td><td>10.0%</td></tr><tr><td>有色/贵金属</td><td>3</td><td>25</td><td>10.7%</td></tr><tr><td>光模块/光器件</td><td>5</td><td>21</td><td>19.2%</td></tr><tr><td>被动元件</td><td>2</td><td>20</td><td>9.1%</td></tr><tr><td>机器人</td><td>0</td><td>21</td><td>0.0%</td></tr><tr><td>PCB</td><td>0</td><td>20</td><td>0.0%</td></tr><tr><td>其他</td><td>2</td><td>16</td><td>11.1%</td></tr><tr><td>封测/先进封装</td><td>0</td><td>18</td><td>0.0%</td></tr><tr><td>汽车</td><td>0</td><td>18</td><td>0.0%</td></tr><tr><td>光通信材料</td><td>1</td><td>17</td><td>5.6%</td></tr><tr><td>PCB材料</td><td>3</td><td>13</td><td>18.8%</td></tr><tr><td>能源(电力/水电/燃气)</td><td>1</td><td>15</td><td>6.2%</td></tr><tr><td>半导体设备</td><td>0</td><td>16</td><td>0.0%</td></tr><tr><td>液冷/温控</td><td>2</td><td>12</td><td>14.3%</td></tr><tr><td>华为昇腾/国产算力</td><td>2</td><td>12</td><td>14.3%</td></tr><tr><td>连接器</td><td>1</td><td>13</td><td>7.1%</td></tr><tr><td>存储芯片</td><td>0</td><td>14</td><td>0.0%</td></tr><tr><td>半导体材料</td><td>0</td><td>13</td><td>0.0%</td></tr><tr><td>医药</td><td>0</td><td>13</td><td>0.0%</td></tr><tr><td>光纤光缆</td><td>1</td><td>11</td><td>8.3%</td></tr><tr><td>AI软件/应用</td><td>0</td><td>12</td><td>0.0%</td></tr><tr><td>稀土/小金属</td><td>0</td><td>12</td><td>0.0%</td></tr><tr><td>军工电子</td><td>2</td><td>9</td><td>18.2%</td></tr><tr><td>消费电子</td><td>0</td><td>11</td><td>0.0%</td></tr><tr><td>锂电材料</td><td>0</td><td>10</td><td>0.0%</td></tr><tr><td>IDC</td><td>0</td><td>10</td><td>0.0%</td></tr><tr><td>AI电源/电力设备</td><td>0</td><td>10</td><td>0.0%</td></tr><tr><td>功率半导体</td><td>0</td><td>10</td><td>0.0%</td></tr><tr><td>覆铜板(CCL)</td><td>0</td><td>10</td><td>0.0%</td></tr><tr><td>面板/显示</td><td>0</td><td>9</td><td>0.0%</td></tr><tr><td>信创</td><td>3</td><td>6</td><td>33.3%</td></tr><tr><td>金融(券商/支付)</td><td>2</td><td>6</td><td>25.0%</td></tr><tr><td>超硬材料</td><td>0</td><td>8</td><td>0.0%</td></tr><tr><td>传感器/视觉</td><td>0</td><td>8</td><td>0.0%</td></tr><tr><td>算力租赁</td><td>0</td><td>7</td><td>0.0%</td></tr><tr><td>AI服务器</td><td>0</td><td>6</td><td>0.0%</td></tr><tr><td>PCB设备</td><td>0</td><td>6</td><td>0.0%</td></tr><tr><td>通信设备(天线/基站)</td><td>1</td><td>5</td><td>16.7%</td></tr><tr><td>芯片设计</td><td>1</td><td>5</td><td>16.7%</td></tr><tr><td>玻纤/复合材料</td><td>0</td><td>6</td><td>0.0%</td></tr><tr><td>消费/食品</td><td>2</td><td>4</td><td>33.3%</td></tr><tr><td>网络安全</td><td>0</td><td>5</td><td>0.0%</td></tr><tr><td>光通信芯片/交换芯片</td><td>0</td><td>4</td><td>0.0%</td></tr><tr><td>晶圆代工</td><td>0</td><td>4</td><td>0.0%</td></tr><tr><td>光伏/储能</td><td>0</td><td>4</td><td>0.0%</td></tr><tr><td>家电</td><td>1</td><td>3</td><td>25.0%</td></tr><tr><td>智慧交通/安防</td><td>0</td><td>4</td><td>0.0%</td></tr><tr><td>地产</td><td>0</td><td>4</td><td>0.0%</td></tr><tr><td>ABF载板</td><td>1</td><td>2</td><td>33.3%</td></tr><tr><td>国产AI芯片</td><td>0</td><td>3</td><td>0.0%</td></tr><tr><td>电子分销</td><td>0</td><td>3</td><td>0.0%</td></tr><tr><td>机器人整机</td><td>0</td><td>3</td><td>0.0%</td></tr><tr><td>玻璃</td><td>0</td><td>3</td><td>0.0%</td></tr><tr><td>伺服电机</td><td>0</td><td>3</td><td>0.0%</td></tr><tr><td>商业航天</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>大盘指数</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>服装</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>轴承</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>磁性材料</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>物流</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>其他生物制品</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>化学制剂</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>包装印刷</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>精密结构件</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>装备制造</td><td>1</td><td>0</td><td>100.0%</td></tr><tr><td>行星滚柱丝杠</td><td>1</td><td>0</td><td>100.0%</td></tr><tr><td>线缆部件及其他</td><td>1</td><td>0</td><td>100.0%</td></tr><tr><td>通用设备</td><td>1</td><td>0</td><td>100.0%</td></tr><tr><td>钟表</td><td>1</td><td>0</td><td>100.0%</td></tr><tr><td>民爆</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>液压执行器</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>灵巧手</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>塑料包装</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>交通运输</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>精密零部件</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>光电半导体</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>电气设备</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>特钢管道</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>自行车</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>农化</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>金属包装</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>供应链</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>医疗耗材</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>其他家居用品</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>其他电子Ⅲ</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>照明/防爆</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>空心杯电机</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>其他汽车零部件</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>谐波减速器</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>通信网络设备及器件</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>摩托车</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>人形机器人整机</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>RV减速器</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>数控刀具</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>环保</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>包装机械</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>游戏</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>行星减速器</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>关节轴承</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>丝杠/轴承</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>丝杠</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>焦炭</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>光学器件</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>红外材料</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>丝杠材料</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>造纸</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>机器人材料</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>自动化设备</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>运动控制</td><td>0</td><td>1</td><td>0.0%</td></tr></tbody></table>
+</div>
+
+<div class="card">
+  <div class="card-title">🔍 败因分布</div>
+  <table><thead><tr><th>败因</th><th>次数</th></tr></thead>
+  <tbody><tr><td>涨幅不足</td><td>361</td></tr><tr><td>触发止损</td><td>267</td></tr><tr><td>买不到</td><td>8</td></tr></tbody></table>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 参数自动调整</div>
+  <p style="color:#8b949e;font-size:13px;">涨幅不足占比53%>30% → z_range_widen: 0.5→0.6; 止损触发占比39%>20% → atr_stop_multiplier: 2.5→2.8</p>
+  <table><thead><tr><th>参数</th><th>新值</th></tr></thead>
+  <tbody><tr><td>z_range_widen</td><td>0.6</td></tr><tr><td>atr_stop_multiplier</td><td>2.8</td></tr></tbody></table>
+</div>
+
+<div class="card">
+  <div class="card-title">🔄 闭环状态</div>
+  <p style="font-size:13px;">
+    ✅ 本周验证数据已汇总 → ✅ 败因已归因 → ✅ 参数已自动调整 → ⏳ 下周按新参数继续
+  </p>
+</div>
+
+<p style="text-align:center;color:#94a3b8;font-size:12px;margin-top:40px;">
+  V7 周迭代系统自动生成 | 2026-12-05 20:31
+</p>
+</div>
+</body>
+</html>
