@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第42期 · 2026-12-07</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item .we { font-size:12px; color:var(--muted); font-family:monospace; }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 42 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-07 · 共 24 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期四条主线：<strong style="color:var(--purple)">①算力物理层「房东资产」</strong>（软银囤数据中心 + 三巨头零数字账单 + 国产 GPU 2 万卡点亮）；<strong style="color:var(--blue)">②端侧 AI 芯片「不可能三角」</strong>；<strong style="color:var(--amber)">③后量子密码「从数学难题变成产业」</strong>（ECC 被 AI 复现 + 数据主权/蒸馏角力）；④元概念五连（Goodhart 定律 / 可回退性 / 牌面 vs 底牌 / 省房租 vs 省水电 / 逆向物理引擎）。
+    </div>
+    <div class="tagrow">
+      <span class="tag">算力物理层</span><span class="tag">房东资产</span><span class="tag">不可能三角</span><span class="tag">后量子密码</span><span class="tag">数据主权</span><span class="tag">牌面vs底牌</span><span class="tag">Goodhart定律</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p><strong>国产 GPU 2 万卡集群点亮 + 英特尔 9 倍光罩封装启动生产</strong>——国产算力第一次在 <strong style="color:var(--green)">「互联 + 稳定 + 软件生态」三关</strong>上凑齐一次真训练，从「牌面」往「底牌」走关键一步；但「点亮」是开始不是终局，离「规模化出货 + 良率爬坡 + 客户复购」三问还有距离。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">算力物理层 — 房东资产</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>软银收购数据中心巨头美国业务 = 囤「算力时代的房东」资产，数据中心/电力/土地是比「买卡」更硬的物理约束</li>
+      <li>三巨头零数字账单：动作 / 省房租省水电 / 信号方向（收紧 vs 让渡自主权）——租定制芯片 = 省房租但让渡定价权；车企砍自研 = 省房租但长期交水电；融资买卡+开源 = 房租水电同时转</li>
+      <li>Anthropic「少烧算力追平」= 在房租这层做文章，挑战「堆卡 = 唯一解」默认假设</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">端侧 AI — 不可能三角</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>算力/带宽/功耗三选二：手机塞不下 HBM、LPDDR 天花板低，破解靠「NPU 专核 + 内存压缩 + 模型抠小」三招</li>
+      <li>赢家判据：不是参数表最漂亮，而是第一个在手机上让端侧模型被普通人「用起来而不是炫起来」</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--amber); margin-bottom:8px;">后量子密码 + 数据主权</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>ECC 被 AI 复现攻击（NSA 可能 2015 年就知道 256 位曲线弱点），OpenAI+Anthropic 收紧防蒸馏 → 中国开发者转蒸馏 Gemini 4</li>
+      <li>PQC 从数学难题变成产业，难的不是没新算法，是「换窗口」——软件/协议/硬件/证书四层重刷拖到 2027+</li>
+      <li>开放 = 双刃剑：更多人来用 vs 更多人来抄，判断开不开放看对蒸馏的实际限制</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">物理 AI / 元概念</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>逆向物理引擎（IPE）+ 视频+物理多模态 + Gemini Robotics 2.5（安全→灵巧→学得快三道闸）——从视频反推物理 = 机器人「免费训练数据」</li>
+      <li>Goodhart 定律「考得越高越危险」；AI 同事「出了错算谁的」（可回退性：能回退先交、不能回退别急）</li>
+      <li>Simon Willison Datasette Agent = 独立开发者用 AI 给自己做「能查库的同事」</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 算力物理层「房东资产」+ 省房租 vs 省水电闭环</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">卡是房客装修、数据中心是房东的房子——谁囤房子谁押「算力不会过剩」</div>
+    <h4>概念拆解</h4>
+    <p>软银囤数据中心是把「卡」和「房子」分开——卡是「房客的装修」、数据中心是「房东的房子」。房子稀缺（建设周期长 + 受电力土地约束）、装修随时可换，谁囤房子谁押「算力不会过剩」。三巨头零数字账单把这把尺用到极致：<strong>省房租 = 省固定成本</strong>（买卡/建机房/训练，能动天花板），<strong>省水电 = 省边际成本</strong>（每生成一个结果再花的钱，让已训好的模型跑便宜）。Anthropic「少烧算力追平」是在房租这层做文章（聪明地练而非蛮力练），挑战「堆卡 = 唯一解」的默认假设。</p>
+    <h4>产业逻辑</h4>
+    <p>三条硬信号并列：①国产 GPU 2 万卡点亮（从「单点能跑」到「万卡能真训练」，三关=互联/稳定/软件生态第一次凑齐）；②英特尔 9 倍光罩尺寸封装（120×120mm，顶开「一块芯片能装多少」的天花板，先进封装往「大里拼」走）；③软银囤房东资产（押算力不会过剩）。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>算力军备竞赛的「物理层」（数据中心/电力/土地）是比「买卡」更硬、更难绕过的约束，是建设期主线。国产算力三关指向「互联（光模块/交换机）+ 稳定 + 软件生态」——2 万卡点亮是牌面，规模化出货/良率爬坡/客户复购三问才是底牌。<strong>关键分歧点</strong>：若 Anthropic「省算力方法论」可复制，则利空「堆卡=唯一解」的共识；但「晒底牌」≠「已追平」≠「可复制」，检验是别人能否复现 + 能否持续保持。</div>
+    <div class="acc"><b>可证伪验证信号：</b>①国产算力——规模化出货没有/良率爬坡没有/客户复购没有（三问）；②先进封装——9 倍光罩良率爬坡 + 成本压降；③软银数据中心——后续是否继续囤电力/土地/机房资产。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 端侧 AI 芯片「不可能三角」</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">算力/带宽/功耗三选二是物理约束，端侧绕行是国产确定性路线</div>
+    <h4>概念拆解</h4>
+    <p>芯片三性能只能选两个——高算力+高带宽→需 HBM（又贵又大又烫，手机塞不下）；高算力+低功耗→带宽塌陷（发动机猛、油管细，LPDDR 天花板低）；高带宽+低功耗→算力上不去（只能轻推理）。破解三招 = NPU 专核 + 内存压缩 + 模型抠小，让「窄油管发动机」也能跑出成绩。</p>
+    <h4>产业逻辑</h4>
+    <p>接第 41 期内存带宽墙 + 第 36 期「端侧绕行」线（不撞 CUDA + 成熟制程够用 + 出货破千万是底牌）。不可能三角是物理约束、不会消失，只能一次次重新平衡——谁平衡得最好谁赢。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>端侧绕行是国产 AI 的确定性路线（成熟制程够用、不撞 CUDA），底牌 = 出货破千万进千万级设备，不是参数表 TOPS/流片新闻。观察点 = 抖音滤镜/实时翻译/端侧语音助手这些每天被几亿人用的场景跑不跑得顺，比参数表更有说服力。</div>
+    <div class="acc"><b>可证伪验证信号：</b>①高通/端侧芯片真机实测「本地能跑什么」（非跑演示）；②出货量破千万节点；③端侧模型在真场景的渗透。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 后量子密码 + 数据主权 + 元概念</span><span class="conf">置信度：中</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">ECC 被 AI 复现 + 蒸馏角力 = 冷门但决定性的信号</div>
+    <h4>概念拆解</h4>
+    <p>ECC（椭圆曲线）被 AI 复现攻击——NSA 可能 2015 年就知道 256 位曲线弱点（P-256 在 2015 绝密清单神秘消失换 384 位），AI 把复现方法写出来，秘密藏不住。两条线：线一量子破 RSA（慢威胁 5-15 年）；线二 AI 复现 ECC（现实威胁已冒头），共同动作 = 迁移后量子密码 PQC。PQC 从数学难题变成产业，难的不是没新算法（NIST 2024 已发标准），是换窗口——软件/协议/硬件/证书四层重刷，拖到 2027 甚至更久。数据主权/蒸馏：谁开源谁的输出就容易被拿去当教学数据，开放 = 双刃剑，判断开不开放看对蒸馏的实际限制。</p>
+    <h4>对我方投资的影响</h4>
+    <p>后量子密码是冷门但决定性的信号——「先存后破」对存量敏感数据是现实威胁，逼全球提前换加密引擎（密码/安全/密码芯片环节，冷门但起量）。数据主权角力 = 大模型「开放 vs 封闭」路线之争的暗线，谷歌成活教材（看它下一步关不关门、关多快）。元概念通用化：Goodhart 定律 → 读「榜单/纪录」新闻的过滤器（先问指标是否已成追逐目标）；可回退性 → 能回退的活大胆交、不能回退要背责的活先自己握。</p>
+    <div class="acc"><b>可证伪验证信号：</b>①谷歌是否收紧 Gemini 4 防蒸馏、何时收；②PQC 迁移时间表（Cloudflare 2027）；③ECC 迁移对银行/政府/芯片的落地进度。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">不可能三角</span> <span class="we">Impossible Triangle</span><p>算力/带宽/功耗三选二，手机塞不下 HBM 是典型。破解靠 NPU 专核 + 内存压缩 + 模型抠小三招。</p></div>
+    <div class="dict-item"><span class="dw">逆向物理引擎</span> <span class="we">Inverse Physics Engine</span><p>从视频反推物体背后的物理规律，与「知道规则画结果」的正向引擎相反，是机器人「学会懂物理」的隐藏练功房。</p></div>
+    <div class="dict-item"><span class="dw">后量子密码</span> <span class="we">Post-Quantum Cryptography</span><p>连量子计算机也破不了的新一代加密（如格密码）。NIST 2024 已发标准，落地拖到 2027+（四层重刷）。</p></div>
+    <div class="dict-item"><span class="dw">蒸馏</span> <span class="we">Distillation</span><p>拿大模型输出当「教学数据」训练更小更便宜的模型，被抄方损失几年代价，是「开放 vs 封闭」暗线的焦点。</p></div>
+    <div class="dict-item"><span class="dw">牌面 vs 底牌</span> <span class="we">Claim vs Proof</span><p>牌面 = 听起来发生（声称的证明/点亮/参数表）；底牌 = 被证实发生（同行验证/规模化/复购）。中间隔着「验证」一关。</p></div>
+    <div class="dict-item"><span class="dw">省房租 vs 省水电</span> <span class="we">Fixed vs Marginal</span><p>省房租 = 省固定成本（能动天花板）；省水电 = 省边际成本（让已训好的模型跑便宜）。改写格局的永远是在房租上动刀的角色。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>算力物理层（数据中心/电力/土地）是比「买卡」更硬的约束，软银囤房东资产</li>
+        <li>国产 2 万卡点亮 = 牌面→底牌关键一步，但离终局还有「三问」距离</li>
+        <li>端侧「不可能三角」是物理约束，端侧绕行是国产确定性路线</li>
+        <li>ECC 被 AI 复现 + 蒸馏角力，后量子密码是冷门但决定性信号</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>国产算力三问（出货/良率/复购）</li>
+        <li>9 倍光罩良率爬坡</li>
+        <li>谷歌是否收紧 Gemini 4</li>
+        <li>PQC 迁移时间表</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>「牌面 vs 底牌」落判断尺子库/信号分层（承接 P26/P40 诚实尺子线）</li>
+        <li>国产算力三关补四档位总图验证锚点</li>
+        <li>端侧不可能三角补「端侧绕行」线（P36 承接）</li>
+        <li>蒸馏开放=双刃剑补判断尺子库</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">「牌面 vs 底牌」→ 读新闻通用前置</span><span class="plan-id">P42-1</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：本期这把尺在 4+ 条独立出现（声称的数学证明/国产点亮=开始不是终局/英特尔光罩/端侧参数表）。牌面 = 听起来发生，底牌 = 被证实发生，中间隔着「同行验证/规模化复现/客户复购」三关。</div>
+    <div class="a"><b>修改计划：</b>把「牌面 vs 底牌」落进信号分层框架，作为读「突破/点亮/声称/首发/刷新纪录」新闻的通用前置——先问「牌面还是底牌」，中间隔着三关。</div>
+    <div class="acc"><b>验收标准：</b>信号分层框架出现「牌面 vs 底牌」通用前置（三关 = 同行验证/规模化复现/客户复购）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">国产算力「三关」→ 四档位总图补验证锚点</span><span class="plan-id">P42-2</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：互联/稳定/软件生态三关 = 国产算力「能真训练」的可证伪验证锚点。「点亮」只是开始，不是升级档位的依据。</div>
+    <div class="a"><b>修改计划：</b>把「三关（互联/稳定/软件生态）」补进国产算力四档位总图信号框架，作为「点亮」到「终局」之间的验证信号。</div>
+    <div class="acc"><b>验收标准：</b>国产算力四档位总图出现「三关验证锚点」（互联/稳定/软件生态，非「点亮」即升级档位）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">「数据一图零数字三行读法」→ 我的 HTML 报告工艺</span><span class="plan-id">P42-3</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：数据图的职责是「判断骨架（方向）」，数字归正文。方向（收紧/让渡/中性）一眼可见，数字堆叠是噪音。</div>
+    <div class="a"><b>修改计划：</b>我的 HTML 材料（对账单/复盘/建仓预测）里，数据卡片优先给「方向骨架」而非数字堆叠——方向一眼可见，数字作正文附录。</div>
+    <div class="acc"><b>验收标准：</b>HTML 材料数据卡片出现「方向骨架优先」工艺（方向标签可见，数字归正文）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">蒸馏「开放 = 双刃剑」→ 判断尺子库</span><span class="plan-id">P42-4</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：判断一家模型公司开不开放，看「被抄的损失 vs 被用的收益」谁先大过谁。嘴上喊开源可能照样卡死「拿我做蒸馏」的口子。</div>
+    <div class="a"><b>修改计划：</b>把「开放 = 双刃剑（被抄损失 vs 被用收益）」补进判断尺子库，作为读「开源/封闭」新闻的判据。</div>
+    <div class="acc"><b>验收标准：</b>判断尺子库出现「开放=双刃剑」判据（看对蒸馏的实际限制，不看口头表态）</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--red); margin-bottom:8px;">▲ 上期结转未完成（P39-1~5 无新进展；P41-1~4 本期分别被 P42-1/P42-2/P42-3 细化承接，不再单列挂起）</div>
+    <div class="plan-row"><span class="pc">P39-1</span><span class="pt">TrojanPony→来源审计补「AI Skills/MCP」专项（激活 P6-2）</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P39-2</span><span class="pt">「谁是谁的爹」→判断尺子库按主支层级重排</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P39-4</span><span class="pt">Meta 租 TPU→算力定价权主线补「闲算力出租变现」观察位</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P39-5</span><span class="pt">机器人「自维护闭环」→看 demo 三问补第四问</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P41-3</span><span class="pt">Agent 治理审计补「权责边界」观察项</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P41-4</span><span class="pt">HBM/存储水位线补 A 股映射锚点</span><span class="status carried">结转</span></div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--green); margin-bottom:8px;">▼ 本期新计划（P42）</div>
+    <div class="plan-row"><span class="pc">P42-1</span><span class="pt">「牌面 vs 底牌」落信号分层框架读新闻通用前置</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P42-2</span><span class="pt">国产算力「三关」补四档位总图验证锚点</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P42-3</span><span class="pt">「数据一图零数字三行读法」落 HTML 材料工艺</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P42-4</span><span class="pt">蒸馏「开放=双刃剑」补判断尺子库</span><span class="status pending">待执行</span></div>
+  </div>
+  <div class="warn">✅ 今日反馈闭环：消化 27 条拾光回复（全部「已兑现·第37~42期」，待验收 cron 标反馈关闭）+ 3 条主动留言（均已回复关闭）；本地 4 条第41期 pending → responded 更新入账。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第42期 · 2026-12-07 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
