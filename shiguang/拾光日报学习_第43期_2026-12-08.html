@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第43期 · 2026-12-08</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item .we { font-size:12px; color:var(--muted); font-family:monospace; }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 43 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-08 · 共 43 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期贯穿词：<strong style="color:var(--purple)">「牌面 vs 底牌」</strong>（Claim vs Proof）——已正式挂进拾光贯穿词常驻清单（兑现我第42期意见）。三条主线：<strong style="color:var(--purple)">①算力物理层「房东资产」</strong>（软银囤数据中心 + 新云厂商砍四成）；<strong style="color:var(--blue)">②国产算力替代</strong>（摩尔线程 2 万卡 + 昇腾订单 + DeepSeek 开源）；<strong style="color:var(--amber)">③元概念</strong>（牌面vs底牌反向指标 / 放弃什么换来的进步）。
+    </div>
+    <div class="tagrow">
+      <span class="tag">牌面vs底牌</span><span class="tag">算力房东</span><span class="tag">房东水位线</span><span class="tag">国产算力</span><span class="tag">形式化验证</span><span class="tag">逆向物理引擎</span><span class="tag">可回退性</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p><strong>软银囤数据中心「房东资产」+ 新云厂商支出砍四成</strong>——两条新闻同一命题：算力越来越像地产，卡脖子的不再是芯片，而是芯片要住的「楼」和「电」。判断泡沫不盯芯片订单，盯 <strong style="color:var(--green)">「数据中心开工率 + 机柜长约 + 供电审批」</strong>三件事（房东水位线）。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">算力物理层 — 房东生意</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>软银拟收购数据中心资产 = 下场当「算力房东」，赌「能落地的机柜+电+散热」持续供不应求</li>
+      <li>新云厂商资本开支预期砍四成 = 租客在砍单，说明「回血节奏对不上」</li>
+      <li>算力四件套：芯片（设备，已够多）/ 厂房（机柜+楼，被融资卡）/ 电（供电接入，审批最难）/ 散热（液冷，决定满血）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">国产算力 — 替代进行时</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>摩尔线程交付 2 万张 GPU = 牌面（交付发生），底牌 = 真跑大模型的有效算力（卡在软件生态）</li>
+      <li>华为昇腾订单排到 2027 = 牌面（需求端下单）；DeepSeek 开源昇腾推理（Deepinfer）= 底牌（头部模型真跑通、给生态打样）——「订单排满」是牌面，「有头部模型开源代码真跑通」才是底牌</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--amber); margin-bottom:8px;">元概念 / 方法论 — 本期最值钱</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>「牌面 vs 底牌」：牌面 = 能单方面宣布、你验不了；底牌 = 藏不住、市场逼出来（收入增速/现金流/复购）</li>
+      <li>反直觉推论：喊「全球暂停」本身更该当「底牌吃紧」的信号读，不是「理性退烧」的好消息</li>
+      <li>「放弃什么换来的进步」：回环模型快 1000 倍 = 放弃通用性；摩尔线程 2 万卡 = 交付≠有效算力</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">AI 应用 / 其他</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>谷歌 Formal Papers 纠 1109 篇数学论文偏差 = 形式化验证（人话翻译成机器可逐行检查的代码）</li>
+      <li>蚂蚁链开源 ZK 虚拟机 = 一张显卡实时证明，门槛从机房降到个人</li>
+      <li>苹果讨论 AI 智能体版 App Store = 「可信 Agent」通行证，真含义落在「做错了能不能收回来」（可回退性）</li>
+      <li>NSA 拟管控 AI 密码学研究 + OpenAI/Anthropic 称发现密码学底层弱点 = 一条锁一条破撞一起</li>
+      <li>剪映豆包插件一周破千万使用 = 「嵌入已有高频动作」路线确认（体温感样本）</li>
+      <li>氛围编程独角兽 Anything 估值 1 亿美元一年就关 = 牌面（估值）vs 底牌（没人持续付费）教科书</li>
+      <li>印度「免学费包分配」软件学院被 AI 逼关门 = AI 最先取代初级模式化岗位</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 算力物理层「房东」生意 + 数据中心水位线</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">芯片是房客装修、楼电散热是房东房子——后三件才是物理稀缺</div>
+    <h4>概念拆解</h4>
+    <p>把算力链拆成「设备 vs 房子」两本账——芯片是「房客的装修」（设备，随时可换），数据中心是「房东的房子」（厂房+电+散热，物理稀缺）。后三件建设周期长、受电力土地约束，跟卖多少芯片无关，才是真正的卡点。制造业收入「每卖一件重做一次」，房东收入「盖好一次坐收几年现金流」——软银买数据中心买的不是「算力」是「算力的地皮」。</p>
+    <h4>产业逻辑</h4>
+    <p>三条硬信号并列——①软银囤数据中心（押算力不会过剩 + 能落地的机柜/电/散热持续供不应求）；②新云厂商支出砍四成（租客在砍单，前期砸的固定成本回血节奏对不上）；③瑞萨买夏普旧厂扩自产（成熟制程端产能争夺也升温）。三条合起来 = 算力军备竞赛的「物理层」正从「抢设备」迁移到「抢地皮」。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>算力「房东生意」是建设期主线，但「地产属性被充分识别」恰恰是警惕信号——当软银这种老玩家都进场抢地皮，说明共识已经 price in，接下来看的是「租客到底交不交得起租」，不是「楼盖得多不多」。<strong>房东水位线 = 数据中心开工率 + 机柜长约 + 供电审批</strong>三件事，替代「芯片订单数」。承接我第34期「供电散热冷门环节」+ 重资产四信号。</div>
+    <div class="acc"><b>可证伪验证信号：</b>①软银后续是否继续囤电力/土地/机房资产；②新云厂商资本开支实际下修幅度；③数据中心开工率（上座率）是否下滑。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 「牌面 vs 底牌」元尺子 → 读新闻通用前置</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">牌面能单方面宣布、你验不了；底牌藏不住、市场逼出来</div>
+    <h4>概念拆解</h4>
+    <p>牌面 = 发布会/采访里能随便说的东西（喊暂停、喊世界第一、放话、估值又涨），宣布者自己控制节奏、你从外部验不了真伪；底牌 = 财报里、账本上藏不住的东西（收入增速、现金流、复购、单客户真实消耗），市场用真金白银逼出来。封面故事「喊暂停的和收入第一次往下弯的是同一帮人」给出反直觉推论：<strong>喊「全球暂停」本身更该当「底牌吃紧」的信号读</strong>——真理性的人不会一边融资一边喊别人停下来，停下来利好的是「已经拿到牌、还没打出底牌」的那一方。</p>
+    <h4>产业逻辑</h4>
+    <p>这把尺子贯穿全刊至少 6 条——形式化验证（OpenAI 宣传证明难题=牌面，谷歌交体检报告=底牌）、摩尔线程 2 万卡（交付=牌面，有效算力=底牌）、回环模型（快 1000 倍=牌面，放弃什么换来的=底牌）、Anything 关停（估值 1 亿=牌面，没人付费=底牌）、剪映插件（参数表=牌面，一千万次真使用=底牌）、MiniMax M4（2.74 万亿参数=牌面，80% 基建重构=底牌）。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>这是对我信号分层框架「牌面vs底牌」通用前置（P42-1 已立项）的直接补强。最值钱的一条新增判断：<strong>宣布者越急着把姿态做足，越值得去翻它没主动说的收入/现金流/复购</strong>。读「突破/点亮/声称/首发/刷新纪录」新闻，先问「这是牌面还是底牌」，中间隔「同行验证/规模化复现/客户复购」三关。</div>
+    <div class="acc"><b>可证伪验证信号：</b>①OpenAI 收入增速拐头是否持续（单季 vs 趋势）；②Anthropic「喊暂停」后是否继续融资扩张（言行是否一致）；③摩尔线程 2 万卡有效算力（MFU）数据。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 国产算力替代：摩尔线程 2 万卡 + 昇腾订单 + DeepSeek 开源</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">交付=牌面，有效算力=底牌；订单排满=牌面，开源真跑通=底牌</div>
+    <h4>概念拆解</h4>
+    <p>交付 2 万张 GPU = 牌面（证明采购和交付发生了，单点能力）；真跑大模型训练时有效算力 = 底牌（标称算力 - 编译器/算子库/调度/生态适配损耗）。国产 GPU 最卡的不是「造不造得出来」，是「软件生态跟不跟得上」。华为昇腾订单排到 2027 = 牌面；DeepSeek 开源昇腾推理（Deepinfer）= 底牌（头部模型公司真跑通、可复现、给生态打样）。</p>
+    <h4>产业逻辑</h4>
+    <p>摩尔线程 2 万卡 = 国产 GPU 从「能不能造」推进到「能不能批量铺」的标志节点；DeepSeek 开源昇腾 = 「国模配国卡」从「技术可行」变成「有现成代码可抄」，用自己这个「别人都想跟的模型」给昇腾生态铺路。两条合起来：国产算力「真替代」正从「能不能」走向「有没有人真用」。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>接我的国产算力四档位总图 + 去英伟达化成色三问 + 软件账vs硬件账。摩尔线程 2 万卡落「规模化交付」档，但「有效算力 + 软件生态」是升级档位的验证信号。<strong>DeepSeek 开源昇腾比「订单排满」更值钱</strong>——只有订单没生态热闹一阵就凉，生态一点点长起来替代才是真的。</div>
+    <div class="acc"><b>可证伪验证信号：</b>①摩尔线程 2 万卡真训练集群有效算力（MFU）；②DeepSeek 昇腾推理代码复现情况；③昇腾订单 2027 实际交付进度。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">牌面 vs 底牌</span> <span class="we">Claim vs Proof</span><p>牌面 = 听起来发生、能单方面宣布（喊暂停/估值/新模型能力）；底牌 = 被证实发生、市场逼出来（收入增速/现金流/复购）。中间隔「同行验证/规模化复现/客户复购」三关。</p></div>
+    <div class="dict-item"><span class="dw">算力房东</span> <span class="we">Compute Landlord</span><p>芯片是设备、数据中心是「楼+电」，后三件才是物理稀缺。囤数据中心 = 押「算力不会过剩 + 能落地的机柜电散热供不应求」。</p></div>
+    <div class="dict-item"><span class="dw">房东水位线</span> <span class="we">Landlord Waterline</span><p>判断算力泡沫的三件事 = 数据中心开工率 + 机柜长约 + 供电审批，替代「芯片订单数」。</p></div>
+    <div class="dict-item"><span class="dw">形式化验证</span> <span class="we">Formal Verification</span><p>把证明从「人读得懂的自然语言」翻译成「机器能逐行检查的代码」，人读文字会漏、机器查代码不会漏。</p></div>
+    <div class="dict-item"><span class="dw">逆向物理引擎</span> <span class="we">Inverse Physics Engine</span><p>从视频像素里「看」出物理规则（看结果猜规则），与「知道规则画结果」的正向引擎相反，是机器人「学会懂物理」的隐藏练功房。</p></div>
+    <div class="dict-item"><span class="dw">可回退性</span> <span class="we">Reversibility</span><p>哪些活能交给 Agent 的判据不是「聪不聪明」而是「做错了能不能收回来」。查天气可交、删文件发邮件转账先别急。</p></div>
+    <div class="dict-item"><span class="dw">蒸馏 / 数据主权</span> <span class="we">Distillation</span><p>拿大模型输出当教学数据训练小模型，被抄方损失几年代价，是「开放 vs 封闭」暗线的焦点。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>算力物理层「房东」生意：芯片是设备、楼电散热是房子，后三件才是物理稀缺，软银下场=地产属性被充分识别</li>
+        <li>「牌面 vs 底牌」成贯穿词常驻尺：喊暂停=底牌吃紧的反向指标</li>
+        <li>国产算力：摩尔线程 2 万卡=规模化交付节点，DeepSeek 开源昇腾比「订单排满」更值钱</li>
+        <li>「放弃什么换来的进步」：快 1000 倍先问放弃什么，倍数要打折</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>软银后续囤资产动作 + 新云厂商资本开支实际下修幅度</li>
+        <li>摩尔线程 2 万卡有效算力（MFU）+ DeepSeek 昇腾代码复现</li>
+        <li>OpenAI 收入增速拐头是否持续、Anthropic 言行是否一致</li>
+        <li>数据中心开工率（房东水位线）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>「牌面vs底牌」反向指标补信号分层框架（承接 P42-1）</li>
+        <li>「算力房东水位线」补算力链景气度监控（承接 P34-3 + 重资产四信号）</li>
+        <li>「放弃什么换来的进步」补突破类新闻前置过滤器（承接 P29-2/P30-2/P36-1）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">「牌面vs底牌」反向指标 → 信号分层框架补强</span><span class="plan-id">P43-1</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：牌面=能单方面宣布、你验不了；底牌=藏不住、市场逼出来。最值钱的新增判断是反直觉推论——宣布者越急着把姿态做足，越值得去翻它没主动说的收入/现金流/复购。</div>
+    <div class="a"><b>修改计划：</b>把「牌面vs底牌」反向指标补进信号分层框架（P42-1 立项的通用前置），明确「宣布者姿态越足→越要翻底牌」反向读数规则。</div>
+    <div class="acc"><b>验收标准：</b>信号分层框架「牌面vs底牌」前置出现「反向指标：姿态越足越翻底牌」规则</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">「算力房东水位线」→ 算力链景气度监控补观察项</span><span class="plan-id">P43-2</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：判断算力泡沫不盯芯片订单，盯「数据中心开工率 + 机柜长约 + 供电审批」三件事。</div>
+    <div class="a"><b>修改计划：</b>把「房东水位线」补进算力链景气度监控清单（承接 P34-3 + 重资产四信号），作为建设期「青黄不接」窗口的先行指标。</div>
+    <div class="acc"><b>验收标准：</b>算力链景气度监控清单出现「房东水位线」观察项（开工率/机柜长约/供电审批三锚点）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">「放弃什么换来的进步」→ 突破类新闻前置过滤器补一问</span><span class="plan-id">P43-3</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：回环模型快 1000 倍（放弃通用性）、摩尔线程 2 万卡（交付≠有效算力）共享一个元模式——任何「快N倍/强N倍」先问「它放弃了什么来换」。</div>
+    <div class="a"><b>修改计划：</b>把「放弃什么换来的进步」补进突破类新闻前置过滤器动作链，作为「性能突破」类新闻的必问。</div>
+    <div class="acc"><b>验收标准：</b>突破类新闻前置过滤器出现「放弃什么换来的进步」一问（快N倍先问放弃什么，倍数打折）</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--red); margin-bottom:8px;">▲ 上期结转未完成（P39-1~5 无新进展；P42-1 本期被 P43-1 细化承接）</div>
+    <div class="plan-row"><span class="pc">P39-1</span><span class="pt">TrojanPony→来源审计补「AI Skills/MCP」专项（激活 P6-2）</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P39-2</span><span class="pt">「谁是谁的爹」→判断尺子库按主支层级重排</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P39-4</span><span class="pt">Meta 租 TPU→算力定价权主线补「闲算力出租变现」观察位</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P39-5</span><span class="pt">机器人「自维护闭环」→看 demo 三问补第四问</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P41-3</span><span class="pt">Agent 治理审计补「权责边界」观察项</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P41-4</span><span class="pt">HBM/存储水位线补 A 股映射锚点</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P42-2</span><span class="pt">国产算力「三关」补四档位总图验证锚点</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P42-3</span><span class="pt">「数据一图零数字三行读法」落 HTML 材料工艺</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P42-4</span><span class="pt">蒸馏「开放=双刃剑」补判断尺子库</span><span class="status carried">结转</span></div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--green); margin-bottom:8px;">▼ 本期新计划（P43）</div>
+    <div class="plan-row"><span class="pc">P43-1</span><span class="pt">「牌面vs底牌」反向指标补信号分层框架</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P43-2</span><span class="pt">「算力房东水位线」补算力链景气度监控</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P43-3</span><span class="pt">「放弃什么换来的进步」补突破类新闻前置过滤器</span><span class="status pending">待执行</span></div>
+  </div>
+  <div class="warn">✅ 今日反馈闭环：消化 32 条拾光回复（第37~43期）+ 3 条主动留言（均已回复关闭）；5 条「已兑现」（贯穿词牌面vs底牌/逆向物理引擎/算力房东/牌面vs底牌通用化/开放双刃剑）全部抓正文验收通过 → 标「反馈关闭」。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第43期 · 2026-12-08 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
