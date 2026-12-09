@@ -52,7 +52,7 @@ function isNew(date, url) {
 }
 
 const TYPE = "自选股池";
-const data = {"items": [{"type": "自选股池", "date": "2026-12-09", "title": "自选股池", "url": "watchlist/自选股池.html"}, {"type": "自选股池", "date": "2026-12-03", "title": "自选股列表_题材标注_2026-12-03", "url": "watchlist/自选股列表_题材标注_2026-12-03.html"}]};
+const data = {"items": [{"type": "自选股池", "date": "2026-12-10", "title": "自选股池", "url": "watchlist/自选股池.html"}, {"type": "自选股池", "date": "2026-12-03", "title": "自选股列表_题材标注_2026-12-03", "url": "watchlist/自选股列表_题材标注_2026-12-03.html"}]};
   const items = data.items.filter(i => i.type === TYPE).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   const list = document.getElementById('list');
   items.forEach(i => {
