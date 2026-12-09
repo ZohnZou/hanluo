@@ -1,12 +1,18 @@
 {
   "updated": "2026-12-10",
-  "total": 556,
+  "total": 557,
   "items": [
     {
       "type": "因子规则库",
       "date": "2026-12-09",
       "title": "因子库与规则库全景",
       "url": "system/index.html"
+    },
+    {
+      "type": "建仓预测",
+      "date": "2026-12-10",
+      "title": "自选股建仓预测_2026-12-10",
+      "url": "prediction/自选股建仓预测_2026-12-10.html"
     },
     {
       "type": "板块仪表盘",
