@@ -113,12 +113,12 @@
 <body>
   <div class="header">
     <h1>📚 因子库与规则库全景</h1>
-    <div class="sub">因子 13 个 · 规则 19 条 · 生成于 2026-12-09 16:00 · 数据源 factor_ledger.json / rule_ledger.json</div>
+    <div class="sub">因子 14 个 · 规则 20 条 · 生成于 2026-12-09 20:02 · 数据源 factor_ledger.json / rule_ledger.json</div>
   </div>
 
   <div class="tabs">
-    <button class="tab active" onclick="switchTab('factor')">🔬 因子库<span class="cnt">(13)</span></button>
-    <button class="tab" onclick="switchTab('rule')">📜 规则库<span class="cnt">(19)</span></button>
+    <button class="tab active" onclick="switchTab('factor')">🔬 因子库<span class="cnt">(14)</span></button>
+    <button class="tab" onclick="switchTab('rule')">📜 规则库<span class="cnt">(20)</span></button>
     <button class="tab" onclick="switchTab('link')">🔗 联动关系</button>
   </div>
 
@@ -130,7 +130,7 @@
       <button class="fbtn" data-fprod="off" onclick="setFactorProd('off')">❌ 已下线</button>
       <span class="tb-sep"></span>
       <span class="tb-label">分类：</span>
-      <select class="fselect" id="factorCat" onchange="applyFactor()"><option value="all">全部</option><option value="短线时机">短线时机</option><option value="中长期质量">中长期质量</option><option value="资金面">资金面</option><option value="机器学习">机器学习</option><option value="风险度量">风险度量</option><option value="交易信号">交易信号</option><option value="支撑阻力">支撑阻力</option><option value="妖股">妖股</option><option value="方向">方向</option><option value="缠论">缠论</option><option value="消息面/事件面">消息面/事件面</option><option value="综合评分">综合评分</option></select>
+      <select class="fselect" id="factorCat" onchange="applyFactor()"><option value="all">全部</option><option value="短线时机">短线时机</option><option value="中长期质量">中长期质量</option><option value="资金面">资金面</option><option value="机器学习">机器学习</option><option value="风险度量">风险度量</option><option value="交易信号">交易信号</option><option value="支撑阻力">支撑阻力</option><option value="妖股">妖股</option><option value="方向">方向</option><option value="缠论">缠论</option><option value="消息面/事件面">消息面/事件面</option><option value="综合评分">综合评分</option><option value="事件日历/风险度量">事件日历/风险度量</option></select>
       <span class="tb-sep"></span>
       <span class="tb-label">排序：</span>
       <select class="fselect" id="factorSort" onchange="applyFactor()">
@@ -376,6 +376,24 @@
       <details class="subtree"><summary>🌲 二级因子 6 个 · 三级参数 11 个（点击展开）</summary><div class="subfactor"><div class="subf-head"><span class="subf-name">EMA斜率</span><span class="subf-lu">⏱️2026-11-22</span></div><div class="subf-desc">EMA20 10根回看斜率，0.05*ATR死区</div><div class="subf-formula">EMA20[0]-EMA20[10] vs 0.05*ATR</div><div class="leaves"><div class="leaf"><span class="leaf-name">向上</span><span class="leaf-val">+1</span></div><div class="leaf"><span class="leaf-name">向下</span><span class="leaf-val">-1</span></div></div></div><div class="subfactor"><div class="subf-head"><span class="subf-name">收盘重心</span><span class="subf-lu">⏱️2026-11-22</span></div><div class="subf-desc">8根窗口近半vs远半线性递减加权，0.1*ATR死区</div><div class="subf-formula">加权近半-远半 vs 0.1*ATR</div><div class="leaves"><div class="leaf"><span class="leaf-name">近半高</span><span class="leaf-val">+1</span></div><div class="leaf"><span class="leaf-name">近半低</span><span class="leaf-val">-1</span></div></div></div><div class="subfactor"><div class="subf-head"><span class="subf-name">波段结构</span><span class="subf-lu">⏱️2026-11-22</span></div><div class="subf-desc">2-bar pivot HH+HL/LL+LH</div><div class="subf-formula">摆动点结构判定</div><div class="leaves"><div class="leaf"><span class="leaf-name">HH+HL</span><span class="leaf-val">+1</span></div><div class="leaf"><span class="leaf-name">LL+LH</span><span class="leaf-val">-1</span></div></div></div><div class="subfactor"><div class="subf-head"><span class="subf-name">趋势棒占比</span><span class="subf-lu">⏱️2026-11-22</span></div><div class="subf-desc">body&gt;0.25且close_pos≥0.65多头/≤0.35空头，1.5×优势</div><div class="subf-formula">多头/空头趋势棒1.5×</div><div class="leaves"><div class="leaf"><span class="leaf-name">多头占优</span><span class="leaf-val">+1</span></div><div class="leaf"><span class="leaf-name">空头占优</span><span class="leaf-val">-1</span></div></div></div><div class="subfactor"><div class="subf-head"><span class="subf-name">K线重叠率</span><span class="subf-lu">⏱️2026-11-22</span></div><div class="subf-desc">相邻bar overlap/union均值，&lt;0.45低重叠强化EMA方向</div><div class="subf-formula">overlap均值阈值判定</div><div class="leaves"><div class="leaf"><span class="leaf-name">低重叠+多头</span><span class="leaf-val">+1</span></div><div class="leaf"><span class="leaf-name">低重叠+空头</span><span class="leaf-val">-1</span></div></div></div><div class="subfactor"><div class="subf-head"><span class="subf-name">中窗口确认</span><span class="subf-lu">⏱️2026-11-22</span></div><div class="subf-desc">20根收盘重心冲突时|score|&lt;4减1</div><div class="subf-formula">中窗口重心vs短窗口</div><div class="leaves"><div class="leaf"><span class="leaf-name">冲突扣分</span><span class="leaf-val">±1</span></div></div></div></details>
       
       
+    </div>
+    <div class="card" id="factor-event_proximity" data-prod="0" data-cat="事件日历/风险度量" data-ic="" data-lastupd="2026-12-09">
+      <div class="card-head">
+        <code class="fid">event_proximity</code>
+        <span class="cat-tag">事件日历/风险度量</span>
+        <span class="badge off">❌ 已下线</span>
+      </div>
+      <h3 class="fname">事件临近度（重要股票时间点阵）</h3>
+      <div class="last-upd">⏱️ 最新更新：<b>2026-12-09</b></div>
+      <div class="kv"><span class="k">算法/范围</span><div class="v formula">对板块取未来14天内最近关联事件剩余天数d：个股事件(电话会/营收/监管截止)封顶1.0，宏观事件(议息/交割)封顶0.7；d&lt;=1→top, d&lt;=3→top*0.7, d&lt;=7→top*0.4, d&lt;=14→top*0.2；event_proximity=max(个股特异风险,宏观基础风险)</div></div>
+      <div class="kv"><span class="k">数据源</span><div class="v">scripts/event_calendar.py::get_event_proximity() + get_all_events() + gen_event_dotplot.py</div></div>
+      <div class="kv"><span class="k">IC 值</span><div class="v">— 未验证（candidate，风险度量因子，需 IC 验证后才能进建仓预测评分，§43 冻结令 F4）</div></div>
+      <div class="kv"><span class="k">用途/联动</span><div class="v">①时间点阵图展示（gen_event_dotplot.py，每日更新）②复盘/预测事件风险提示 ③组合事件风险 get_portfolio_event_risk()（待 IC 验证后进评分）</div></div>
+      
+      <div class="note">💡 风险度量因子（类比 atr_pct），不预测方向，提示事件临近波动放大。四类事件：议息/交割/电话会/营收。数据源=美股财报日历（第一批硬编码 2026-12-09 用户提供时间表，待接自动化刷新）。分层封顶避免全市场事件导致所有板块同值（区分度归零）。</div>
+      
+      
+      <div class="hist-wrap"><div class="hist-title">🕐 迭代版本记录</div><div class="hist-row"><span class="hist-date">2026-12-09</span><span class="hist-type" style="color:var(--muted)">新建</span><span class="hist-ver">V1.0</span><span class="hist-content">新建：事件日历统一（宏观+个股）+ 分层封顶临近度 + 时间点阵图 + 因子登记 candidate</span></div></div>
     </div>
   </div>
   <div class="tab-panel" id="tab-rule">
@@ -725,6 +743,23 @@
       <div class="kv"><span class="k">总纲章节</span><div class="v">§86.7 / 主线回调监控</div></div>
       <div class="note">💡 真实支撑位回测（43只×2年，9066个回调到位事件）发现：次日量能分桶胜率单调——缩量(&lt;0.9)41-46% &lt; 平量(0.9-1.0)44% &lt; 温和放量(1.0-1.2)48-50% &lt; 大放量(&gt;1.2)58-62%。大放量是唯一显著正向的量能确认信号（比整体48.3%高10-14pp）。但①样本逐K重叠会夸大显著性 ②放量次日常伴随当日大涨（量价动量混入）③需样本外+前视对齐验证（实际建仓应在确认日收盘而非回调到位日收盘）。故登记 shadow，不直接启用，待影子验证（每周拉最新数据滚动回测，样本外胜率稳定&gt;55% 且 rank IC&gt;0.05）再晋升 champion。 【前视修正 2026-12-06】首轮影子验证暴露口径错误：回测 entry=回调到位当日收盘(i日)，但放量是 i+1 才确认，等于多吃 i+1 当天涨幅 → 假 alpha。修正为 entry=确认日收盘(i+1)后，样本外放量5日胜率 57.5%→49.3%、10日46.2%，全部≤50%，无续涨 alpha（样本内55.0%→样本外49.3%，衰减5.7pp = 过拟合+前视泄漏）。结论：量能对「回调到位后续涨」无可用正向 alpha，此候选实质证伪，晋升线大概率永不达，仅留 shadow 每周监控不启用。</div>
       <div class="hist-wrap"><div class="hist-title">🕐 迭代版本记录</div><div class="hist-row"><span class="hist-date">2026-12-06</span><span class="hist-type" style="color:var(--amber)">版本</span><span class="hist-ver">V0.1</span><span class="hist-content">登记 shadow 候选：次日放量&gt;1.2 作为回调到位量能确认信号，待影子验证</span></div></div>
+    </div>
+    <div class="card rule" id="rule-event_proximity" data-state="candidate" data-prod="0" data-lastupd="2026-12-09">
+      <div class="card-head">
+        <code class="rid">event_proximity</code>
+        <span class="state" style="color:var(--amber);border-color:var(--amber)">候选·观察</span>
+        <span class="ver-tag">V1.0</span>
+        <span class="badge off">❌ 未生产</span>
+      </div>
+      <h3 class="fname">事件临近度因子规则</h3>
+      <div class="last-upd">⏱️ 最新更新：<b>2026-12-09</b></div>
+      <div class="kv"><span class="k">公式/规则</span><div class="v formula">event_proximity = max(个股事件风险封顶1.0, 宏观议息/交割风险封顶0.7)；d=最近关联事件剩余天数，d&lt;=1→top, d&lt;=3→0.7top, d&lt;=7→0.4top, d&lt;=14→0.2top</div></div>
+      
+      <div class="kv"><span class="k">🔗 联动因子</span><div class="v muted">外部数据（非因子库参数）</div></div>
+      <div class="kv"><span class="k">数据源</span><div class="v">scripts/event_calendar.py::get_event_proximity()</div></div>
+      <div class="kv"><span class="k">总纲章节</span><div class="v">§86.7 / 事件日历</div></div>
+      <div class="note">💡 风险度量因子（不预测方向，类比 atr_pct）。个股事件(电话会/营收/监管截止)板块特异封顶1.0，宏观议息/交割全市场封顶0.7。candidate 状态，待 IC 验证（事件临近是否显著放大次日波动/影响方向）后晋升。数据源=美股财报日历（第一批硬编码 2026-12-09，待接自动化刷新）。</div>
+      <div class="hist-wrap"><div class="hist-title">🕐 迭代版本记录</div><div class="hist-row"><span class="hist-date">2026-12-09</span><span class="hist-type" style="color:var(--muted)">新建</span><span class="hist-ver">V1.0</span><span class="hist-content">新建 candidate：事件临近度因子 + 时间点阵图（议息/交割/电话会/营收）</span></div></div>
     </div>
   </div>
   <div class="tab-panel" id="tab-link">
