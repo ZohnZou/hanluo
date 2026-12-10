@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>操盘复盘 2026-12-10</title>
+<style>
+  :root {
+    --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3;
+    --muted: #8b949e; --red: #f85149; --green: #3fb950; --blue: #58a6ff;
+    --amber: #d29922; --purple: #bc8cff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height: 1.7; padding: 16px; max-width: 960px; margin: 0 auto; }
+  .header { text-align: center; padding: 20px 8px 8px; }
+  .header h1 { font-size: 22px; letter-spacing: 1px; }
+  .header .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 12px; background: rgba(210,153,34,.15); color: var(--amber); border: 1px solid rgba(210,153,34,.4); margin-top: 8px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 14px 0; }
+  .card h2 { font-size: 17px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .code { color: var(--blue); font-weight: 600; font-family: monospace; }
+  .up { color: var(--red); font-weight: 700; }
+  .down { color: var(--green); font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+  .cell { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .cell .k { font-size: 11px; color: var(--muted); }
+  .cell .v { font-size: 16px; font-weight: 600; margin-top: 2px; font-family: monospace; }
+  .divider { border-top: 1px dashed var(--border); margin: 14px 0; }
+  .sec-title { font-size: 13px; color: var(--purple); font-weight: 700; margin: 14px 0 6px; letter-spacing: 1px; }
+  ul { padding-left: 18px; } li { margin: 6px 0; font-size: 14px; }
+  .judge { background: rgba(88,166,255,.08); border-left: 3px solid var(--blue); padding: 10px 14px; border-radius: 6px; margin: 10px 0; font-size: 14px; }
+  .warn { background: rgba(210,153,34,.08); border-left: 3px solid var(--amber); padding: 10px 14px; border-radius: 6px; margin: 10px 0; font-size: 14px; }
+  .danger { background: rgba(248,81,73,.08); border-left: 3px solid var(--red); padding: 10px 14px; border-radius: 6px; margin: 10px 0; font-size: 14px; }
+  .foot { text-align: center; color: var(--muted); font-size: 12px; margin: 18px 0 6px; }
+  .chip { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; margin-left:4px; }
+  .chip.red { background:rgba(248,81,73,.15); color:var(--red); }
+  .chip.green { background:rgba(63,185,80,.15); color:var(--green); }
+  .chip.grey { background:rgba(139,148,158,.15); color:var(--muted); }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0; }
+  th, td { padding: 7px 10px; border: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { background: var(--bg); color: var(--muted); font-weight: 600; }
+  td { font-family: monospace; }
+  .src { margin: 12px 0 0; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .src summary { cursor: pointer; padding: 10px 2px 4px; user-select: none; font-weight: 600; list-style: none; }
+  .src summary::-webkit-details-marker { display: none; }
+  @media (max-width: 640px) {
+    body { padding: 10px; font-size: 13px; }
+    .header h1 { font-size: 18px; }
+    .card { padding: 14px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    li { font-size: 13px; }
+    .cell .v { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>📋 操盘复盘 · 2026-12-10</h1>
+    <div class="sub">生益科技（600183）· 收盘 65.45 · 仓位 99.45%</div>
+    <span class="tag">FOMC 决议凌晨已落地 · 今晚 21:30 美国 CPI</span>
+  </div>
+
+  <div class="card">
+    <h2>生益科技 <span class="code">600183</span> <span class="chip grey">2600股</span> <span class="chip grey">成本106.11</span> <span class="chip red">现价65.45 +1.19%</span> <span class="chip green">浮亏-38.32%</span></h2>
+    <div class="grid">
+      <div class="cell"><div class="k">今日收盘</div><div class="v up">65.45</div></div>
+      <div class="cell"><div class="k">涨跌幅</div><div class="v up">+1.19%</div></div>
+      <div class="cell"><div class="k">今日最低</div><div class="v">64.99</div></div>
+      <div class="cell"><div class="k">今日最高</div><div class="v">68.27</div></div>
+      <div class="cell"><div class="k">MA5</div><div class="v">66.55</div></div>
+      <div class="cell"><div class="k">MA10</div><div class="v">70.44</div></div>
+      <div class="cell"><div class="k">MA20</div><div class="v">65.73</div></div>
+      <div class="cell"><div class="k">布林下轨</div><div class="v">53.53</div></div>
+    </div>
+
+    <div class="sec-title">今日走势</div>
+    <p style="font-size:14px;">高开 65.97（昨收 64.68），盘中冲高 <b style="color:var(--text);">68.27</b>（+5.5%）即回落，下探最低 64.99，尾盘收 <b style="color:var(--text);">65.45</b>（+1.19%），留<b>长上影线</b>。成交 <b style="color:var(--text);">39.97 亿</b>（前一日 30.25 亿，放量约三成）。今天你做T两笔：S600@67.26↔B600@66.09、S1000@65.65↔B1000@65.46，都是高卖低买，方向对，约 +892 元。</p>
+
+    <div class="sec-title">技术面</div>
+    <ul>
+      <li><b>均线空头排列</b>：年线 MA60（98.32）远在上方，现价 65.45 距年线 -33.4%。短期 MA5（66.55）&gt; MA20（65.73），但都在现价上方，反弹一碰压力就回落。</li>
+      <li><b>布林位置</b>：现价 65.45 贴中轨（65.73）下方，下轨 53.53 还远。布林带宽仍宽，中期还在下杀通道里。</li>
+      <li><b>形态</b>：放量长上影 = 冲高 68 摸 MA5/MA10 就被打下来，上方抛压重，超跌反抽失败，不是趋势反转。</li>
+      <li><b>做T归因</b>：今天两笔T都高卖低买，成本 106.44→106.11（-0.33）。方向对，但赚的 892 元对着 -10.5 万浮亏，是杯水车薪。</li>
+    </ul>
+
+    <div class="sec-title">支撑 / 压力</div>
+    <div class="tablewrap">
+    <table>
+      <tr><th>类型</th><th>价位</th><th>依据</th></tr>
+      <tr><td class="down">支撑</td><td>63.60</td><td>12-08/12-09 前低（关键，破且收不回则下看）</td></tr>
+      <tr><td class="down">支撑</td><td>60.00</td><td>整数关</td></tr>
+      <tr><td class="down">支撑</td><td>53.53</td><td>布林下轨（极端位）</td></tr>
+      <tr><td class="up">压力</td><td>68.00</td><td>今日高点 / MA5 附近</td></tr>
+      <tr><td class="up">压力</td><td>70.44</td><td>MA10</td></tr>
+      <tr><td class="up">压力</td><td>76-78</td><td>12 月初平台</td></tr>
+    </table>
+    </div>
+
+    <div class="judge"><b>我的判断：</b>生益现在是被动局面——满仓 99.45%、深套 -38%、可用资金只剩 940 元。今天做T方向对（高卖低买），但赚几百块对着十万级浮亏，改变不了什么。盘面本质还是弱势：放量冲高回落，长上影，收在 MA20 下方。12-09 我说「63.60 上方的承接是假的」，今天又被验证一次——反抽 68 就没人接了。当前没有右侧信号，继续观望，别在弱反抽里接飞刀。你的「刺穿区抄底」框架：前低 63.60 今天没破，所以还没到动手观察点；真破了且收不回，才轮到 60、53.53。</div>
+
+    <div class="danger"><b>风险直说：</b>满仓 + 深套 + 无弹药，这是最被动的组合。如果跌破 63.60，浮亏会从 -38% 扩到 -43%（60 关口）、-50%（53.53），而你没有任何资金补仓摊薄。今晚 21:30 美国 CPI 是悬在头上的第二只靴子（FOMC 决议凌晨已经落地）。你要想清楚一件事：<b>到底是「坚定持有等反弹」还是「破位该减仓」</b>——满仓深套不设止损，赌的是它会涨回来，但你已经用 99.45% 的仓位押满了这个赌注，没有第二手牌。</div>
+
+    <details class="src">
+      <summary>📌 数据溯源（点击展开）</summary>
+      <div style="padding:6px 2px;">
+        <p>• <b>当日收盘/OHLC</b>：Tushare <code>ts.realtime_quote(ts_code='600183.SH')</code>，PRICE=65.45 / OPEN=65.97 / HIGH=68.27 / LOW=64.99 / PRE_CLOSE=64.68，涨跌幅自算 (65.45−64.68)/64.68=+1.19%。</p>
+        <p>• <b>MA5/10/20/60 + 布林</b>：<code>pro.daily</code> 拉 160 自然日，剔除当日未落库，并入今日收盘 65.45 重算。MA5=66.55 / MA10=70.44 / MA20=65.73 / MA60=98.32，布林下轨=MA20−2σ=53.53。</p>
+        <p>• <b>持仓/成本</b>：用户 12-10 对账单「生益科技 2600股 成本106.11」，券商口径，不自行重算。</p>
+        <p>• <b>账户</b>：当前本金 401,000（340,000+101,000−40,000 ✓），可用 939.82，仓位 99.45%（170,170/(170,170+939.82)=99.45% ✓）。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>明日策略（12-11）</h2>
+    <div class="sec-title">宏观日历（先看这个）</div>
+    <ul>
+      <li>🔴 <b>FOMC 利率决议</b>：今日凌晨 03:00 已公布（季度会议，含点阵图+SEP），加息/点阵图态度是今晚美股和明日 A 股的风向标。</li>
+      <li>🔴 <b>美国 11 月 CPI</b>：今晚 21:30 公布，直接影响美联储后续路径和全球风险偏好，明日 A 股开盘前落地。</li>
+    </ul>
+    <div class="sec-title">关键价位</div>
+    <ul>
+      <li><b>守 63.60</b>：前低不破 + 放量收回 68 之上 → 右侧企稳，反弹看 70.44、76-78。</li>
+      <li><b>破 63.60 未收回</b>：下看 60 整数关，再下 53.53 布林下轨。这是你「刺穿区抄底」的观察点，但收回质量三要素（量能 / 站回 MA20 / 是否创新低）要齐看，别「收回了」就当可以低吸。</li>
+    </ul>
+    <div class="warn"><b>操作提醒：</b>做T继续可以（今天方向对，摊薄成本是唯一的主动手段），但仓位 99.45% 已经封顶，没有加仓空间。你要决定的核心问题是「破位减不减」，不是「跌了还能不能买」——你已经没钱买了。今晚 CPI 落地前，别在情绪里做决定。</div>
+  </div>
+
+  <div class="foot">寒洛 · 操盘复盘 · 2026-12-10 · 数据源 Tushare realtime_quote（当日收盘）</div>
+</body>
+</html>
