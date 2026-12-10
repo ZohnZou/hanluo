@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>半导体原材料产业链拆解 2026-12-10</title>
+<style>
+  :root {
+    --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3;
+    --muted: #8b949e; --red: #f85149; --green: #3fb950; --blue: #58a6ff;
+    --amber: #d29922; --purple: #bc8cff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height: 1.7; padding: 16px; max-width: 960px; margin: 0 auto; }
+  .header { text-align: center; padding: 20px 8px 8px; }
+  .header h1 { font-size: 22px; letter-spacing: 1px; }
+  .header .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 12px; background: rgba(210,153,34,.15); color: var(--amber); border: 1px solid rgba(210,153,34,.4); margin-top: 8px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 14px 0; }
+  .card h2 { font-size: 17px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .code { color: var(--blue); font-weight: 600; font-family: monospace; }
+  .up { color: var(--red); font-weight: 700; }
+  .down { color: var(--green); font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+  .cell { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .cell .k { font-size: 11px; color: var(--muted); }
+  .cell .v { font-size: 16px; font-weight: 600; margin-top: 2px; font-family: monospace; }
+  .divider { border-top: 1px dashed var(--border); margin: 14px 0; }
+  .sec-title { font-size: 13px; color: var(--purple); font-weight: 700; margin: 14px 0 6px; letter-spacing: 1px; }
+  ul { padding-left: 18px; } li { margin: 6px 0; font-size: 14px; }
+  .judge { background: rgba(88,166,255,.08); border-left: 3px solid var(--blue); padding: 10px 14px; border-radius: 6px; margin: 10px 0; font-size: 14px; }
+  .warn { background: rgba(210,153,34,.08); border-left: 3px solid var(--amber); padding: 10px 14px; border-radius: 6px; margin: 10px 0; font-size: 14px; }
+  .danger { background: rgba(248,81,73,.08); border-left: 3px solid var(--red); padding: 10px 14px; border-radius: 6px; margin: 10px 0; font-size: 14px; }
+  .foot { text-align: center; color: var(--muted); font-size: 12px; margin: 18px 0 6px; }
+  .chip { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; margin-left:4px; }
+  .chip.red { background:rgba(248,81,73,.15); color:var(--red); }
+  .chip.green { background:rgba(63,185,80,.15); color:var(--green); }
+  .chip.grey { background:rgba(139,148,158,.15); color:var(--muted); }
+  .chip.amber { background:rgba(210,153,34,.15); color:var(--amber); }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0; }
+  th, td { padding: 7px 10px; border: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { background: var(--bg); color: var(--muted); font-weight: 600; }
+  td { font-family: monospace; }
+  .star { color: var(--amber); }
+  .src { margin: 12px 0 0; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .src summary { cursor: pointer; padding: 10px 2px 4px; user-select: none; font-weight: 600; list-style: none; }
+  .src summary::-webkit-details-marker { display: none; }
+  @media (max-width: 640px) {
+    body { padding: 10px; font-size: 13px; }
+    .header h1 { font-size: 18px; }
+    .card { padding: 14px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    li { font-size: 13px; }
+    .cell .v { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🔬 半导体原材料产业链拆解</h1>
+    <div class="sub">Serenity 供应链瓶颈框架 · 第 11 链 · 2026-12-10</div>
+    <span class="tag">回调体现后优先拆 · 邹苏煜指令</span>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">一句话结论</div>
+    <p style="font-size:14px;">半导体原材料是「卖纯度、卖认证、不卖量」的耗材生意，是所有 AI 硬件的地基。但<b style="color:var(--text);">今天（12-10）是涨停潮日，不是低吸点</b>——昨天「回调体现」的买点已经兑现了一波，现在追进去是接盘。主板能买的真龙头只有<b style="color:var(--blue);">雅克科技</b>一个，你点名的先导基电（高赔率题材、还在亏损）和有研新材（靶材次优、薄利贵），都得等回调、等业绩兑现。</p>
+  </div>
+
+  <div class="card">
+    <h2>一、系统变化：为什么现在拆这条链</h2>
+    <ul>
+      <li><b>国产替代是主线</b>：半导体材料整体国产化率 &lt;20%，是「卡脖子最狠、替代空间最大」的一层。光刻胶、硅片、特气、前驱体，全被日美垄断（JSR/东京应化/信越/SUMCO/住友）。</li>
+      <li><b>催化在兑现</b>：中芯/长存/长鑫先进制程扩产 → 材料耗材消耗刚性增长；「以钼代钨」→ NAND 层数 375→500+，高纯钼靶从前 0 到 1。</li>
+      <li><b>设备 vs 材料必须拆开</b>：设备是 capex（扩产期买、回调期先杀），材料是耗材（产线跑起来就持续消耗、回调期韧性更强）。你在回调里找耗材型，方向对。</li>
+      <li><b>美股昨夜信号</b>：美光 +11%、SK 海力士 +4.73%、博通 XPU 路线图 → 半导体链景气确认，A 股今天材料集体暴动就是跟这个。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>二、产业链层级（按稀缺性）</h2>
+    <div class="tablewrap">
+    <table>
+      <tr><th>层级</th><th>环节</th><th>稀缺度</th><th>国产化率</th><th>主板可买标的</th><th>688/300 龙头(买不了)</th></tr>
+      <tr><td><b>L1</b></td><td>前驱体(Zr/Hf)</td><td class="star">⭐⭐⭐⭐⭐</td><td>&lt;20%</td><td><b>雅克科技(002409)</b></td><td>南大光电(300346)</td></tr>
+      <tr><td><b>L1</b></td><td>ArF/KrF 光刻胶</td><td class="star">⭐⭐⭐⭐⭐</td><td>&lt;20%</td><td>彤程新材(603650)、华懋科技(603306)</td><td>南大光电(300346)</td></tr>
+      <tr><td><b>L1</b></td><td>12英寸大硅片</td><td class="star">⭐⭐⭐⭐⭐</td><td>&lt;10%</td><td>立昂微(605358)、TCL中环(002129)</td><td>沪硅产业(688126)</td></tr>
+      <tr><td><b>L1</b></td><td>超高纯金属靶材</td><td class="star">⭐⭐⭐⭐</td><td>~30%</td><td><b>有研新材(600206)</b></td><td>江丰电子(300666)</td></tr>
+      <tr><td><b>L1</b></td><td>电子特气</td><td class="star">⭐⭐⭐⭐</td><td>~30%</td><td>昊华科技(600378)、凯美特气(002549)</td><td>华特气体(688268)</td></tr>
+      <tr><td>L2</td><td>CMP 抛光液/垫</td><td class="star">⭐⭐⭐⭐</td><td>~20%</td><td>—（主板无对标）</td><td>安集科技(688019)、鼎龙股份(300054)</td></tr>
+      <tr><td>L2</td><td>湿电子化学品</td><td class="star">⭐⭐⭐</td><td>~30%</td><td>江化微(603078)、格林达(603931)</td><td>—</td></tr>
+      <tr><td>L3</td><td>封装材料(引线框架/键合丝)</td><td class="star">⭐⭐</td><td>高</td><td>康强电子(002119)</td><td>—</td></tr>
+      <tr><td>特殊</td><td>化合物半导体材料(InP/Ge/铋)</td><td class="star">⭐⭐⭐⭐</td><td>极低</td><td><b>先导基电(600641)</b></td><td>云南锗业(002428)</td></tr>
+    </table>
+    </div>
+    <div class="judge"><b>稀缺层判断：</b>真卡点是前驱体、光刻胶、大硅片、特气、靶材——共性是「卖纯度 + 卖认证」，认证周期 1-3 年，替代慢。CMP 和湿电子化学品次之。化合物半导体材料（InP/Ge）是特殊分支，卡在光芯片衬底（我在光通信链已拆过 InP 衬底 = 最稀缺一环）。</div>
+  </div>
+
+  <div class="card">
+    <h2>三、主板可买标的质量排序（00/60，你唯一能买的）</h2>
+    <div class="tablewrap">
+    <table>
+      <tr><th>排名</th><th>标的</th><th>代码</th><th>卡位</th><th>今日</th><th>PE</th><th>ROE</th><th>毛利率</th><th>营收YoY</th><th>净利YoY</th><th>质地</th></tr>
+      <tr><td>1</td><td><b>雅克科技</b></td><td>002409</td><td>前驱体全球龙头</td><td class="up">+10.0% 涨停</td><td>39.7</td><td>10.2%</td><td>30.6%</td><td>+3.9%</td><td>+4.7%</td><td>A</td></tr>
+      <tr><td>2</td><td><b>昊华科技</b></td><td>600378</td><td>特气+氟材料</td><td class="up">+3.75%</td><td>24.2</td><td>7.3%</td><td>24.7%</td><td>+21.3%</td><td>+10.9%</td><td>B+</td></tr>
+      <tr><td>3</td><td><b>格林达</b></td><td>603931</td><td>显影液TMAH</td><td class="up">+3.01%</td><td>49.3</td><td>4.7%</td><td>33.0%</td><td>-4.7%</td><td>-0.03%</td><td>B</td></tr>
+      <tr><td>4</td><td><b>康强电子</b></td><td>002119</td><td>封装材料</td><td class="up">+10.0% 涨停</td><td>46.3</td><td>10.1%</td><td>14.9%</td><td>+54.1%</td><td>+44.7%</td><td>B</td></tr>
+      <tr><td>5</td><td><b>彤程新材</b></td><td>603650</td><td>光刻胶</td><td class="up">+7.13%</td><td>57.2</td><td>9.5%</td><td>23.0%</td><td>+29.4%</td><td>+5.7%</td><td>B</td></tr>
+      <tr><td>6</td><td><b>有研新材</b></td><td>600206</td><td>超高纯靶材</td><td class="up">+6.65%</td><td>123.9</td><td>6.0%</td><td>8.1%</td><td>+25.0%</td><td>+7.3%</td><td>B-</td></tr>
+      <tr><td>7</td><td><b>立昂微</b></td><td>605358</td><td>硅片+功率</td><td class="up">+6.49%</td><td>160.1</td><td>1.9%</td><td>14.0%</td><td>+25.8%</td><td>+261.3%</td><td>C+</td></tr>
+      <tr><td>8</td><td><b>江化微</b></td><td>603078</td><td>湿电子化学品</td><td class="up">+3.66%</td><td>113.4</td><td>3.4%</td><td>23.6%</td><td>+18.1%</td><td>-14.0%</td><td>C</td></tr>
+      <tr><td>9</td><td><b>先导基电</b></td><td>600641</td><td>化合物材料+离子注入</td><td class="up">+10.0% 涨停</td><td>亏损</td><td>2.4%</td><td>17.7%</td><td>+66.8%</td><td>-89.5%</td><td>C</td></tr>
+      <tr><td>10</td><td>华懋科技</td><td>603306</td><td>光刻胶(参股)</td><td class="up">+3.77%</td><td>172.7</td><td>1.1%</td><td>27.7%</td><td>-3.3%</td><td>-77.5%</td><td>D</td></tr>
+      <tr><td>11</td><td>凯美特气</td><td>002549</td><td>特气</td><td class="up">+2.12%</td><td>719.7</td><td>0.9%</td><td>29.9%</td><td>-6.0%</td><td>-76.4%</td><td>D</td></tr>
+      <tr><td>12</td><td>TCL中环</td><td>002129</td><td>硅片</td><td class="up">+2.73%</td><td>亏损</td><td>-23.3%</td><td>-7.3%</td><td>+9.0%</td><td>+21.1%</td><td>D</td></tr>
+    </table>
+    </div>
+    <div class="warn">⚠️ <b>硬约束：</b>半导体材料的真龙头几乎全在 688/300——安集科技(CMP 抛光液、ROE 29.5%、净利 +126%)、江丰电子(靶材龙头、净利 +102%)、鼎龙股份(CMP 垫、毛利率 60%)、华特气体(特气)、南大光电(光刻胶) 你全买不了。主板里能抓的，只有雅克科技一个真龙头，剩下的要么次优、要么跨界、要么亏损。</div>
+  </div>
+
+  <div class="card">
+    <h2>四、重点深挖：先导基电 <span class="code">600641</span> <span class="chip amber">你点名</span></h2>
+    <div class="grid">
+      <div class="cell"><div class="k">今日</div><div class="v up">33.67 (+10% 涨停)</div></div>
+      <div class="cell"><div class="k">PB</div><div class="v">3.45x</div></div>
+      <div class="cell"><div class="k">市值</div><div class="v">291亿</div></div>
+      <div class="cell"><div class="k">营收YoY</div><div class="v up">+66.8%</div></div>
+      <div class="cell"><div class="k">净利率</div><div class="v down">-5.57%</div></div>
+      <div class="cell"><div class="k">净利YoY</div><div class="v down">-89.5%</div></div>
+    </div>
+    <div class="sec-title">它到底是什么</div>
+    <p style="font-size:14px;">原<b>万业企业</b>（老牌地产+转型），被<b>先导科技集团</b>（全球化合物半导体材料龙头，做高纯铟/锗/磷化铟衬底）控制后改名。体内业务 = 半导体设备（凯世通离子注入机）+ 铋深加工。而磷化铟、锗冶炼、激光器、光芯片这些，是母公司先导集团体系里兄弟公司的资产，存在<b>注入预期</b>，不是已兑现的业务。</p>
+    <div class="judge"><b>我的判断：</b>先导基电的稀缺逻辑是真的——化合物半导体材料（InP/Ge 衬底）国产独一档，离子注入机也是卡脖子设备。但财务上是「题材放量、利润没兑现」：营收 +66.8% 暴涨，净利率却 -5.57%、净利 -89.5%。这是转型阵痛期，赚的是国产替代的<b>预期</b>，不是业绩。今天涨停 +10%，PE 为负（亏损），PB 3.45 不算便宜。属于<b>高赔率、高不确定</b>的题材票，不是能闭眼买的质地。<b>要买只能等回调，且要盯两件事：① 地产业务剥离进度；② 材料资产是否真注入上市公司体内。</b></div>
+  </div>
+
+  <div class="card">
+    <h2>五、重点深挖：有研新材 <span class="code">600206</span> <span class="chip amber">你点名</span></h2>
+    <div class="grid">
+      <div class="cell"><div class="k">今日</div><div class="v up">44.12 (+6.65%)</div></div>
+      <div class="cell"><div class="k">PE</div><div class="v">123.9x</div></div>
+      <div class="cell"><div class="k">市值</div><div class="v">350亿</div></div>
+      <div class="cell"><div class="k">毛利率</div><div class="v down">8.10%</div></div>
+      <div class="cell"><div class="k">营收YoY</div><div class="v up">+25.0%</div></div>
+      <div class="cell"><div class="k">净利YoY</div><div class="v up">+7.3%</div></div>
+    </div>
+    <div class="sec-title">它到底是什么</div>
+    <p style="font-size:14px;"><b>央企</b>（有研科技集团/原北京有色金属研究总院），旗下有研亿金做<b>半导体超高纯靶材</b>。A 股唯一 12 英寸钴靶垄断 + 铜靶龙头，通过 SK 海力士 + 三星双重认证，6N 高纯钼靶进 SK 海力士供应链（直接呼应「以钼代钨」逻辑）。客户 = 中芯/华为/长存/长鑫，大基金二期背书。</p>
+    <div class="judge"><b>我的判断：</b>有研新材的<b>卡位是真的</b>——靶材国产替代 + 海力士认证 + 大基金，逻辑硬。但<b>质地一般</b>：毛利率只有 8.1%，意味着它赚的是「加工费」不是「纯度溢价」，远不如同赛道的江丰电子（毛利率 30.9%、净利率 15.9%、净利 +102%）。增收不增利（营收 +25% 净利只 +7%）。PE 123.9x 已经透支了题材。它是「<b>矮子里拔将军</b>」——你只能在主板买靶材，江丰是 300 买不了，有研是主板唯一纯靶材标的。<b>逻辑可以跟，但价格要等回调，现在 124 倍 PE 追进去是给题材接盘。</b></div>
+  </div>
+
+  <div class="card">
+    <h2>六、我的核心判断（不讨好，直说）</h2>
+    <div class="danger"><b>① 今天不是买点。</b>昨天（12-09）「回调体现」才是低吸窗口，今天半导体材料已经涨停潮（雅克/先导/康强三只涨停、江丰 +9.7%、安集 +8.7%），是跟美股半导体大涨的补涨。此刻追涨停 = 接盘。</div>
+    <div class="judge"><b>② 主板真正的安全边际只有一个：雅克科技。</b>前驱体全球龙头、毛利率 30.6%、PE 39.7 相对合理，这是唯一「质地好 + 估值不离谱」的主板材料标的。但今天也涨停了，同样不是今天追。</div>
+    <div class="warn"><b>③ 你点名的两只，逻辑都对、价格都不对。</b>先导基电 = 高赔率题材（化合物材料 + 离子注入，营收 +67% 但亏损），有研新材 = 靶材次优（央企 + 海力士认证，但毛利率 8% 薄利、PE 124 贵）。两只都得等回调 + 等业绩兑现，不能追。</div>
+    <div class="judge"><b>④ 打法建议：</b>这条链的正确姿势是「<b>等这波补涨情绪退潮、回到昨天回调低点附近再低吸</b>」，优先看雅克（龙头）和昊华（特气，PE 24 主板最便宜）。先导、有研列入观察，等回调到位 + 三季报利润拐点确认再说。</div>
+  </div>
+
+  <div class="card">
+    <h2>七、风险</h2>
+    <ul>
+      <li><b>追高接盘风险</b>：今天是情绪补涨，不是基本面驱动的可持续上行，情绪退潮会回吐。</li>
+      <li><b>先导基电</b>：资产注入预期落空 / 地产剥离慢 / 亏损持续，题材证伪就是估值杀。</li>
+      <li><b>有研新材</b>：PE 124x 透支，靶材价格战，稀土/红外拖累主业，薄利属性决定弹性有限。</li>
+      <li><b>材料替代风险</b>：「以钼代钨」若工艺转向钌(Ru) 或其他材料，钼靶需求归零。</li>
+      <li><b>地缘风险</b>：美国进一步收紧对华半导体材料/设备出口管制，可能反而利好国产替代，但也可能断供关键原料。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <details class="src">
+      <summary>📌 数据溯源（点击展开）</summary>
+      <div style="padding:6px 2px;">
+        <p>• <b>代码/名称/板块</b>：Tushare <code>stock_basic</code> 全量反查（非凭记忆），18 只标的代码全部验证通过，板块按 market 字段判定主板/创业板/科创板。</p>
+        <p>• <b>现价/涨跌幅</b>：Tushare <code>ts.realtime_quote(ts_code)</code> PRICE/PRE_CLOSE 字段，2026-12-10 收盘后抓取，涨跌幅 = (PRICE-PRE_CLOSE)/PRE_CLOSE。</p>
+        <p>• <b>PE/PB/市值</b>：Tushare <code>daily_basic</code>，trade_date=20261209（当天 daily_basic 收盘后未落库，取最近可用交易日）。</p>
+        <p>• <b>ROE/毛利率/净利率/营收/净利增速</b>：Tushare <code>fina_indicator</code>，最新一期 20260930（三季报），取各字段最近非空值。</p>
+        <p>• <b>业务定位</b>：同花顺 F10、雪球、东方财富、新浪财经公开资料交叉核对。</p>
+        <p style="color:var(--amber);">⚠️ 本报告仅供所有者本人内部参考，不构成投资建议。数据为收盘快照，盘中会变，盈亏自负。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="foot">寒洛 · 半导体原材料产业链拆解 · 2026-12-10 · Serenity 第 11 链</div>
+</body>
+</html>
