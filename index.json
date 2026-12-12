@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-11",
-  "total": 579,
+  "updated": "2026-12-12",
+  "total": 580,
   "items": [
     {
       "type": "因子规则库",
@@ -10,9 +10,27 @@
     },
     {
       "type": "案例库",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "title": "预测案例卡库+上下文库全景",
       "url": "case/index.html"
+    },
+    {
+      "type": "拾光日报学习",
+      "date": "2026-12-12",
+      "title": "拾光日报学习_第44-47期_2026-12-12",
+      "url": "shiguang/拾光日报学习_第44-47期_2026-12-12.html"
+    },
+    {
+      "type": "自选股池",
+      "date": "2026-12-12",
+      "title": "自选股池",
+      "url": "watchlist/自选股池.html"
+    },
+    {
+      "type": "事件点阵图",
+      "date": "2026-12-12",
+      "title": "event_dotplot",
+      "url": "event/event_dotplot.html"
     },
     {
       "type": "建仓预测",
@@ -55,18 +73,6 @@
       "date": "2026-12-11",
       "title": "ATR动态止损_20261211",
       "url": "atr/ATR动态止损_20261211.html"
-    },
-    {
-      "type": "自选股池",
-      "date": "2026-12-11",
-      "title": "自选股池",
-      "url": "watchlist/自选股池.html"
-    },
-    {
-      "type": "事件点阵图",
-      "date": "2026-12-11",
-      "title": "event_dotplot",
-      "url": "event/event_dotplot.html"
     },
     {
       "type": "操盘复盘",
