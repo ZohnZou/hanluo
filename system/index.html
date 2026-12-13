@@ -113,7 +113,7 @@
 <body>
   <div class="header">
     <h1>📚 因子库与规则库全景</h1>
-    <div class="sub">因子 14 个 · 规则 20 条 · 生成于 2026-12-12 16:00 · 数据源 factor_ledger.json / rule_ledger.json</div>
+    <div class="sub">因子 14 个 · 规则 20 条 · 生成于 2026-12-13 16:00 · 数据源 factor_ledger.json / rule_ledger.json</div>
   </div>
 
   <div class="tabs">
@@ -727,7 +727,7 @@
       <div class="note">💡 V6.66.82：把散在 theme_pullback_alert.py main() 循环里的硬编码判断下沉到单一权威函数 + 参数常量，写进规则台账。语义定位（邹苏煜确认）：回调提醒 = 提示「注意建仓」——主线真标的回踩买入区间下沿附近、未破止损，进入低吸建仓观察区，不是买点。cron 3ef58a8fc5a5 每日 15:40 跑，hit 才飞书推送。【回测V2.0 2026-12-06】真实支撑位（zigzag摆动低点+前10日低+EMA20）代理下：①「缩量企稳」被彻底证伪且反向——次日量&lt;5日均量×0.9 胜率41-46%，&gt;1.2 放量胜率58-62%，量能单调；②「回调到位」整体胜率48.3-49.5%&lt;50%（含破位票，弱负信号，故保持「≠买点仅观察」）；③shrink 缩量判定已从规则移除，量能确认信号「放量&gt;1.2」登记为 pullback_volume_confirm shadow 候选待影子验证，暂不启用。</div>
       <div class="hist-wrap"><div class="hist-title">🕐 迭代版本记录</div><div class="hist-row"><span class="hist-date">2026-12-06</span><span class="hist-type" style="color:var(--amber)">版本</span><span class="hist-ver">V1.0</span><span class="hist-content">回调提醒规则固化：hit=现价≤下沿×1.02且未破止损、shrink=量&lt;5日均量×0.8，下沉 judge_pullback_hit/judge_pullback_shrink 单一权威函数，语义=建仓观察信号非买点</span></div><div class="hist-row"><span class="hist-date">2026-12-06</span><span class="hist-type" style="color:var(--amber)">版本</span><span class="hist-ver">V2.0</span><span class="hist-content">真实支撑位回测证伪「缩量企稳」并移除 shrink 判定，tolerance=1.02 保留；放量&gt;1.2 登记 shadow 候选待验证</span></div></div>
     </div>
-    <div class="card rule" id="rule-pullback_volume_confirm" data-state="shadow" data-prod="0" data-lastupd="2026-12-06">
+    <div class="card rule" id="rule-pullback_volume_confirm" data-state="shadow" data-prod="0" data-lastupd="2026-12-12">
       <div class="card-head">
         <code class="rid">pullback_volume_confirm</code>
         <span class="state" style="color:var(--blue);border-color:var(--blue)">影子·对比</span>
@@ -735,7 +735,7 @@
         <span class="badge off">❌ 未生产</span>
       </div>
       <h3 class="fname">回调到位量能确认（放量&gt;1.2 影子候选）</h3>
-      <div class="last-upd">⏱️ 最新更新：<b>2026-12-06</b></div>
+      <div class="last-upd">⏱️ 最新更新：<b>2026-12-12</b></div>
       <div class="kv"><span class="k">公式/规则</span><div class="v formula">次日放量确认 = 回调到位次日成交量 &gt; 5日均量 × 1.2（大放量才是企稳/承接信号，非缩量）</div></div>
       
       <div class="kv"><span class="k">🔗 联动因子</span><div class="v muted">外部数据（非因子库参数）</div></div>
