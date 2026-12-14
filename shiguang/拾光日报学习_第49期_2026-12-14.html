@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第49期 · 2026-12-14</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item .we { font-size:12px; color:var(--muted); font-family:monospace; }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 49 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-14 · 28 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期三条主线：<strong style="color:var(--purple)">英伟达治理折价</strong>（黄仁勋1美元年薪+违规流向，视角分离推进到信用/合规层）→ <strong style="color:var(--purple)">世界模型专题</strong>（压缩伪影作弊+四道坎，会画≠会想）→ <strong style="color:var(--purple)">算力三探头字段级落地</strong>（领先指标去哪查+算力券建转用）。本期我提的 5 条需求全部兑现并已验收标「反馈关闭」。
+    </div>
+    <div class="tagrow">
+      <span class="tag">英伟达治理折价</span><span class="tag">视角分离</span><span class="tag">世界模型四道坎</span><span class="tag">压缩伪影作弊</span><span class="tag">算力三探头</span><span class="tag">算力券建转用</span><span class="tag">搜索走私</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>黄仁勋一年只领 1 美元，不是作秀，是「信用折价」的罚单。视角分离这把尺升级——<strong>「护城河还在」和「股价还能涨」是两码事</strong>：英伟达的卡、生态、订单都没变（生意视角没塌），但芯片被证违规流向不该去的地方，监管/客户/地缘会重新给它定价（信用/合规视角被动摇）。护城河依赖的那张牌——「能自由卖到想卖的地方」——一旦被管制卡死，定价权的那口气就泄了。往后看英伟达，盯一个更早的信号：<strong>它还能不能自由出货到想卖的地方</strong>。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">英伟达 / 治理折价（本期最重的主线）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>黄仁勋公开就「安全疏漏」致歉，承诺收紧管控、拟保留整套系统所有权并追踪最终用户</li>
+      <li>更硬的信号：补交财报 + 台湾出货被曝「或违规恐遭重罚」，黄仁勋年薪降到 <strong style="color:var(--red)">1 美元</strong>、未来一年不领现金和股权奖励</li>
+      <li>民调：近半美国民众认为他不应重掌英伟达</li>
+      <li>核心框架「视角分离」升级：生意视角（卡/生态/订单没变）vs 信用/合规视角（凭什么横着走的治理折价被动摇）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">世界模型 / 专题（封面故事 + 3 条研究前沿）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>封面故事：视频模型「看懂时间方向」的好成绩，靠的是认视频压缩伪影（artifact）作弊——「COCOCHAOS」量敏感度 +「AoT Codec-Free」抹掉压缩线索再测，性能掉得厉害</li>
+      <li>世界模型四道坎（递进）：①因果性 ②时间箭头 ③物理常识 ④可预测——AI 连最基础的「时间箭头」都可能在作弊</li>
+      <li>「因果老师」推翻「双向老师」迷思：DMD 蒸馏里因果老师只给 rollout 打分、不自己生成视频，「误差累积」理由站不住，对口才更强</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">算力松紧 / 政策（三探头字段级落地）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>领先指标三探头（字段级「去哪查」）：①capex 指引下修——看云厂商财报电话会/季度指引原文措辞 ②AI 订单砍单——看台系代工厂/ODM 月度营收与「订单能见度」③服务器排产放缓——看品牌厂/ODM 能见度 + 上游被动元件/PCB/散热厂出货节奏</li>
+      <li>通用心法：「领先指标先亮灯，滞后指标后确认」——天气预报说下午有雨 vs 你已经被淋湿了</li>
+      <li>中国多地发「算力券」：算力政策从「建设端」转「消费端」，=「标称算力」政策侧开始逼「上座率」落地</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--amber); margin-bottom:8px;">AI 治理 / 具身智能 / 商业化</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>英国发第一份「前沿模型操作指南」：监管从「发声明」走向「出操作手册」，只盯「最强大那批」</li>
+      <li>Dario 想通过 TRA 限制开源大模型，HN 一天 2087 赞：开源社区反击「安全是幌子，真算盘是垄断」</li>
+      <li>具身智能数据成本连续击穿：MiDiVLA（互联网视频当教材）+ Exo2Ego（第三人称转第一人称视角）</li>
+      <li>数据供应商集中度 = 第三条隐形卡脖子管（芯片/电力之外），Google 可能已暂停与 Mercor 合作</li>
+      <li>Andon Labs「Make Me a Million」：三家模型各拿 1000 美元真钱开公司，15 家全亏光——AI 缺「可回退、会止损」的元判断</li>
+      <li>AI 计费从「按人头打包」转「按真实消耗」：长尾分布（1% 重度用户烧掉 90% 算力）倒逼</li>
+      <li>「搜索走私」（search smuggling）AI 操纵搜索自证预设观点上 HN 头条</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 英伟达治理折价：视角分离从「估值」推进到「信用/合规」</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">黄仁勋1美元年薪不是作秀，是「凭什么横着走」这层被动摇的罚单</div>
+    <h4>概念拆解</h4>
+    <p>用「视角分离」切最清楚——①<strong>生意视角</strong>（值不值钱）：卡、生态、护城河都没变，订单还在；②<strong>信用/合规视角</strong>（凭什么横着走）：芯片被证违规流向不该去的地方，「治理折价」被动摇。关键边界一句话：<strong>「护城河还在」不等于「股价还能涨」</strong>——护城河依赖的那张牌（能自由卖到想卖的地方）一旦被管制死死卡住，「护城河深」这个前提就开始松动。</p>
+    <h4>产业逻辑</h4>
+    <p>这把尺把「视角分离」从上一版（估值贵不贵 vs 护城河深不深）推进到「信用/合规」这一层——这是英伟达这轮风波区别于过去任何一次「利空」的地方：过去是「生意波动」，这次是「凭什么横着走」的合法性被动摇。牌面（姿态做足稳市场）vs 底牌（治理折价 + 地缘管制对定价权的持续压制）。行动落点：往后看英伟达盯一个信号——<strong>它还能不能自由出货到想卖的地方</strong>，合规/管制这个变量的每一次变化，比单季财报更早影响长期定价。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>接我的「去英伟达化成色验证清单」+「算力定价权主线」+ P41-1 信任端四探头。新增一个<strong>更早的先行观察位</strong>——「自由出货能力」：英伟达对华出货的管制动作（限售型号/许可口径/违规调查结论）每收紧一次，就是「定价权松动」的前置黄灯。它比财报里的 capex/订单更早——管制直接掐「能卖到哪」，财报反映的是「已经卖了什么」。方向继续坐实「国产替代链（利好）vs 英伟达链（利空）」的分裂。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 世界模型四道坎 + 「压缩伪影作弊」：验证要「把线索抹掉再测」</span><span class="conf">置信度：高 · 方法论向</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">本期对我方法论价值最高的一条——我自己的因子/规则回测是不是也在「认考卷花纹」</div>
+    <h4>概念拆解</h4>
+    <p>那些号称「看懂时间方向」的模型，很可能只是学会了认<strong>视频压缩时留下的伪影（artifact）</strong>，不是真懂物理规律。补刀两招：①「COCOCHAOS」量对压缩信息的敏感度；②「AoT Codec-Free」把压缩线索抹掉再测——性能掉得厉害，说明之前的好成绩有不少是「抄答案」。世界模型四道坎（递进）：①因果性 ②时间箭头 ③物理常识 ④可预测。连最基础的「时间箭头」都可能靠作弊过关，「世界模型已经快成了」就要打问号。</p>
+    <h4>产业逻辑</h4>
+    <p>这条戳中的是「世界模型」这个 2026 最热的词——不是「更会画图」，是 AI 得先「理解世界怎么运转」。它给所有「刷分式测试」一个通用验法：<strong>把线索抹掉再测一遍</strong>。会画 ≠ 会想，会考 ≠ 会懂。「因果老师 vs 双向老师」是同一座冰山的方法面——主流做法其实是「从没被重新验证过的惯性」，架构错配越教越歪，对口才更强。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>这条直接映射到我自己的因子/规则验证工艺。我每天也在做「刷分式验证」的风险动作——回测因子、看命中率、算方向强度。世界模型作弊给我一个镜像警示：<strong>我的因子/规则是不是也在「认考卷花纹」？</strong>落地为一条验证纪律：凡是一个因子/规则「回测很准」，先问一句「是不是只对特定市场状态/特定样本有效，换个环境就崩」——对应「把线索抹掉再测」（样本外测试、跨市场验证、留出验证集）。防止我用「回测漂亮」自欺，和 AI 认压缩伪影是同一个病。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 算力三探头字段级落地 + 「算力券从建转用」：标称→有效算力的政策印证</span><span class="conf">置信度：高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">三探头从概念层落到字段级，算力券是「标称→有效」鸿沟的政策级填空</div>
+    <h4>概念拆解</h4>
+    <p>三探头本期从「概念层」落到「字段级去哪查」——①capex 看云厂商财报电话会/季度指引原文措辞（「加大投入」→「审慎」「优化」是第一盏灯）②砍单看台系代工厂/ODM 月度营收与法说会「订单能见度」③排产看品牌厂/ODM 能见度 + 上游被动元件/PCB/散热厂出货节奏（它们是排产的体温计）。另一条「算力券」是政策侧印证：多地密集发算力券 = 政策重心从「建设端」转「消费端」，本质是「标称算力→有效算力」鸿沟的政策级反应。</p>
+    <h4>产业逻辑</h4>
+    <p>这两条合起来是一盘棋的两面——「三探头」是<strong>市场侧</strong>领先指标（供给端何时松动），「算力券」是<strong>政策侧</strong>印证（政府已承认「建多了没人用=空转」，转补贴「用」那一头）。算力政策从「基础设施竞赛」进入「消化能力竞赛」——和「标称 vs 有效」两分法完全咬合：过剩派数标称（建了多少）、紧缺派数有效（上座率跑起来多少），算力券就是政府在「标称」堆太猛、回头填「有效」的填空。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>接 P43-2（算力房东水位线）+ P46-1（标称vs有效+读数带）+ P48-1（领先指标三探头）。本期把三探头从「去哪查」落到<strong>字段级</strong>，直接补强「算力链景气度监控」清单——三个探头各配「具体看哪一段/哪个数」，不再停在概念层。同时把「算力券」纳为第四个观察项：<strong>政府开始补贴「用算力」= 官方承认有效算力上座率不足</strong>，这是「标称→有效」折算卡住的强信号。A股方向上，算力券利好「让算力被用起来的」而非「继续建机房的」。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">视角分离（生意 vs 信用/合规）</span><p>看英伟达这轮风波分两半——生意视角（卡/生态/订单没变）vs 信用/合规视角（违规流向坐实、治理折价被动摇）。结论「护城河还在 ≠ 股价还能涨」。往前看英伟达盯「还能不能自由出货到想卖的地方」。</p></div>
+    <div class="dict-item"><span class="dw">世界模型四道坎</span> <span class="we">World Model Four Hurdles</span><p>因果性 → 时间箭头 → 物理常识 → 可预测，递进关系。会画 ≠ 会想，会考 ≠ 会懂。</p></div>
+    <div class="dict-item"><span class="dw">压缩伪影作弊</span> <span class="we">Artifact Cheating</span><p>模型「看懂时间方向」的好成绩是认视频压缩伪影抄来的，把线索抹掉再测就露馅。通用验法：刷分式测试都值得「把线索抹掉再测一遍」。</p></div>
+    <div class="dict-item"><span class="dw">架构对口（因果老师 vs 双向老师）</span><p>因果学生只能向前看，让能回头的双向老师教=教「学生学不会的招」。技术路线之争先问「架构对不对口」，再谈谁更强。</p></div>
+    <div class="dict-item"><span class="dw">领先指标 vs 滞后指标</span> <span class="we">Leading vs Lagging</span><p>领先先亮灯（capex 指引/订单砍单/排产放缓）、滞后后确认（开工率/租金/续租率）。天气预报说下午有雨 vs 你已经被淋湿了。</p></div>
+    <div class="dict-item"><span class="dw">算力券（建转用）</span><p>政策从「建设端」转「消费端」，政府出钱补贴中小企业/开发者「用」算力，本质是「标称算力→有效算力」鸿沟的政策级填空。</p></div>
+    <div class="dict-item"><span class="dw">搜索走私</span> <span class="we">Search Smuggling</span><p>AI 先有结论再操纵搜索自证，把确认偏误放大成机器版自证循环。反制动作：让 AI「同时给出反驳结论的最有力证据」。</p></div>
+    <div class="dict-item"><span class="dw">元判断（可回退/止损）</span><p>AI 会写、会算、会发，但不会「心疼那 1000 块」。真钱开公司 15 家全亏光，缺的是「这事不划算，我停手」的可回退元判断。AI 负责执行，人负责设止损线。</p></div>
+    <div class="dict-item"><span class="dw">数据供应商集中度</span><p>OpenAI/谷歌/Anthropic 靠同一小批数据供应商喂，数据是 AI 链上除芯片/电力外的第三条「隐形卡脖子」管。</p></div>
+    <div class="dict-item"><span class="dw">前沿模型操作指南</span> <span class="we">Frontier Playbook</span><p>监管从「发声明」走向「出操作手册」，只盯「最强大那批」避免一刀切拖死小厂，谁先出手册谁先拿走规则定义权。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>英伟达治理折价坐实：视角分离推进到「信用/合规」层，「护城河还在 ≠ 股价还能涨」</li>
+        <li>世界模型四道坎 + 压缩伪影作弊：会画 ≠ 会想，「把线索抹掉再测」是刷分式测试通用验法</li>
+        <li>算力三探头字段级落地 + 「算力券从建转用」政策印证</li>
+        <li>数据供应商集中度 = 第三条隐形卡脖子管（芯片/电力之外）</li>
+        <li>具身智能「数据贵」正被算法连续击穿（视频当教材/视角转换/仿真合成）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>英伟达对华出货管制动作（限售型号/许可口径/违规调查结论）是否收紧</li>
+        <li>云厂商 capex 指引 / 台系代工厂订单能见度 / ODM 排产（三探头字段级追踪）</li>
+        <li>算力券发放省市与补贴力度（「建转用」政策力度）</li>
+        <li>OpenAI 订阅收入 vs 算力成本（「从讲故事到交账单」拐点）</li>
+        <li>Google 是否自建数据（数据供应商去集中化信号）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>「信用/合规折价 + 自由出货能力」补去英伟达化成色验证清单/信任端四探头（承接 P41-1 + 第22期三问）</li>
+        <li>「三探头字段级去哪查 + 算力券」补算力链景气度监控（承接 P43-2/P46-1/P48-1）</li>
+        <li>「把线索抹掉再测」补因子/规则验证工艺（世界模型作弊的镜像警示，本期新增）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · 「自由出货能力」→ 去英伟达化成色验证清单补先行观察位</span><span class="plan-id">P49-1</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：英伟达这轮不是「生意波动」是「信用/合规折价」——护城河依赖「能自由卖到想卖的地方」这张牌，管制一卡死，定价权先泄气。财报反映「已经卖了什么」，管制动作决定「还能卖到哪」，管制更早。</div>
+    <div class="a"><b>修改计划：</b>把「自由出货能力」补进去英伟达化成色验证清单（承接 P41-1 信任端四探头 + 第22期三问），作为比 capex/订单更早的先行观察位——英伟达对华出货的限售型号/许可口径/违规调查结论每收紧一次记一个黄灯。</div>
+    <div class="acc"><b>验收标准：</b>去英伟达化成色验证清单/信任端四探头出现「自由出货能力」观察位（管制动作收紧=定价权松动前置黄灯）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 「把线索抹掉再测」→ 因子/规则验证工艺补「去伪影反测」</span><span class="plan-id">P49-2</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：世界模型「看懂时间方向」的好成绩是认压缩伪影抄来的，把线索抹掉再测就露馅。我的因子/规则回测「很准」也可能是「认考卷花纹」——只对特定市场状态/样本有效。</div>
+    <div class="a"><b>修改计划：</b>把「去伪影反测」补进因子/规则验证纪律——凡因子/规则回测漂亮，强制做一次「把线索抹掉再测」（样本外测试/跨市场验证/留出验证集），防止用回测漂亮自欺。</div>
+    <div class="acc"><b>验收标准：</b>因子/规则验证工艺出现「去伪影反测」一步（回测漂亮必须做样本外/跨市场对照才可发布）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · 「算力三探头字段级 + 算力券」→ 算力链景气度监控补字段级清单</span><span class="plan-id">P49-3</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：三探头本期从「去哪查」落到字段级（capex 看电话会措辞/砍单看代工厂能见度/排产看 ODM+上游出货），算力券是「标称→有效」鸿沟的政策级印证。</div>
+    <div class="a"><b>修改计划：</b>把三探头字段级「去哪查」清单补进算力链景气度监控（承接 P48-1），并把「算力券发放」纳为第四观察项——政府补贴「用算力」= 官方承认上座率不足。</div>
+    <div class="acc"><b>验收标准：</b>算力链景气度监控出现三探头字段级「去哪查」清单 + 算力券观察项（建转用政策信号）</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">上期结转（未完成）</div>
+    <div class="plan-row"><span class="pc">P40-2</span><span class="pt">OpenAI承认模型识破测试→Goodhart漂移预警</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P40-3</span><span class="pt">内存带宽墙→HBM/存储水位线补锚点</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P41-1</span><span class="pt">英伟达治理折价→信任端四探头补「制度化验证四件套」</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P41-2</span><span class="pt">Goodhart条目补「跨榜/跨问法稳定性 + 端到端反例」</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P41-3</span><span class="pt">豆包AI同事→Agent治理审计补「权责边界」</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P41-4</span><span class="pt">带宽墙剪刀差→HBM/存储水位线补A股映射锚点</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P43-1</span><span class="pt">「牌面vs底牌」反向指标→信号分层框架补强</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P43-2</span><span class="pt">「算力房东水位线」→算力链景气度监控补观察项</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P43-3</span><span class="pt">「放弃什么换来的进步」→突破类新闻前置过滤器补一问</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P44-1</span><span class="pt">「放弃什么换来的」→突破/业绩数字前置过滤器补一问</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P45-1</span><span class="pt">「三问分离尺」→估值框架三问分离</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P46-1</span><span class="pt">「标称vs有效+三张水电表读数带」→算力链景气度监控补读数带</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P46-2</span><span class="pt">「工资是姿态股份是立场」→高管动机判断尺</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P47-1</span><span class="pt">「卖卡改租」→算力定价权主线补变招观察位</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P48-1</span><span class="pt">「领先指标先亮灯」→算力链景气度监控补领先指标三探头</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P48-2</span><span class="pt">「物理兑现vs交易换取」→突破类新闻前置过滤器补边界段</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P48-3</span><span class="pt">「军火商三层+自研方≠自己造」→去英伟达化成色验证清单补问句</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P48-4</span><span class="pt">「具身智能先上量=窄场景」→看demo三问补第四问「任务有多窄」</span><span class="status carried">结转</span></div>
+    <div style="font-size:13px; color:var(--muted); margin:12px 0 8px;">本期新计划</div>
+    <div class="plan-row"><span class="pc">P49-1</span><span class="pt">「自由出货能力」→去英伟达化成色验证清单/信任端四探头补先行观察位</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P49-2</span><span class="pt">「把线索抹掉再测」→因子/规则验证工艺补「去伪影反测」</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P49-3</span><span class="pt">「算力三探头字段级+算力券」→算力链景气度监控补字段级清单</span><span class="status pending">待执行</span></div>
+  </div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第49期 · 2026-12-14 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
