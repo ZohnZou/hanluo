@@ -29,3 +29,4 @@
 {"date": "2026-11-03", "market_state": "震荡区间", "index": {"sh": -0.82, "sz": -1.21, "cy": -2.73}, "breadth": {"up": 2108, "down": 3309, "flat": 153, "limit_up": 59, "limit_down": 93}, "turnover_yi": 17151.0}
 {"date": "2026-11-02", "market_state": "震荡区间", "index": {"sh": 1.08, "sz": 1.63, "cy": 1.87}, "breadth": {"up": 4681, "down": 818, "flat": 72, "limit_up": 218, "limit_down": 13}, "turnover_yi": 17952.0}
 {"date": "2026-10-30", "market_state": "震荡区间", "index": {"sh": -1.44, "sz": -2.73, "cy": -4.13}, "breadth": {"up": 893, "down": 4602, "flat": 76, "limit_up": 59, "limit_down": 189}, "turnover_yi": 16877.0}
+{"date": "2026-12-14", "market_state": "下跌通道", "index": {"sh": 0.1, "sz": 0.6, "cy": 0.25}, "breadth": {"up": 3743, "down": 1673, "flat": 162, "limit_up": 71, "limit_down": 20}, "turnover_yi": 14990.0}
