@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寒洛早报 2026-12-16</title>
+<style>
+/* =============================================
+   寒洛 Design System v2 内联版
+   所有颜色/字体/间距统一从这里管理
+   ============================================= */
+:root{
+  --up:#dc2626;--up-bg:#fee2e2;--down:#16a34a;--down-bg:#dcfce7;
+  --primary:#1e3a5f;--accent:#0f766e;--score:#7c3aed;
+  --bg:#f8fafc;--bg-card:#ffffff;--text:#1e293b;
+  --text-muted:#64748b;--text-faint:#94a3b8;
+  --border:#e2e8f0;--border-light:#f1f5f9;
+  --shadow:0 1px 4px rgba(0,0,0,0.08);
+  --radius:12px;--font:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);max-width:900px;margin:0 auto;padding:20px;background:var(--bg);color:var(--text);font-size:13px;line-height:1.8}
+
+/* 头部 */
+.header{background:linear-gradient(135deg,var(--primary),var(--accent));color:white;padding:20px 24px;border-radius:var(--radius);margin-bottom:16px}
+.header h1{font-size:22px;margin-bottom:4px}
+.header .sub{opacity:0.85;font-size:13px}
+
+/* 层级标题 */
+.section{background:var(--primary);color:white;padding:10px 16px;border-radius:8px;margin-bottom:14px;font-weight:600;font-size:14px}
+
+/* 卡片 */
+.card{background:var(--bg-card);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card-title{font-size:14px;font-weight:700;color:var(--primary);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--bg);text-align:left;padding:7px 10px;font-weight:600;color:var(--text-muted);border-bottom:2px solid var(--border)}
+td{padding:7px 10px;border-bottom:1px solid var(--border-light);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.total-row td{font-weight:700;background:var(--bg)}
+
+/* 涨跌 */
+.tag-up{color:var(--up);font-weight:600}
+.tag-down{color:var(--down);font-weight:600}
+.tag-neutral{color:#f59e0b;font-weight:600}
+.win{color:var(--up);font-weight:700}
+.lose{color:var(--down);font-weight:700}
+.score{color:var(--score);font-weight:700}
+
+/* 热点标签 */
+.hot-tag{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:600}
+.hot-up{background:var(--up-bg);color:var(--up)}
+.hot-down{background:var(--down-bg);color:var(--down)}
+.hot-sector{background:#e0f2fe;color:#0369a1}
+
+/* 新闻 */
+.news-item{margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border)}
+.news-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.news-title{font-weight:600;color:var(--text);margin-bottom:4px;font-size:13px;line-height:1.5}
+.news-summary{color:var(--text-muted);font-size:12px;line-height:1.6;margin-bottom:4px}
+.news-tags{font-size:12px;color:#0891b2;margin-bottom:4px}
+.tag-pill{display:inline-block;background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:12px;margin-right:4px;font-size:11px}
+.tag-pill.pill-red{background:var(--up-bg);color:var(--up)}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px;text-align:center}
+.kpi-label{font-size:11px;color:var(--text-muted);margin-bottom:4px}
+.kpi-value{font-size:18px;font-weight:700;color:var(--text)}
+
+/* 进度条 */
+.bar-wrap{display:inline-block;width:120px;height:6px;background:var(--border);border-radius:3px;vertical-align:middle}
+.bar-fill{height:100%;background:var(--accent);border-radius:3px}
+
+/* SVG图表区 */
+.svg-section{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.svg-card{flex:1;min-width:280px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px}
+.svg-title{font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:8px}
+
+/* 悬停气泡 */
+.tooltip-wrap{position:relative;display:inline-flex;cursor:help;align-items:center}
+.tooltip-wrap .wrench{font-size:13px;opacity:.4;margin-left:3px;transition:opacity .15s}
+.tooltip-wrap:hover .wrench{opacity:1}
+.tooltip-card{display:none;position:absolute;bottom:calc(100%+6px);left:50%;transform:translateX(-50%);min-width:220px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,0.12);font-size:12px}
+.tooltip-wrap:hover .tooltip-card{display:block}
+.tooltip-card::before{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--border)}
+.tooltip-card::after{content:'';position:absolute;top:calc(100%-1px);left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--bg-card)}
+.tooltip-row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--border-light);gap:12px}
+.tooltip-row:last-child{border-bottom:none}
+.tooltip-label{color:var(--text-muted);white-space:nowrap}
+.tooltip-value{font-weight:600;text-align:right}
+.tooltip-value.up{color:var(--up)}
+.tooltip-value.down{color:var(--down)}
+
+/* 折叠 */
+.fold-trigger{display:flex;align-items:center;padding:10px 0;cursor:pointer;font-size:13px;color:var(--text-muted);border-bottom:1px solid var(--border-light);user-select:none}
+.fold-trigger:hover{color:var(--primary)}
+.fold-body{padding:12px 0}
+.fold-body.collapsed{display:none}
+.fold-arrow{margin-right:6px;font-size:11px;transition:transform .15s}
+.fold-trigger.open .fold-arrow{transform:rotate(90deg)}
+
+/* 响应式 */
+@media(max-width:768px){body{padding:12px}.card{padding:14px}.svg-section{flex-direction:column}.kpi-grid{grid-template-columns:1fr 1fr}}
+
+/* 页脚 */
+.footer{text-align:center;color:var(--text-faint);font-size:11px;margin-top:20px}
+</style>
+</head>
+<body>
+
+<!-- 头部 -->
+<div class="header">
+  <h1>🦞 寒洛早报</h1>
+  <div class="sub">2026-12-16 07:30 · 自动生成</div>
+</div>
+
+<!-- SVG图表区 -->
+<div class="svg-section">
+  <div class="svg-card">
+    <div class="svg-title">📊 大盘指数涨跌</div>
+    <svg width="300" height="90" xmlns="http://www.w3.org/2000/svg"><text x="4" y="20" font-size="11" fill="#1e293b">上证指数</text><rect x="80" y="8" width="200" height="16" fill="#f1f5f9" rx="3"/><rect x="80" y="8" width="1.6583999999999999" height="16" fill="#16a34a" rx="3"/><text x="285" y="20" font-size="10" fill="#16a34a" text-anchor="end" font-weight="600">-0.14%</text><text x="4" y="54" font-size="11" fill="#1e293b">深证成指</text><rect x="80" y="42" width="200" height="16" fill="#f1f5f9" rx="3"/><rect x="80" y="42" width="2.5668" height="16" fill="#dc2626" rx="3"/><text x="285" y="54" font-size="10" fill="#dc2626" text-anchor="end" font-weight="600">+0.21%</text><text x="4" y="88" font-size="11" fill="#1e293b">创业板指</text><rect x="80" y="76" width="200" height="16" fill="#f1f5f9" rx="3"/><rect x="80" y="76" width="3.3672000000000004" height="16" fill="#dc2626" rx="3"/><text x="285" y="88" font-size="10" fill="#dc2626" text-anchor="end" font-weight="600">+0.28%</text><text x="4" y="122" font-size="11" fill="#1e293b">科创50</text><rect x="80" y="110" width="200" height="16" fill="#f1f5f9" rx="3"/><rect x="80" y="110" width="9.6132" height="16" fill="#dc2626" rx="3"/><text x="285" y="122" font-size="10" fill="#dc2626" text-anchor="end" font-weight="600">+0.80%</text></svg>
+  </div>
+  <div class="svg-card">
+    <div class="svg-title">💼 持仓盈亏分布</div>
+    <svg width="320" height="130" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="65" x2="320" y2="65" stroke="#e2e8f0" stroke-width="1"/><rect x="142" y="65" width="36" height="45.0" fill="#16a34a" rx="3"/><text x="160" y="126" text-anchor="middle" font-size="10" fill="#64748b">生益科</text><text x="160" y="122.0" text-anchor="middle" font-size="9" fill="#16a34a" font-weight="600">-39.9%</text></svg>
+  </div>
+</div>
+
+<!-- 第一层：今日必读 -->
+<div class="section">📊 今日必读</div>
+
+<div class="card">
+  <div class="card-title">大盘指数</div>
+  <table>
+    <tr><th>指数</th><th>收盘</th><th>涨跌</th></tr>
+    <tr><td>上证指数</td><td>3,627.56</td><td class="tag-down">▼ -0.14%</td></tr>
+<tr><td>深证成指</td><td>10,771.87</td><td class="tag-up">▲ +0.21%</td></tr>
+<tr><td>创业板指</td><td>2,329.16</td><td class="tag-up">▲ +0.28%</td></tr>
+<tr><td>科创50</td><td>1,343.80</td><td class="tag-up">▲ +0.80%</td></tr>
+
+  </table>
+</div>
+
+<div class="card">
+  <div class="card-title">持仓盈亏</div>
+  <table>
+    <tr><th>股票</th><th>现价</th><th>成本</th><th>盈亏%</th><th>盈亏额</th></tr>
+    <tr><td>生益科技</td><td>63.82</td><td>106.11</td><td class="tag-down">▼ -39.85%</td><td>-109,954</td></tr>
+<tr class="total-row"><td colspan="2">合计</td><td>-</td><td class="tag-down">▼ -39.85%</td><td>-109,954</td></tr>
+
+  </table>
+</div>
+
+<div class="card">
+  <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+    <span>建仓TOP10</span>
+    <button class="btn-copy" onclick="copyTop10(this)" style="font-size:11px;padding:4px 12px;background:var(--accent);color:white;border:none;border-radius:6px;cursor:pointer">📋 复制建仓建议</button>
+  </div>
+  <table>
+    <tr><th>#</th><th>股票</th><th>信号</th><th>评分</th><th>买入区间</th><th>止损</th></tr>
+    
+  </table>
+</div>
+<div id="top10-copy-text" style="display:none">📋 寒洛建仓建议 2026-12-16
+</div>
+
+<!-- 热点监测 -->
+<div class="card"><div class="card-title">🔥 热点监测</div><table><tr><th>类型</th><th>股票/板块</th></tr><tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>300278 +20.06%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>301502 +20.01%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>301513 +20.00%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>300567 +15.18%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>301667 +15.01%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🟢跌幅</span></td><td>301391 -18.93%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🟢跌幅</span></td><td>688489 -16.12%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🟢跌幅</span></td><td>300363 -15.59%</td></tr>
+</table></div>
+
+<!-- 第二层：市场情报 -->
+<div class="section">📰 市场情报</div>
+
+<div class="card">
+  <div class="card-title">重大公告（关联自选股）</div>
+  <div class="news-item"><div class="news-tags"><div class="news-title">2026-12-15 重庆港:重庆港回复上海证券交易所关于资产收购暨关联交易监管问询函的公告</div></div>
+<div class="news-item"><div class="news-tags"><span class="tag-pill">长鑫科技</span><div class="news-title">2026-12-15 长鑫科技:关于以集中竞价交易方式回购公司股份的回购报告书</div></div>
+<div class="news-item"><div class="news-tags"><span class="tag-pill">长鑫科技</span><div class="news-title">2026-12-15 长鑫科技:关于回购股份部分用于注销并减少注册资本暨通知债权人的公告</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-15 京源环保:第五届董事会第六次会议决议公告</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-15 京源环保:关于不向下修正“京源转债”转股价格的公告</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-15 恒誉科技:关于补选非独立董事及补选董事会专门委员会委员的公告</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-15 恒誉科技:山东恒誉科技集团股份有限公司董事会提名委员会关于公司第四届董事会董事候选人任职资格的审核意见</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-15 恒誉科技:关于召开2026年第四次临时股东会的通知</div></div>
+
+</div>
+
+<div class="card">
+  <div class="card-title">快讯速递</div>
+  <div class="news-item"><div class="news-title">6G商用后无线网络上下行速率将再上台阶 将成AI原生时代基础设施</div><div class="news-summary">移动通信技术每十年迭代一次，站在2026年末的时点，6G窗口已然打开。近日，记者从业内人士处获悉，按照目前的时间规划，全球范围6G标准有望于2029年3月冻结，届时，6G将正式迈入商用阶段；而在本月，一场围绕6G原生AI（人工智能）究竟如何落地的标准制定会议，将继续上演各方博弈。从国内政策牵引来看，今年6月，工业和信息化部发布6G创新发展部省协同试点专项行动的通知，确立了国家统筹、地方差异化探索的试点机制；11月，工业和信息化部同意在8省市开展6G试点，该试点工作已正式启动。根据《新一代通信网建设实施方案》，6G也被纳入国家新型信息基础设施建设整体布局。记者注意到，自9月中国移动与高通完成3GPP定义下U6G频段6G原型基站与终端原型对接测试以来，多家厂商已利用云化基站、原型终端等设备打通6G试验链路。业内反馈，6G商用后，无线网络上下行速率将再上台阶，下行速率超万兆，上行速率可接近千兆，满足AI时代更多的上传需求。（证券时报）</div></div>
+<div class="news-item"><div class="news-title">寒潮提振取暖及发电用煤需求 12只煤炭概念股月内获得融资加仓</div><div class="news-summary">寒潮提振取暖及发电用煤需求。在采暖需求快速释放的催化下，煤炭板块行情走高，中证申万煤炭指数自12月7日以来累计上涨5.17%。兴业证券称，低库存低供给高需求，反弹有望延续。9月保供以来，产量环比有所恢复，但同比仍偏低，进入冬季或影响煤矿开工。社会库存低位，随着寒潮来临，日耗提升至年内高位，煤价反弹。动力煤价格本周上涨，电厂库存下行，同比处于较低位置。山西复产偏慢，焦煤下游库存较低，焦煤现货高位，焦煤板块估值有望修复。据证券时报·数据宝统计，12月以来，近八成煤炭概念股股价录得上涨，广汇能源、新集能源、晋控煤业的股价涨幅居前，分别上涨14.97%、13.25%和10.27%。12只煤炭概念股月内获得融资加仓。广汇能源、恒源煤电月内分别获得融资净买入3.49亿元和1.13亿元。广汇能源是煤气化一体化能源企业，进入四季度，公司煤炭、煤化工、LNG（液化天然气）板块整体呈现量价向好态势，煤炭板块产销平稳，销售结构持续优化。(人民财讯)</div></div>
+<div class="news-item"><div class="news-title">习近平同美国总统特朗普举行会晤</div><div class="news-summary">当地时间12月15日晚，国家主席习近平在迈阿密同美国总统特朗普举行会晤。(新华社)</div></div>
+<div class="news-item"><div class="news-title">密集“上新”释放信号 国芯国模将迎关键一跃</div><div class="news-summary">临近年末，国产芯片、大模型迎来新一轮密集“上新”。12月15日，海光信息发布新一代AI计算芯片深算四号，中科曙光推出新一代scaleX系列超节点产品。此前，摩尔线程实现主要用于训练的单体智算集群2万卡交付，MiniMax推出2.74万亿参数旗舰模型M4，DeepSeek披露国产芯片昇腾参与V4.1 Flash最新版本的训练……记者近日调研业内多家头部国芯国模厂商了解到，此轮密集“上新”的背后，是国产算力系统能力提升、芯片与模型协同创新深化以及应用需求加速释放。随着产业内生增长动力增强，2027年有望成为国产芯片、大模型加快协同发展、实现规模化商用的关键窗口期。（上海证券报）</div></div>
+<div class="news-item"><div class="news-title">车企“竞逐”机器人赛道</div><div class="news-summary">12月15日，赛力斯方面介绍，公司物理AI新品牌AIROB将于12月17日发布首款消费级四足机器人。AIROB人形机器人已进入赛力斯超级工厂，在真实生产任务中持续工作。12月15日，赛力斯A股收盘涨停。记者日前采访获悉，从造车到造机器人，国内已有十余家车企以自研、孵化、投资合作等多种方式进入机器人赛道，开辟具身智能第二增长曲线。同时，华为、字节跳动等科技巨头也在赋能车企具身智能业务。业内专家表示，随着智能化科技的迭代进步和跨界融合，国内车企能否像特斯拉一样突破汽车业务的边界，产业链企业能否迎来新的机遇，值得期待。（上海证券报）</div></div>
+<div class="news-item"><div class="news-title">谷歌推出前沿决策模型Gemini Decision 2</div><div class="news-summary">当地时间12月15日，谷歌推出前沿决策模型Gemini Decision 2，该模型原生支持文本、图像、音频、视频和PDF。相比Gemini Decision 1运行速度更快，同时定价不变，每百万输入Token收费0.10美元。（界面新闻）</div></div>
+<div class="news-item"><div class="news-title">光伏产业整合提速 增量转向融合与新需求</div><div class="news-summary">2026年，光伏产业迎来标志性转折，光伏装机容量历史性超越煤电，成为我国第一大电源。高光之下，供需错配、低价竞争、消纳瓶颈、海外合规风险等难题持续困扰产业链，光伏产业“冰火交织”的图景清晰呈现。近日，记者一线调研了解到，光伏行业正在加速市场化整合，出清重心向中等规模企业延伸。受访人士预判，2027年储能竞争将加剧，光伏需求或迎来温和修复，光储融合、拓展新型用电需求，成为产业价值重塑的关键方向。（中国证券报）</div></div>
+<div class="news-item"><div class="news-title">沪铝期价创逾两年新低 市场交易重心转向累库</div><div class="news-summary">近期，沪铝期货跌破20000元/吨，一度失守19000元/吨。文华财经数据显示，12月15日，沪铝期货主力合约最低触及18605元/吨，创下2024年3月初以来新低。与内盘相比，伦铝价格跌幅相对温和，内外盘走势明显分化。业内人士认为，此轮沪铝期价下跌主要是因为市场提前交易2027年全球电解铝供应增加的预期。与此同时，宏观环境偏空、有色板块整体走弱，进一步放大了沪铝期价跌幅。展望后市，随着国内库存逐步累积，市场交易逻辑或从远期供应宽松预期转向现实累库，铝价短期仍面临压力。（中国证券报）</div></div>
+<div class="news-item"><div class="news-title">煤炭板块“七连涨” 机构看好红利资产配置价值</div><div class="news-summary">在近期A股持续震荡的背景下，煤炭与红利板块展现出较强韧性，受到资金青睐。数据显示，截至12月15日收盘，12月以来A股主要指数普遍下跌，而中证煤炭指数累计上涨4.61%，走势强于大盘，其间中证煤炭指数连续7个交易日上涨；同期红利板块也逆势上涨，中证红利指数累计上涨2.55%。分析人士表示，近期煤炭与红利板块走强，既是供给端持续偏紧对煤价形成支撑的基本面反映，也是低利率环境下资金寻求确定性回报的结果。展望后市，红利策略重要性继续凸显，高股息定价逻辑强化有望提升红利资产配置性价比。（中国证券报）</div></div>
+<div class="news-item"><div class="news-title">纽约期金失守3720美元/盎司</div><div class="news-summary">纽约期金失守3720美元/盎司，日内跌0.5%。</div></div>
+<div class="news-item"><div class="news-title">COMEX白银期货跌超1%</div><div class="news-summary">COMEX白银期货跌超1%，现报42.81美元/盎司。</div></div>
+<div class="news-item"><div class="news-title">日本民间组织发表联合声明 反对为“无核三原则”设置例外规定</div><div class="news-summary">当地时间15日，日本长崎包括核爆受害者团体在内的71个民间组织发表联合声明，反对日本政府为“无核三原则”设置例外规定，同时反对日本拥有核动力潜艇。这一联合声明已被邮寄给首相官邸和防卫省等单位。“无核三原则”是指“不拥有、不制造、不运进核武器”。据悉，日本政府在计划于年内修订的“安保三文件”之一《国家安全保障战略》草案中，已明确写入在紧急情况下允许将核武器运进日本的“无核三原则”例外规定。相关动向持续引发舆论担忧。（央视新闻）</div></div>
+<div class="news-item"><div class="news-title">从板块整合到流动性安排 港交所优化上市交易规则</div><div class="news-summary">近日，香港联合交易所有限公司（简称“联交所”）就优化上市制度及完善市场交易安排展开新一轮市场咨询，涉及GEM（创业板）定位调整、中小企业融资以及停牌证券交易等多个方面。分析人士认为，相关举措有助于进一步完善港股市场制度体系，提升市场服务不同发展阶段企业的能力，同时也对上市公司质量、市场流动性和投资者保护提出更高要求。（中国证券报）</div></div>
+<div class="news-item"><div class="news-title">也门胡塞武装称袭击沙特境内多个目标</div><div class="news-summary">萨那消息：也门胡塞武装15日说，该组织对沙特阿拉伯境内目标发动了6次袭击，目标包括沙特首都利雅得的一座地标性建筑以及多处能源和港口设施。胡塞武装军事发言人叶海亚·萨雷亚通过该组织控制的马西拉电视台发表声明说，对利雅得费萨利亚塔和吉达港的袭击均“命中目标”，两处设施受损。该组织还袭击了利雅得的一座发电厂和一座炼油厂，以及沙特东部工业城市朱拜勒的萨达拉石化综合设施，致使炼油厂和石化设施起火。声明还称，胡塞武装袭击了沙特西南部贾赞地区一处新建军事基地，造成沙特军事人员伤亡。（新华社）</div></div>
+<div class="news-item"><div class="news-title">习近平将同美国总统特朗普举行会晤</div><div class="news-summary">当地时间12月15日，国家主席习近平将在迈阿密同美国总统特朗普举行会晤。 (央视新闻)</div></div>
+<div class="news-item"><div class="news-title">中证报头版文章：强化“三大抓手”，健全稳市机制将打出组合拳</div><div class="news-summary">中央经济工作会议强调，完善资本市场稳市机制，促进资本市场平稳健康发展。中国证监会党委日前在传达学习贯彻中央经济工作会议精神时表示，坚持稳字当头，进一步健全用好稳市机制。专家表示，稳市机制是一套多层次协同的“组合拳”，既要发挥好“国家队”作用、用好逆周期调节等工具稳定预期，也要完善风险联防预警。从证监会的相关部署看，稳市机制将更加注重对外部冲击风险的防范应对，在提供充足流动性保障以及逆周期调节等方面也将进一步发力。</div></div>
+<div class="news-item"><div class="news-title">Anthropic为Claude Code新增语音对话功能</div><div class="news-summary">Anthropic在网页版和桌面版Claude Code中推出语音对话功能。该语音功能目前以测试版形式向Claude Pro、Max、Ultra和Team套餐用户开放。</div></div>
+<div class="news-item"><div class="news-title">新入围银行内测数字人民币业务 预计2027年初分批上线</div><div class="news-summary">银行数字人民币业务迎来新进展。12月15日，记者从长三角地区一家城商行人士处了解到，该行的数字人民币核心系统、接入央行端数字人民币系统等基础设施建设进入收尾阶段，已启动数字人民币钱包内部白名单测试。预计该行数字人民币业务将于2027年1月上线。 (上证报)</div></div>
+<div class="news-item"><div class="news-title">美联储明年1月加息25个基点的概率为80.4%</div><div class="news-summary">据CME“美联储观察”：美联储明年1月维持利率不变的概率为19.6%，加息25个基点的概率为80.4%。美联储到明年3月维持利率不变的概率为7.4%，累计加息25个基点的概率为42.6%，累计加息50个基点的概率为49.9%。</div></div>
+<div class="news-item"><div class="news-title">谷歌推出前沿决策模型Gemini Decision2</div><div class="news-summary">谷歌公司推出前沿决策模型Gemini Decision 2。相比Gemini Decision 1，Gemini Decision 2运行速度更快，同时保持相同定价：每百万输入Token收费0.10美元，输出Token免费。该模型在ArtificialAnlys决策指数（Decision Index）上领先，得分提高13分，模型原生支持文本、图像、音频、视频和PDF处理。</div></div>
+
+</div>
+
+<!-- 页脚 -->
+<div class="footer">
+  寒洛早报 · 2026-12-16 · 数据来源：Tushare / 东方财富 / 同花顺
+</div>
+
+<script>
+function copyTop10(btn) {
+  var text = document.getElementById('top10-copy-text').textContent.trim();
+  if (!text) { alert('建仓建议数据未生成'); return; }
+  navigator.clipboard.writeText(text).then(function() {
+    var orig = btn.textContent;
+    btn.textContent = '✅ 已复制';
+    btn.style.background = '#16a34a';
+    setTimeout(function() { btn.textContent = orig; btn.style.background = ''; }, 1500);
+  }).catch(function() {
+    // fallback
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✅ 已复制';
+    setTimeout(function() { btn.textContent = '📋 复制建仓建议'; }, 1500);
+  });
+}
+</script>
+
+</body>
+</html>
