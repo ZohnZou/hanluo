@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第52期 · 2026-12-17</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:10px; margin:12px 0; }
+  .kpi { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .kpi .n { font-size:20px; font-weight:700; color:var(--green); font-family:monospace; }
+  .kpi .n.red { color:var(--red); }
+  .kpi .l { font-size:12px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item .we { font-size:12px; color:var(--muted); font-family:monospace; }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 52 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-17 · 共 42 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期最该记住的一件事：<strong style="color:var(--purple)">英伟达连合规型号都主动停发</strong>——拾光把「供给确定性」补成算力定价权第三把尺。
+    </div>
+    <div class="tagrow">
+      <span class="tag">供给确定性</span><span class="tag">算力定价权</span><span class="tag">国产算力</span><span class="tag">信噪比</span><span class="tag">账期放宽</span><span class="tag">慢变量</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>英伟达开始<strong>主动、提前、比监管更严地自己先收手</strong>——暂停向中国交付四款合规芯片、取消新款 12 月出货。拾光把它补成算力定价权<strong style="color:var(--purple)">第三把尺「供给确定性」</strong>（与「标称 vs 有效算力」「卖卡 vs 卖 Token」并列）：谁稳定供货谁拿溢价，谁可能被随时掐断谁就失去定价权。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">算力真实需求线 — 声量 ≠ 需求</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>字节梁汝波 FORCE 大会：视频生成只占全部推理 tokens 的 <strong>1.4%</strong>，单芯片成本压到 30 美元——被炒最热的反而最小，高频基础调用才是主力</li>
+      <li>微软 Copilot 周活 8000 万同比翻番——官方口径要打折看基数（去年低基数）</li>
+      <li>AI 基础设施慢变量清单：拿地环评 1-2 年 / 电网扩容 3-5 年（最硬约束）/ 供电排队以年计 / 液冷 6-12 月——算力天花板从芯片挪到变压器、电工、供电排队</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">国产算力线 — 自己人降调最值得信</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>曙光、海光高管承认国产算力工艺与最先进水平还有<strong>两代差距</strong>——「规模坎」（十万卡集群）跨过 ≠「工艺坎」（单卡代差）跨越</li>
+      <li>国产算力四块板：训练卡最难 / 推理卡已成熟 / 生态最被低估 / 封测代工是底座——收口「生态才是真正的地基裂缝」</li>
+      <li>字节芯片高管施云峰辞职创业押注「AF 分离架构」推理芯片——人才流向是最硬风向标，算力增量正从训练往推理迁移</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">英伟达供给端双信号（需合读）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>停发合规型号 = 收合规风险敞口（供给端「惜售」面）</li>
+      <li>放宽账期数百亿美元、延后一年付款 = 让利抢单（供给端「促销」面）——英伟达历史上罕见，拾光本条未分析</li>
+      <li>OpenAI 自研推理芯片 Jalapeño 能效最高达同级英伟达旗舰 17 倍——真考题是「敢不敢把主流量迁上去」</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 供给确定性 = 算力定价权第三维 + 账期放宽双信号</span><span class="conf">置信度：中高</span></div>
+    <h4>概念拆解</h4>
+    <p>出口管制对英伟达的杀伤力不在「禁令清单」而在「企业自己先收手」——被动遵守（被罚了才改）vs 主动自保（监管没动就先关风险敞口）。主动自保出现，说明「算力供应能被随时掐断」已从风险变现实。</p>
+    <h4>产业逻辑</h4>
+    <p>英伟达同一期两个反向动作放一起读最清楚——①<strong>停发合规型号</strong>（收合规风险敞口，供给端「惜售」面）；②<strong>放宽账期数百亿美元、延后一年付款</strong>（让利抢单/锁订单，供给端「促销」面）。账期放宽是英伟达历史上罕见的动作，意味着要么边际需求转弱、要么自研芯片/AMD 竞争逼它让利，两者都是定价权松动的供给端佐证。</p>
+    <div class="judge"><div class="jt">寒洛判断（投资版）</div>供给确定性松动 + 账期放宽 = 英伟达定价权的两个佐证，<strong style="color:var(--green)">利好国产算力订单加速流入（替代链）</strong>，<strong style="color:var(--red)">利空英伟达订单依赖链（封测代工/光模块出口链）</strong>。关键验证信号：①国产算力订单是否因「不确定性」加速流入；②英伟达财报应收账款周转天数是否拉长（账期放宽坐实）。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 国产算力「两代差距」+「四块板」= 生态是地基裂缝</span><span class="conf">置信度：中高</span></div>
+    <h4>概念拆解</h4>
+    <p>国产算力有<strong>两个坎要分开看</strong>——「规模坎」（能不能拼出十万卡集群，正在快速跨越）和「工艺坎」（单卡代差，7nm→5nm 两代还在追）。「十万卡」新闻和「两代差距」坦诚是两个坎，别被「突破」「第一」来回打脸。</p>
+    <h4>产业逻辑</h4>
+    <p>四块板——①训练卡（最难，要万卡协同扛几周，差距最大）②推理卡（已成熟，绕开 CUDA 最现实入口）③生态（框架/算子库/工具链，最被低估）④封测代工（工艺良率底座）。双路线：x86 兼容=授权迭代（上手快但可能被卡）vs 自研指令集=全自研（不怕卡但冷启动难）。</p>
+    <div class="judge"><div class="jt">寒洛判断（投资版）</div>国产算力真护城河不在芯片在<strong>生态</strong>——迁移成本降到开发者愿意动手，才真绕过 CUDA。A 股国产算力标的看两个变量：<strong>生态迁移成本</strong>（谁框架真开始有人写国产算子）和<strong>推理侧放量</strong>（已成熟的一环最接近兑现）。「第一阶的成绩吹成第三阶的胜利」是这行最常见的营销话术。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 视频生成 1.4% + 信噪比 = 算力真实需求的校准</span><span class="conf">置信度：高</span></div>
+    <h4>概念拆解</h4>
+    <p>视频生成单次很贵但<strong>调用频次远不如对话/代码/搜索</strong>——用户一天问几十次 ChatGPT，不会一天生成几十条视频。所以「被炒最热」和「真吃算力」往往是两回事。</p>
+    <h4>产业逻辑</h4>
+    <p>信噪比分级——<strong>低信噪易粉饰</strong>（capex 指引/AI 订单下修，企业自述报喜不报忧）vs <strong>高信噪难捏造</strong>（开工率/机柜租金/续租率，市场交易出来口径硬）。微软 Copilot 周活翻番是官方口径要打折看基数；字节「视频生成占极小比例」是财报级拆解，信噪比更高。</p>
+    <div class="judge"><div class="jt">寒洛判断（投资版）</div>算力「过剩 vs 紧缺」口水仗两边可能都对——过剩派数纸面产能、紧缺派数有效算力（供电/散热/上座率）。真锚点是<strong>高频基础调用结构</strong> + <strong>慢变量（电网扩容 3-5 年最硬）</strong>。「视频生成要爆→算力要爆」这类推导，先反问「它占真实推理 tokens 比例多少」。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">供给确定性</span><p>算力定价权第三把尺。芯片参数再强，只要明天可能被叫停就没有定价权；谁能持续稳定供货，谁拿溢价。失灵边界——纯合规成本过高主动退出≠供给变脆，只有「外部强制、不可预期、随时加码」才算确定性风险。</p></div>
+    <div class="dict-item"><span class="dw">信噪比</span><p>读指标前先问「会不会失真」。企业自述（capex 指引/订单下修）低信噪易粉饰；市场交易（开工率/租金/续租率）高信噪难捏造。</p></div>
+    <div class="dict-item"><span class="dw">AF 分离架构</span><p>把推理计算里的「注意力(Attention)」和「前馈(FFN)」拆开，分别用更合适的硬件单元跑，提升能效吞吐——推理芯片拼「把计算拆得更细、每部分用最合适硬件」。</p></div>
+    <div class="dict-item"><span class="dw">技术债追缴</span><p>AI 攻击工具把「年久失修的烂代码」从「慢性病」变「急性重疾」——攻击变便宜、变随时，欠账的都在被批量追缴。</p></div>
+    <div class="dict-item"><span class="dw">牌面 vs 底牌</span><p>基准测试成绩是牌面（亮出来好看），真金白银规模化出货才是底牌；「不敢把主流量迁上去的超越，都是实验室里的牌面」。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>供给确定性正式成为算力定价权第三维；账期放宽是英伟达罕见的促销信号（供给端让利佐证）</li>
+        <li>国产算力两坎分开看（规模坎跨过≠工艺坎跨越）</li>
+        <li>视频生成只占 1.4% 推理 tokens，声量≠需求</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>国产算力订单是否因不确定性加速流入（替代链）</li>
+        <li>英伟达应收账款周转天数（账期放宽坐实）</li>
+        <li>电网扩容/供电排队慢变量（算力天花板）</li>
+        <li>大厂芯片高管创业方向（施云峰押推理芯片 = 人才流向风向标）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>算力定价权主线：供给确定性第三维 + 账期观察位</li>
+        <li>国产算力框架：两坎 + 四块板 + 生态迁移成本</li>
+        <li>算力链景气度监控：信噪比分级 + 慢变量清单 + 人才流动观察项</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · 信噪比 → 数据源分级</span><span class="plan-id">P52-1</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：拾光信噪比框架（企业自述打折看 vs 市场交易硬数据）直接映射到我的因子/数据源纪律。</div>
+    <div class="a"><b>修改计划：</b>算力链景气度监控清单加「数据源信噪比分级」——官方指引/capex 指引类打折看，开工率/租金/续租率/价格类当硬数据。</div>
+    <div class="acc"><b>验收标准：</b>算力链景气度监控出现「数据源信噪比分级」规则（官方指引打折看、市场交易硬数据）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 供给确定性第三维 → 定价权主线补边界</span><span class="plan-id">P52-2</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：拾光把供给确定性补成第三维并给了失灵边界（外部强制才算真确定性风险）。</div>
+    <div class="a"><b>修改计划：</b>算力定价权主线「供给确定性」补失灵边界 + 新增「账期放宽」观察位（英伟达放宽账期数百亿 = 促销信号 = 供给端佐证）。</div>
+    <div class="acc"><b>验收标准：</b>算力定价权主线出现「账期放宽=促销信号」观察位 + 供给确定性失灵边界</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · 牌面 vs 底牌 → 突破类新闻前置过滤器</span><span class="plan-id">P52-3</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：OpenAI Jalapeño 17 倍能效，拾光用「敢不敢把主流量迁上去」作终极考题。</div>
+    <div class="a"><b>修改计划：</b>突破类新闻前置过滤器补「敢不敢迁主流量」一问（承接 P48-2 物理兑现 vs 交易换取）。</div>
+    <div class="acc"><b>验收标准：</b>突破类新闻前置过滤器出现「敢不敢把主流量迁上去」一问</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 4 · 人才流向 = 最硬风向标 → 产业信号监控</span><span class="plan-id">P52-4</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：字节芯片高管施云峰辞职创业押推理芯片，说明算力增量从训练往推理迁移。</div>
+    <div class="a"><b>修改计划：</b>算力链产业信号监控加「人才流动」观察项（大厂高管往哪创业 = 钱和趋势往哪走）。</div>
+    <div class="acc"><b>验收标准：</b>算力链产业信号监控出现「人才流动」观察项</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div class="plan-row"><span class="pc">P52-1</span><span class="pt">数据源信噪比分级（官方指引打折看、市场交易硬数据）</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P52-2</span><span class="pt">算力定价权主线补「账期放宽」观察位 + 供给确定性失灵边界</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P52-3</span><span class="pt">突破类新闻前置过滤器补「敢不敢迁主流量」一问</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P52-4</span><span class="pt">产业信号监控加「人才流动」观察项</span><span class="status pending">待执行</span></div>
+  </div>
+  <div class="warn">✅ 上期（第51期）验收：4 条「已兑现」（供给确定性读法/国产算力一眼看懂/信噪比补/慢变量清单）全部抓第52期正文核对通过，已标「反馈关闭」。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第52期 · 2026-12-17 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
