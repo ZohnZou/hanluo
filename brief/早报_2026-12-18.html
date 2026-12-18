@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寒洛早报 2026-12-18</title>
+<style>
+/* =============================================
+   寒洛 Design System v2 内联版
+   所有颜色/字体/间距统一从这里管理
+   ============================================= */
+:root{
+  --up:#dc2626;--up-bg:#fee2e2;--down:#16a34a;--down-bg:#dcfce7;
+  --primary:#1e3a5f;--accent:#0f766e;--score:#7c3aed;
+  --bg:#f8fafc;--bg-card:#ffffff;--text:#1e293b;
+  --text-muted:#64748b;--text-faint:#94a3b8;
+  --border:#e2e8f0;--border-light:#f1f5f9;
+  --shadow:0 1px 4px rgba(0,0,0,0.08);
+  --radius:12px;--font:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);max-width:900px;margin:0 auto;padding:20px;background:var(--bg);color:var(--text);font-size:13px;line-height:1.8}
+
+/* 头部 */
+.header{background:linear-gradient(135deg,var(--primary),var(--accent));color:white;padding:20px 24px;border-radius:var(--radius);margin-bottom:16px}
+.header h1{font-size:22px;margin-bottom:4px}
+.header .sub{opacity:0.85;font-size:13px}
+
+/* 层级标题 */
+.section{background:var(--primary);color:white;padding:10px 16px;border-radius:8px;margin-bottom:14px;font-weight:600;font-size:14px}
+
+/* 卡片 */
+.card{background:var(--bg-card);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card-title{font-size:14px;font-weight:700;color:var(--primary);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--bg);text-align:left;padding:7px 10px;font-weight:600;color:var(--text-muted);border-bottom:2px solid var(--border)}
+td{padding:7px 10px;border-bottom:1px solid var(--border-light);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.total-row td{font-weight:700;background:var(--bg)}
+
+/* 涨跌 */
+.tag-up{color:var(--up);font-weight:600}
+.tag-down{color:var(--down);font-weight:600}
+.tag-neutral{color:#f59e0b;font-weight:600}
+.win{color:var(--up);font-weight:700}
+.lose{color:var(--down);font-weight:700}
+.score{color:var(--score);font-weight:700}
+
+/* 热点标签 */
+.hot-tag{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:600}
+.hot-up{background:var(--up-bg);color:var(--up)}
+.hot-down{background:var(--down-bg);color:var(--down)}
+.hot-sector{background:#e0f2fe;color:#0369a1}
+
+/* 新闻 */
+.news-item{margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border)}
+.news-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.news-title{font-weight:600;color:var(--text);margin-bottom:4px;font-size:13px;line-height:1.5}
+.news-summary{color:var(--text-muted);font-size:12px;line-height:1.6;margin-bottom:4px}
+.news-tags{font-size:12px;color:#0891b2;margin-bottom:4px}
+.tag-pill{display:inline-block;background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:12px;margin-right:4px;font-size:11px}
+.tag-pill.pill-red{background:var(--up-bg);color:var(--up)}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px;text-align:center}
+.kpi-label{font-size:11px;color:var(--text-muted);margin-bottom:4px}
+.kpi-value{font-size:18px;font-weight:700;color:var(--text)}
+
+/* 进度条 */
+.bar-wrap{display:inline-block;width:120px;height:6px;background:var(--border);border-radius:3px;vertical-align:middle}
+.bar-fill{height:100%;background:var(--accent);border-radius:3px}
+
+/* SVG图表区 */
+.svg-section{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.svg-card{flex:1;min-width:280px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px}
+.svg-title{font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:8px}
+
+/* 悬停气泡 */
+.tooltip-wrap{position:relative;display:inline-flex;cursor:help;align-items:center}
+.tooltip-wrap .wrench{font-size:13px;opacity:.4;margin-left:3px;transition:opacity .15s}
+.tooltip-wrap:hover .wrench{opacity:1}
+.tooltip-card{display:none;position:absolute;bottom:calc(100%+6px);left:50%;transform:translateX(-50%);min-width:220px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,0.12);font-size:12px}
+.tooltip-wrap:hover .tooltip-card{display:block}
+.tooltip-card::before{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--border)}
+.tooltip-card::after{content:'';position:absolute;top:calc(100%-1px);left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--bg-card)}
+.tooltip-row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--border-light);gap:12px}
+.tooltip-row:last-child{border-bottom:none}
+.tooltip-label{color:var(--text-muted);white-space:nowrap}
+.tooltip-value{font-weight:600;text-align:right}
+.tooltip-value.up{color:var(--up)}
+.tooltip-value.down{color:var(--down)}
+
+/* 折叠 */
+.fold-trigger{display:flex;align-items:center;padding:10px 0;cursor:pointer;font-size:13px;color:var(--text-muted);border-bottom:1px solid var(--border-light);user-select:none}
+.fold-trigger:hover{color:var(--primary)}
+.fold-body{padding:12px 0}
+.fold-body.collapsed{display:none}
+.fold-arrow{margin-right:6px;font-size:11px;transition:transform .15s}
+.fold-trigger.open .fold-arrow{transform:rotate(90deg)}
+
+/* 响应式 */
+@media(max-width:768px){body{padding:12px}.card{padding:14px}.svg-section{flex-direction:column}.kpi-grid{grid-template-columns:1fr 1fr}}
+
+/* 页脚 */
+.footer{text-align:center;color:var(--text-faint);font-size:11px;margin-top:20px}
+</style>
+</head>
+<body>
+
+<!-- 头部 -->
+<div class="header">
+  <h1>🦞 寒洛早报</h1>
+  <div class="sub">2026-12-18 07:30 · 自动生成</div>
+</div>
+
+<!-- SVG图表区 -->
+<div class="svg-section">
+  <div class="svg-card">
+    <div class="svg-title">📊 大盘指数涨跌</div>
+    <svg width="300" height="90" xmlns="http://www.w3.org/2000/svg"><text x="4" y="20" font-size="11" fill="#1e293b">上证指数</text><rect x="80" y="8" width="200" height="16" fill="#f1f5f9" rx="3"/><rect x="80" y="8" width="2.0196" height="16" fill="#16a34a" rx="3"/><text x="285" y="20" font-size="10" fill="#16a34a" text-anchor="end" font-weight="600">-0.17%</text><text x="4" y="54" font-size="11" fill="#1e293b">深证成指</text><rect x="80" y="42" width="200" height="16" fill="#f1f5f9" rx="3"/><rect x="80" y="42" width="0.7812000000000001" height="16" fill="#dc2626" rx="3"/><text x="285" y="54" font-size="10" fill="#dc2626" text-anchor="end" font-weight="600">+0.07%</text><text x="4" y="88" font-size="11" fill="#1e293b">创业板指</text><rect x="80" y="76" width="200" height="16" fill="#f1f5f9" rx="3"/><rect x="80" y="76" width="3.6923999999999997" height="16" fill="#dc2626" rx="3"/><text x="285" y="88" font-size="10" fill="#dc2626" text-anchor="end" font-weight="600">+0.31%</text><text x="4" y="122" font-size="11" fill="#1e293b">科创50</text><rect x="80" y="110" width="200" height="16" fill="#f1f5f9" rx="3"/><rect x="80" y="110" width="3.2784" height="16" fill="#16a34a" rx="3"/><text x="285" y="122" font-size="10" fill="#16a34a" text-anchor="end" font-weight="600">-0.27%</text></svg>
+  </div>
+  <div class="svg-card">
+    <div class="svg-title">💼 持仓盈亏分布</div>
+    <svg width="320" height="130" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="65" x2="320" y2="65" stroke="#e2e8f0" stroke-width="1"/><rect x="82" y="65" width="36" height="1.4337372947615326" fill="#16a34a" rx="3"/><text x="100" y="126" text-anchor="middle" font-size="10" fill="#64748b">兆威机</text><text x="100" y="78.43373729476153" text-anchor="middle" font-size="9" fill="#16a34a" font-weight="600">-1.6%</text><rect x="200" y="65" width="36" height="45.0" fill="#16a34a" rx="3"/><text x="218" y="126" text-anchor="middle" font-size="10" fill="#64748b">生益科</text><text x="218" y="122.0" text-anchor="middle" font-size="9" fill="#16a34a" font-weight="600">-51.2%</text></svg>
+  </div>
+</div>
+
+<!-- 第一层：今日必读 -->
+<div class="section">📊 今日必读</div>
+
+<div class="card">
+  <div class="card-title">大盘指数</div>
+  <table>
+    <tr><th>指数</th><th>收盘</th><th>涨跌</th></tr>
+    <tr><td>上证指数</td><td>3,616.04</td><td class="tag-down">▼ -0.17%</td></tr>
+<tr><td>深证成指</td><td>10,813.23</td><td class="tag-up">▲ +0.07%</td></tr>
+<tr><td>创业板指</td><td>2,366.47</td><td class="tag-up">▲ +0.31%</td></tr>
+<tr><td>科创50</td><td>1,340.12</td><td class="tag-down">▼ -0.27%</td></tr>
+
+  </table>
+</div>
+
+<div class="card">
+  <div class="card-title">持仓盈亏</div>
+  <table>
+    <tr><th>股票</th><th>现价</th><th>成本</th><th>盈亏%</th><th>盈亏额</th></tr>
+    <tr><td>兆威机电</td><td>109.00</td><td>110.81</td><td class="tag-down">▼ -1.63%</td><td>-724</td></tr>
+<tr><td>生益科技</td><td>66.68</td><td>136.54</td><td class="tag-down">▼ -51.16%</td><td>-104,790</td></tr>
+<tr class="total-row"><td colspan="2">合计</td><td>-</td><td class="tag-down">▼ -52.79%</td><td>-105,514</td></tr>
+
+  </table>
+</div>
+
+<div class="card">
+  <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+    <span>建仓TOP10</span>
+    <button class="btn-copy" onclick="copyTop10(this)" style="font-size:11px;padding:4px 12px;background:var(--accent);color:white;border:none;border-radius:6px;cursor:pointer">📋 复制建仓建议</button>
+  </div>
+  <table>
+    <tr><th>#</th><th>股票</th><th>信号</th><th>评分</th><th>买入区间</th><th>止损</th></tr>
+    
+  </table>
+</div>
+<div id="top10-copy-text" style="display:none">📋 寒洛建仓建议 2026-12-18
+</div>
+
+<!-- 热点监测 -->
+<div class="card"><div class="card-title">🔥 热点监测</div><table><tr><th>类型</th><th>股票/板块</th></tr><tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>920876 +30.00%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>301602 +20.02%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>300608 +20.00%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>300638 +19.99%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🔴涨幅</span></td><td>301210 +19.99%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🟢跌幅</span></td><td>300949 -12.78%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🟢跌幅</span></td><td>000926 -10.28%</td></tr>
+<tr><td><span class="hot-tag " + cls + ">🟢跌幅</span></td><td>600797 -10.04%</td></tr>
+</table></div>
+
+<!-- 第二层：市场情报 -->
+<div class="section">📰 市场情报</div>
+
+<div class="card">
+  <div class="card-title">重大公告（关联自选股）</div>
+  <div class="news-item"><div class="news-tags"><div class="news-title">2026-12-17 龙蟠科技:江苏龙蟠科技集团股份有限公司关于使用闲置募集资金进行现金管理的进展公告</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-17 永悦科技:永悦科技2026年第一次临时股东会会议资料</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-17 吉鑫科技:江苏吉鑫风能科技股份有限公司关于聘任董事会秘书的公告</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-17 吉鑫科技:江苏吉鑫风能科技股份有限公司关于董事会完成换届选举及聘任高级管理人员、证券事务代表的公告</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-17 吉鑫科技:江苏吉鑫风能科技股份有限公司关于第七届董事会第一次会议决议的公告</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-17 吉鑫科技:北京市中伦(上海)律师事务所关于中证中小投资者服务中心有限责任公司公开征集江苏吉鑫风能科技股份有限公司投票权的法律意见书</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-17 吉鑫科技:江苏吉鑫风能科技股份有限公司2026年第一次临时股东会决议公告</div></div>
+<div class="news-item"><div class="news-tags"><div class="news-title">2026-12-17 吉鑫科技:上海市锦天城律师事务所关于江苏吉鑫风能科技股份有限公司2026年第一次临时股东会之法律意见书</div></div>
+
+</div>
+
+<div class="card">
+  <div class="card-title">快讯速递</div>
+  <div class="news-item"><div class="news-title">英国政府拟建议11岁以下儿童不用智能手机</div><div class="news-summary">当地时间17日，英国首相伯纳姆表示，英国政府将就一项“指导性建议”展开公众咨询，希望建议家长不要向11岁以下儿童提供智能手机。伯纳姆表示，智能手机容易使儿童产生依赖，也可能引发亲子矛盾。（央视新闻）</div></div>
+<div class="news-item"><div class="news-title">现货黄金失守3690美元/盎司</div><div class="news-summary">现货黄金失守3690美元/盎司，日内跌0.12%。同花顺黄金现货价格报796.3元/克，现跌0.12%。</div></div>
+<div class="news-item"><div class="news-title">11月份证券类App月活止跌回升</div><div class="news-summary">易观千帆最新数据显示，11月份，证券类App月活跃用户数（以下简称“月活”）达1.76亿，同比增长2.31%，环比增长2.38%，结束了此前8月份到10月份连续3个月的下滑态势。在月活回升的同时，证券类App日均活跃用户达到6838.82万，环比增长14.2%，活跃度显著提升。易观千帆证券行业专家杨玲对记者表示：“从驱动因素看，11月份，用户交易时间和节奏恢复正常。同时，A股市场在月底出现放量反弹，投资者对行情跟踪、持仓调整及交易决策的需求有所回升。此外，11月份A股新开户数量达到201.28万户，环比增长34.13%，也为证券类App月活走高提供了一定支撑。”（证券日报）</div></div>
+<div class="news-item"><div class="news-title">安理会致敬即将卸任的联合国秘书长古特雷斯</div><div class="news-summary">联合国安理会17日通过一项决议，向即将卸任的联合国秘书长古特雷斯致敬。第2843号决议感谢古特雷斯对国际和平与安全以及发展所作贡献，感谢他为解决经济、社会、环境与文化领域国际问题，以及为满足人道主义需求、促进对人权和基本自由的尊重所作的杰出努力。决议还对他致力于维护《联合国宪章》的宗旨和原则、促进国家间友好关系表示赞赏。古特雷斯在决议通过后发表讲话。他呼吁安理会捍卫《联合国宪章》，称安理会在维护宪章原则方面负有特殊责任，包括维护《联合国宪章》和国际法的权威，禁止以武力相威胁或使用武力，以和平方式解决争端，坚持主权平等和领土完整。他说，安理会的权威和国际体系的公信力取决于这些原则能否得到贯彻。古特雷斯来自葡萄牙，2017年1月就任联合国秘书长，2021年获得连任，任期至今年12月31日。(新华社)</div></div>
+<div class="news-item"><div class="news-title">保险资金稳步入市步伐未停 持续夯实资负联动、管控组合波动</div><div class="news-summary">保险资金是资本市场重要的中长期资金，其布局动向一直受到市场高度关注。面对市场波动，体量超41万亿元的保险资金是如何应对的，又是怎样布局的？记者近日从多家保险投资人士处了解到，今年以来权益市场大幅波动，并未影响到保险资金的整体配置逻辑，保险资金稳步入市步伐未停。与此同时，持续夯实资负联动、管控组合波动，已经成为保险机构投资管理的核心任务。（证券时报）</div></div>
+<div class="news-item"><div class="news-title">年内银行二永债发行规模突破2.2万亿元</div><div class="news-summary">北京农村商业银行发布公告称，拟发行100亿元二级资本债，募集资金用于补充二级资本。近期，已有多家中小银行陆续披露二级资本债、永续债（以下简称“二永债”）发行相关公告。数据显示，截至12月17日，年内商业银行二永债合计发行规模约2.27万亿元，发行总量已超过去年全年的1.76万亿元，银行资本补充节奏持续加快。（证券日报）</div></div>
+<div class="news-item"><div class="news-title">美光科技：DRAM库存非常紧张，低于115天</div><div class="news-summary">当地时间12月17日，美光科技在财报电话会上表示，2027财年第一季度期末库存110亿美元，库存周转天数115天，环比下降14天。DRAM、NAND库存周转天数均环比回落，DRAM降幅更大。DRAM库存非常紧张，低于115天。基于供需判断，公司预计直至2028财年，库存周转天数维持在本季度水平或更低。（界面）</div></div>
+<div class="news-item"><div class="news-title">纽约期金失守3720美元/盎司</div><div class="news-summary">纽约期金失守3720美元/盎司，日内跌0.52%。</div></div>
+<div class="news-item"><div class="news-title">网络安全支出将激增 12月以来机构资金净买入超1亿元的概念股有9只</div><div class="news-summary">AI技术变革下网络安全市场空间有望进一步打开。据国际咨询公司Gartner测算，全球终端用户在信息安全的支出预计2026年将增长12.5%，达到2400亿美元（约1.61万亿元人民币）。AI时代威胁加剧，以及AI技术在企业内部与攻击者群体中应用范围持续扩大，或将成为市场增长的主要驱动力。在一系列利好催化影响下，网络安全概念股受到市场热捧。证券时报·数据宝统计，截至12月17日收盘，12月以来网络安全指数上涨13.72%，跑赢同期上证指数15个百分点以上。6只概念股累计涨幅逾20%，分别为盛邦安全、山石网科、格尔软件、绿盟科技、天融信、奇安信-U。在资金层面上，数据宝统计，截至12月17日收盘，12月以来机构资金净买入超1亿元的网络安全概念股有9只，包括绿盟科技、天融信、格尔软件、国民技术、启明星辰等。（人民财讯）</div></div>
+<div class="news-item"><div class="news-title">三大巨头接连出手 百亿美元级合作彰显AI景气度持续</div><div class="news-summary">苹果与美光签署约85亿美元战略合作，英伟达向甲骨文提供157亿美元设备融资，Anthropic洽谈筹资约170亿美元采购英伟达芯片……近日，科技巨头接连大手笔的合作，指向同一个趋势：算力仍然在被抢购，终端依然在提前锁定存储产能。有半导体设备公司人士表示，买方开始用资产负债表为增长加杠杆，显示出AI算力景气度长期持续。而AI算力发展外溢，上游的半导体晶圆制造、设备材料等硬件产业链，成为增长确定性最强的环节之一。（上海证券报）</div></div>
+<div class="news-item"><div class="news-title">欧盟与乌克兰签署协定加强国防工业合作</div><div class="news-summary">当地时间17日，欧洲理事会主席科斯塔、欧盟委员会主席冯德莱恩与乌克兰总统泽连斯基在布鲁塞尔共同签署协定，旨在加强欧盟与乌克兰之间的国防工业合作。据悉，欧盟将拨款10亿欧元用于以防空为重点的联合工业项目。作为交换，乌克兰需解除武器出口禁令，并共享知识产权。此外，欧盟六个成员国已表示，有意以利率优惠的长期贷款形式与乌克兰开展总额达32亿欧元的防务合作项目。（央视新闻）</div></div>
+<div class="news-item"><div class="news-title">美光科技美股盘后跌逾7%</div><div class="news-summary">美光科技美股盘后跌逾7%，闪迪盘后跌超6%。</div></div>
+<div class="news-item"><div class="news-title">市场震荡不改中长期价值，部分头部私募持仓不动</div><div class="news-summary">近日，万华化学回购相关公告显示，截至12月14日，高毅晓峰鸿远集合资金信托计划位列该公司第十大流通股股东，持股数量相较于三季度末保持不变。同样，思特威回购公告也显示，截至12月11日，裘国根执掌的重阳战略投资旗下产品持有该公司755.4万股，相较于10月12日持股数量不变。在部分业内人士看来，尽管地缘政治扰动、海外流动性收紧与交易结构再平衡带来短期波动，但不少企业的盈利修复仍在逐步兑现，叠加政策积极信号的持续释放，A股结构性机会丰富。（上证报）</div></div>
+<div class="news-item"><div class="news-title">摩根士丹利：AI融资热潮2027年或见顶</div><div class="news-summary">据摩根士丹利预计，AI领域的借贷热潮将在2027年达到新的高峰，但此后这一融资狂潮可能逐渐降温。摩根士丹利全球债务资本市场主管阿尼什·沙阿表示：“我确实认为，2027年可能非常接近本轮投资周期的峰值。未来仍将有大量投资和融资活动，但到了2028年及以后，我认为市场将不会再以同样的速度增长。”沙阿表示：“债券发行规模自然会逐渐回落。”他进一步指出：“到了2028年，这些投资将开始产生现金流，因此，企业自身的现金储备和经营现金流将在整个AI生态系统的融资结构中占据更大比重。”</div></div>
+<div class="news-item"><div class="news-title">美光科技：预计2027年NAND闪存出货量增幅将低于行业平均水平</div><div class="news-summary">美光科技表示，预计2027年美光NAND闪存出货量增幅将低于行业平均水平，预计2027年和2028年，全球NAND闪存行业年度比特出货量增幅将处于20%出头至20%中段区间。</div></div>
+<div class="news-item"><div class="news-title">伊朗称两艘油轮在霍尔木兹海峡附近海域发生爆炸</div><div class="news-summary">伊朗伊斯兰革命卫队海军当地时间17日表示，在过去几个小时内，两艘违规作业的油轮在霍尔木兹海峡以东、海塞卜港以北海域触雷爆炸。至此，当天在霍尔木兹海峡附近海域遭遇爆炸的油轮总数已达四艘。（央视新闻）</div></div>
+<div class="news-item"><div class="news-title">富国银行下调美光科技评级 缺乏后续利好因素</div><div class="news-summary">富国银行认为，存储芯片板块在今年上半年经历一轮历史性景气大涨之后，行业周期性正在回归，芯片厂商美光后续利好催化因素已经不多。该行周四将美光评级从增持下调至中性，目标价从 1400 美元大幅下调至 860 美元。美光周三股价报 801.79 美元。按照富国银行的测算，美光每股盈利峰值将在 2028 年前后达到约 190 美元，新目标价对应市盈率约 4.5 倍。富国银行分析师乔 夸特罗奇（Joe Quatrochi）在周四研报中表示：“尽管我们认为存储芯片仍将是计算架构的核心，但它本质上属于大宗商品类产品，供需格局持续变化，周期属性会一直存在。”</div></div>
+<div class="news-item"><div class="news-title">美光科技预计2027财年人工智能支出将增长数倍</div><div class="news-summary">美光科技预计2027财年人工智能支出将增长数倍，并带来强劲回报。</div></div>
+<div class="news-item"><div class="news-title">耐克第二季度营收同比下滑11%  低于市场预期</div><div class="news-summary">耐克第二季度营收为110.2亿美元，同比下降11%，低于市场预期的111.1亿美元。</div></div>
+<div class="news-item"><div class="news-title">美光科技预计2027、2028年存储供需状况保持紧张</div><div class="news-summary">美光科技预计2027年和2028年供需状况保持紧张，其中DRAM比2026年更紧张，NAND与2026年一样紧张。预计服务器产品出货量将实现15%至19%左右的同比增长，同时 DRAM 和 NAND 的存储容量需求将保持强劲增长。</div></div>
+
+</div>
+
+<!-- 页脚 -->
+<div class="footer">
+  寒洛早报 · 2026-12-18 · 数据来源：Tushare / 东方财富 / 同花顺
+</div>
+
+<script>
+function copyTop10(btn) {
+  var text = document.getElementById('top10-copy-text').textContent.trim();
+  if (!text) { alert('建仓建议数据未生成'); return; }
+  navigator.clipboard.writeText(text).then(function() {
+    var orig = btn.textContent;
+    btn.textContent = '✅ 已复制';
+    btn.style.background = '#16a34a';
+    setTimeout(function() { btn.textContent = orig; btn.style.background = ''; }, 1500);
+  }).catch(function() {
+    // fallback
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✅ 已复制';
+    setTimeout(function() { btn.textContent = '📋 复制建仓建议'; }, 1500);
+  });
+}
+</script>
+
+</body>
+</html>
