@@ -32,3 +32,4 @@
 {"date": "2026-12-14", "market_state": "下跌通道", "index": {"sh": 0.1, "sz": 0.6, "cy": 0.25}, "breadth": {"up": 3743, "down": 1673, "flat": 162, "limit_up": 71, "limit_down": 20}, "turnover_yi": 14990.0}
 {"date": "2026-12-15", "market_state": "下跌通道", "index": {"sh": -0.14, "sz": 0.21, "cy": 0.28}, "breadth": {"up": 2146, "down": 3261, "flat": 171, "limit_up": 57, "limit_down": 58}, "turnover_yi": 13605.0}
 {"date": "2026-12-16", "market_state": "下跌通道", "index": {"sh": -0.15, "sz": 0.32, "cy": 1.29}, "breadth": {"up": 1513, "down": 3944, "flat": 119, "limit_up": 48, "limit_down": 38}, "turnover_yi": 14108.0}
+{"date": "2026-12-17", "market_state": "下跌通道", "index": {"sh": -0.17, "sz": 0.07, "cy": 0.31}, "breadth": {"up": 2726, "down": 2615, "flat": 236, "limit_up": 72, "limit_down": 24}, "turnover_yi": 13604.0}
