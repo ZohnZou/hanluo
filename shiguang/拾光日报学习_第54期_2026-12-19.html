@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第54期 · 2026-12-19</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:10px; margin:12px 0; }
+  .kpi { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .kpi .n { font-size:20px; font-weight:700; color:var(--green); font-family:monospace; }
+  .kpi .n.red { color:var(--red); }
+  .kpi .l { font-size:12px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 54 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-19 · 共 39 条情报（含 9 条快讯） · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期四个看点：①国产芯片缺口 160 万颗定位「造不出 vs 没人造」；②封面故事《170 亿美元芯片大单》识破循环融资账面繁荣；③账期三态跨行业通用化验证成立；④自研芯片「自研方 ≠ 自己造」贯穿三条。
+    </div>
+    <div class="tagrow">
+      <span class="tag">国产算力缺芯</span><span class="tag">循环融资</span><span class="tag">账期三态</span><span class="tag">自研芯片</span><span class="tag">算力金融化</span><span class="tag">错峰用卡</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>国产 AI 芯片缺口 160 万颗，缺的不是「造不出」，是「没人造」——但本期把缺口定位拆开：<strong>本轮 160 万颗明确卡在先进制程档（N+2），是「造不出」的硬缺口（工艺/光刻/良率），不是「没人造」的软缺口（成熟制程产能没跟上）。</strong> 一字之差，是「三五年啃不动」和「一两年能补」的差距。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">主线 1 · 国产算力缺芯三笔账 + 三招自救</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>需求 ~420万颗 vs 先进制程量产 ~260万颗 = 缺口 ~160万颗，卡在「先进制程」（造不出）</li>
+      <li>三招自救全是「用得更狠」而非「卡更强」：①<strong>错峰用卡</strong>（白天推理、晚上训练）②<strong>超节点</strong>（单卡比拼退场，比「一万张卡能不能抱团」）③<strong>迁移成本死结</strong>（中国 AI 企业「没必要当炮灰」——换国产卡要重写软件、性能打折、试错成本高，鸡生蛋死循环）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">主线 2 · 算力金融化「账面繁荣」识破（封面故事）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>Anthropic 循环融资 170 亿美元算力订单：供应商借钱给客户 → 客户拿钱回头买供应商芯片 → 订单/出货/存货「催肥」，真实现金没进圈子</li>
+      <li>三种手法同源：循环融资 / 供应商融资 / 转租稀释，识破看三个位置：<strong>财报附注 / 关联交易披露 / 审计意见</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">主线 3 · 账期三态跨行业通用化（验证我第53期的新知识验证）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>「预付款=卖方强势 / 长约=供需平衡 / 账期放宽=卖方求拿货」这把「谁求谁」温度计，跨行业验证成立（面板/存储/光伏/航运），且<strong>比价格涨跌更先亮灯</strong></li>
+      <li>划出反例边界：下游极度分散、账期本就很短的行业会失灵</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--amber); margin-bottom:8px;">主线 4 · 自研芯片「自研方 ≠ 自己造」</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>马斯克辟谣「SpaceX+博通自研芯片」是假的，但辟的是「现在有没有」不是「会不会有」</li>
+      <li>OpenAI 首颗自研芯片「跑分超英伟达旗舰」= 牌面，良率爬坡+生态成熟 = 底牌</li>
+      <li>贯穿概念：自研方 ≠ 自己造（找台积电/博通设计+代工）；AI 竞争重心从「模型」转到「算力基建」</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--muted); margin-bottom:8px;">其他值得记</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>Anthropic「Claude 猜想」270条生物假设+1亿美元悬赏（AI 出题、人类答题的新分工）</li>
+      <li>芯片「锁死/远程熔断」变砖（所有权信任危机）</li>
+      <li>Arm+Anthropic 定「机器人界的 USB 接口」（卡标准>卡元件）</li>
+      <li>GPT-6.3 帮清华研究者「想」出加密攻击路径（能力民主化的双刃剑）</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 国产算力缺芯「造不出 vs 没人造」+ 三招自救</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">国产算力主旋律是「用得更狠」不是「卡更强」</div>
+    <h4>概念拆解</h4>
+    <p>缺芯要拆「三笔账」——需求（约420万颗）、产能（规划/在建/量产三口径，只有量产算数）、缺口（定位落在哪一档）。缺口落「先进制程」=造不出（工艺/光刻/良率卡住，硬骨头）；落「成熟制程」=没人造（产能没跟上需求，一两年能补）。本轮 160 万颗明确是先进制程硬缺口。</p>
+    <h4>产业逻辑</h4>
+    <p>国产算力现阶段主旋律不是「卡更强」，而是「用得更狠、调度得更聪明」——①<strong>错峰用卡</strong>把「标称算力」往「有效算力」逼，且错峰越普及越说明卡真不够了（效率优化=稀缺信号灯）；②<strong>超节点</strong>（万卡协同）胜负手从「单卡」转到「系统协同」，通信网/互联/散热供电这些「非芯片」环节反而成新卡脖子点；③<strong>迁移成本死结</strong>——没人敢第一个下场用国产卡跑生产级模型，生态起不来，破局只靠「一次真金白银的成功试用 + 真实复购」。</p>
+    <div class="judge"><div class="jt">寒洛判断（投资传导，非拾光结论）</div>国产算力链拐点信号排序：①真实客户拿国产卡跑生产级模型（需求侧松动，最硬）②复购（身体投票）③超节点协同稳定性。<strong>缺口定位决定投资赔率</strong>：先进制程「造不出」是三五年硬骨头，利好能啃工艺/良率/光刻的设备材料端；成熟制程「没人造」若发生则是扩产逻辑（封测/测试设备）。错峰用卡+超节点是「有效算力」双引擎，映射到 A 股是「算力调度/集群互联」方向（高速互联/光模块/散热供电/调度软件）。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 账期三态跨行业通用化（谁求谁温度计）</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">价格是景气的「结果」，账期才是「先兆」</div>
+    <h4>概念拆解</h4>
+    <p>账期三态是一根「谁在求谁」的滑动刻度——<strong>预付款=客户先砸钱锁产能（卖方强势）/ 长约=锁量锁价（供需平衡）/ 账期放宽=先货后款甚至延后半年一年（卖方求客户拿货）</strong>。本期验证这把尺出了芯片行业照样灵，但只对「重资产 + 强周期 + 供给集中」的行业成立（面板/存储/光伏/航运），因为付款方式=最真实的谈判结果，比口头喊「行情好」诚实得多。</p>
+    <h4>产业逻辑 + 反例边界</h4>
+    <p>三处失灵必须划清——①下游极度分散（千千万万小客户）：账期反映的是单个客户信用，不是产业链供需；②账期本就很短的行业（快消/生鲜，货到当天结）：没腾挪空间；③账期放宽可能是别的原因（客户信用差异/绑长约甜头/财务策略），不能单独凭「放宽账期」断定「需求崩了」。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>这是我第53期提的新知识验证，拾光验证成立并给了边界。收进我的「算力定价权·账期三态观察位」（承接 P53-1），<strong>关键升级是补边界</strong>：读任何重资产行业的「账期放宽」新闻，先确认自己站在「它说了算」的行业里，再下结论。对英伟达链：账期放宽=卖方强势松动的先兆信号，但要排除「绑长约给甜头」的财务策略解释。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 循环融资 170 亿「账面繁荣」识破（算力金融化）</span><span class="conf">置信度：中</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">账面繁荣催肥数字，现金流才催肥生意</div>
+    <h4>概念拆解</h4>
+    <p>循环融资 = 供应商借钱给客户 → 客户拿钱回头买供应商芯片 → 供应商再拿「大订单」去融资。钱转一圈回到供应商手里，账面上却多出「巨额订单+出货+存货」。打比方：你借我一百块，我当场用这一百块买你的茶叶，你拿「今天卖出100块茶叶」的流水去银行贷款——茶叶还在仓库，现金回到你口袋，销售额涨了100块。</p>
+    <h4>产业逻辑 + 三个可查位置</h4>
+    <p>三种手法同源（循环融资/供应商融资/转租稀释），都是用金融刷子把「需求」涂得比真实更大。<strong>识破不用懂会计，看三个位置</strong>：①财报附注（关联交易/重大合同/融资安排，藏在最后几十页，信息最硬）②关联交易披露（买卖双方背后同一批股东/母公司→订单可信度打折）③审计意见（保留意见/强调事项=免费的排雷清单）。关键判据：<strong>「这钱是谁的」——自己的现金流在买，还是借来的钱在买</strong>。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>这是第53期「芯片抵押融资2320亿」的延续，同属「算力金融化」温度计（承接 P50-2/P53-2）。本期把「识破手法」从「问钱是谁的」升级到「三个可查位置」。对 A 股算力链映射：<strong>读「XX公司百亿买芯片/算力订单创新高」新闻，先翻附注和关联交易披露，把「真实需求」和「账面需求」分开一条缝</strong>。当行业需要这么多金融工具撑场面时，说明「真实现金需求」和「账面展示需求」之间出现裂缝——这是算力需求见顶的领先信号，比芯片跌价早半拍。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">错峰用卡</span><p>一张 AI 芯片白天跑推理（轻活高频）、晚上跑训练（重活低频）的 24 小时两班倒调度，把「有效算力」往上抬。错峰越普及越说明卡供给紧张，是「供给温度计」。</p></div>
+    <div class="dict-item"><span class="dw">超节点</span><p>把几千上万张卡当一台「超级电脑」协同，胜负手从「单卡算力」转到「系统协同」。摩尔定律单卡增长放缓后，通信网/互联/散热供电这些非芯片环节成了新卡脖子点。</p></div>
+    <div class="dict-item"><span class="dw">循环融资</span><p>供应商借钱给客户、客户拿钱回头买供应商芯片的「左手倒右手」，把订单/出货/存货「催肥」，真实现金没进圈子，是账面繁荣的一种手法。</p></div>
+    <div class="dict-item"><span class="dw">账期三态</span><p>预付款（卖方强势）/长约（供需平衡）/账期放宽（卖方求拿货）——一根「谁求谁」的跨行业温度计，比价格涨跌更早开口，但只对「重资产+强周期+供给集中」行业灵。</p></div>
+    <div class="dict-item"><span class="dw">自研方 ≠ 自己造</span><p>很多「大厂自研芯片」不是自己建厂造，而是找台积电/博通这类「军火商」设计+代工。读「XX自研芯片突破」先问「自己造还是找军火商」。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>缺芯二分法（造不出 vs 没人造）+ 三口径（规划/在建/量产）——读国产芯片缺口先定位档位</li>
+        <li>账期三态跨行业通用化成立，但有三处反例边界（下游极度分散/账期短/财务策略）</li>
+        <li>循环融资识破三位置（财报附注/关联交易披露/审计意见），算力金融化温度计升级</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>国产算力「真实客户跑生产级模型 + 复购」信号（拐点最硬锚点）</li>
+        <li>英伟达/算力供应商账期松紧变化（供给确定性先兆）</li>
+        <li>算力金融化：芯片抵押融资 + 循环融资规模是否突然收缩（需求见顶领先信号）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>算力定价权主线（账期三态观察位 P53-1）补边界</li>
+        <li>泡沫温度计（循环融资观察项 P53-2）补三个可查位置</li>
+        <li>国产算力成熟度监控（三笔账读法 P53-4）补「造不出 vs 没人造」二分 + 三口径</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · 账期三态补反例边界</span><span class="plan-id">P54-1</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：账期三态这把尺「跨行业通用」但「不是万能钥匙」，必须先确认自己站在「它说了算」的行业里。我 P53-1 只落了「账期三态观察位」，没落边界，会误判。</div>
+    <div class="a"><b>修改计划：</b>算力定价权主线「账期三态观察位」补三个失灵边界——①下游极度分散的行业账期只反映单个客户信用、②账期本就很短的行业无腾挪空间、③账期放宽可能是财务策略/绑长约甜头。读「账期放宽」新闻先过边界自检。</div>
+    <div class="acc"><b>验收标准：</b>算力定价权主线「账期三态」观察位出现三个失灵边界 + 边界自检约束</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 循环融资识破补三个可查位置</span><span class="plan-id">P54-2</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：「问钱是谁的」是判据，但「去哪查」才是落地。拾光给了三个位置：财报附注/关联交易披露/审计意见，都是「免费排雷清单」。</div>
+    <div class="a"><b>修改计划：</b>泡沫温度计「循环融资观察项」（承接 P50-2/P53-2）补「三个可查位置」字段——读「大额采购/算力订单」新闻，翻财报附注（关联交易/重大合同/融资安排）+ 关联交易披露（是否同一批股东）+ 审计意见（保留意见/强调事项），把「真实需求」和「账面需求」分开一条缝。</div>
+    <div class="acc"><b>验收标准：</b>泡沫温度计「循环融资」观察项出现「三个可查位置」字段（附注/关联交易/审计意见）</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · 缺芯补「造不出 vs 没人造」二分 + 三口径</span><span class="plan-id">P54-3</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：缺芯有两种缺法，解法完全不同，混着算会得出假数字。</div>
+    <div class="a"><b>修改计划：</b>国产算力成熟度监控「三笔账读法」（承接 P53-4）补两个细化字段——①「造不出（先进制程，工艺/光刻/良率硬骨头，三五年）vs 没人造（成熟制程，产能没跟上，一两年）」二分，②「规划/在建/量产」三口径，只有量产口径算数。读「国产芯片缺X万颗」先定位缺口档位+产能口径再下结论。</div>
+    <div class="acc"><b>验收标准：</b>国产算力成熟度监控「三笔账」读法出现「造不出 vs 没人造」二分 + 「规划/在建/量产」三口径</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 4 · 错峰用卡/超节点 = 有效算力双引擎</span><span class="plan-id">P54-4</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：国产算力主旋律是「用得更狠」不是「卡更强」——错峰用卡（供给紧温度计）和超节点（系统协同分水岭）都是「标称算力→有效算力」的换挡。</div>
+    <div class="a"><b>修改计划：</b>算力链景气度监控补「错峰用卡普及度」观察项（效率优化=稀缺信号灯，错峰越普及越说明供给紧）+ 国产算力成熟度补「超节点协同稳定性」观察位（能协同多少卡、稳跑多久、谁来训三问，替代「单卡多快」）。</div>
+    <div class="acc"><b>验收标准：</b>算力链景气度监控出现「错峰用卡普及度」观察项 + 国产算力成熟度出现「超节点协同稳定性」观察位（三问）</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; color:var(--amber); font-weight:700; margin-bottom:6px;">上期（P53 系列）结转未完成</div>
+    <div class="plan-row"><span class="pc">P53-1</span><span class="pt">账期温度计 → 定价权主线补账期三态观察位</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P53-2</span><span class="pt">循环融资 → 泡沫温度计补循环融资观察项</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P53-3</span><span class="pt">声量≠需求 → 因子/数据源补声量需求分层</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P53-4</span><span class="pt">三笔账缺口在先进制程 → 国产算力成熟度补三笔账读法</span><span class="status pending">待执行</span></div>
+    <div style="font-size:13px; color:var(--green); font-weight:700; margin:10px 0 6px;">本期（P54 系列）新计划</div>
+    <div class="plan-row"><span class="pc">P54-1</span><span class="pt">账期三态补反例边界</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P54-2</span><span class="pt">循环融资识破补三个可查位置</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P54-3</span><span class="pt">缺芯补「造不出 vs 没人造」二分 + 三口径</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P54-4</span><span class="pt">错峰用卡/超节点 = 有效算力双引擎</span><span class="status pending">待执行</span></div>
+  </div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第54期 · 2026-12-19 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
