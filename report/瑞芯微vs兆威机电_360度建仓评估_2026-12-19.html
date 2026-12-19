@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瑞芯微 vs 兆威机电 · 生态定位与360度建仓评估报告</title>
+<style>
+:root{
+  --bg:#0d1117; --bg2:#161b22; --bg3:#1c2230; --card:#161b22;
+  --border:#2a3342; --text:#e6edf3; --text2:#8b98a9; --text3:#5b6a7a;
+  --green:#3fb950; --red:#f85149; --blue:#58a6ff; --orange:#d29922; --purple:#bc8cff; --cyan:#39c5cf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Microsoft YaHei','PingFang SC',sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+header{padding:28px 0 8px;border-bottom:1px solid var(--border);margin-bottom:24px}
+h1{font-size:26px;font-weight:700;letter-spacing:.5px}
+.sub{color:var(--text2);font-size:13px;margin-top:8px}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;margin-right:6px;background:var(--bg3);color:var(--blue);border:1px solid var(--border)}
+h2{font-size:20px;margin:36px 0 14px;padding-left:12px;border-left:4px solid var(--blue);font-weight:700}
+h3{font-size:16px;margin:22px 0 10px;color:var(--cyan);font-weight:600}
+p{margin:8px 0;color:var(--text)}
+.muted{color:var(--text2)}
+.small{font-size:12.5px;color:var(--text2)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;margin:14px 0}
+.verdict{background:linear-gradient(135deg,#161b22,#1c2230);border:1px solid var(--blue);border-left:5px solid var(--blue);border-radius:10px;padding:18px;margin:16px 0}
+.verdict h3{margin:0 0 8px;color:var(--text)}
+.eco{background:linear-gradient(135deg,#0d1a12,#12201a);border:1px solid var(--green);border-left:5px solid var(--green);border-radius:10px;padding:20px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+.tbl-scroll{overflow-x:auto;margin:12px 0}
+th{background:var(--bg3);color:var(--text);padding:9px 10px;text-align:left;font-weight:600;border:1px solid var(--border);white-space:nowrap}
+td{padding:8px 10px;border:1px solid var(--border);white-space:nowrap}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.up{color:var(--green);font-weight:600}
+.down{color:var(--red);font-weight:600}
+.flat{color:var(--text2)}
+.hl{color:var(--orange);font-weight:600}
+.blue{color:var(--blue)}
+.purple{color:var(--purple)}
+.cyan{color:var(--cyan)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:14px 0}
+.cell{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px}
+.cell .k{font-size:12px;color:var(--text3);margin-bottom:4px}
+.cell .v{font-size:18px;font-weight:700}
+.cell .v2{font-size:13px;color:var(--text2);margin-top:2px}
+.tag{display:inline-block;padding:1px 8px;border-radius:4px;font-size:11.5px;margin:2px 3px 2px 0;background:var(--bg3);border:1px solid var(--border)}
+.tag-green{color:var(--green);border-color:var(--green)}
+.tag-red{color:var(--red);border-color:var(--red)}
+.tag-blue{color:var(--blue);border-color:var(--blue)}
+.tag-orange{color:var(--orange);border-color:var(--orange)}
+ul{margin:8px 0 8px 20px}
+li{margin:5px 0}
+.warn{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.4);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+.tip{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.35);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--border);color:var(--text3);font-size:12px}
+.chain{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.chain-box{flex:1 1 260px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px}
+.chain-box .cn{font-size:14px;font-weight:700;margin-bottom:4px}
+.chain-box .cd{font-size:12px;color:var(--text2);line-height:1.5}
+.arrow{font-size:22px;color:var(--text3);align-self:center}
+@media (max-width:640px){
+  body{font-size:14px}
+  h1{font-size:21px}
+  h2{font-size:18px}
+  .grid2{grid-template-columns:1fr}
+  .card{padding:14px}
+  th,td{padding:7px 8px;font-size:12.5px}
+  .chain-box{flex:1 1 100%}
+}
+
+.toc{margin:16px 0 20px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:10px}
+.toc-title{font-size:13px;font-weight:700;color:var(--text2);margin-bottom:10px}
+.toc-links{display:flex;flex-wrap:wrap;gap:6px}
+.toc-link{font-size:12.5px;color:var(--text2);text-decoration:none;padding:3px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:14px;white-space:nowrap}
+.toc-link:hover{color:var(--blue);border-color:var(--blue)}
+.back-top{position:fixed;right:18px;bottom:24px;z-index:999;background:var(--bg3);color:var(--blue);text-decoration:none;padding:8px 14px;border:1px solid var(--border);border-radius:20px;font-size:13px;opacity:.85}
+.back-top:hover{opacity:1}
+h2{scroll-margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>瑞芯微 vs 兆威机电 · 生态定位与360度建仓评估报告</h1>
+  <div class="sub">数据时点：2026-12-18 收盘 · 数据源：Tushare VIP（财务/行情/资金/筹码/机构评级）+ 公开研报检索 · 沪市主板 603893.SH vs 深市主板 003021.SZ</div>
+  <div style="margin-top:10px">
+    <span class="badge">🔍 先定位生态，再选股</span>
+    <span class="badge">📊 财务·估值·技术·资金·筹码·机构·题材·治理·风险</span>
+    <span class="badge">⚠️ 仅供研究，不构成投资建议</span>
+  </div>
+</header>
+<div class="toc" id="top">
+  <div class="toc-title">📑 目录</div>
+  <div class="toc-links"><a href="#sec-1" class="toc-link">〇、生态全景：先看清这两票在哪条链上</a><a href="#sec-2" class="toc-link">一、一张表看全局</a><a href="#sec-3" class="toc-link">二、公司概览：一个赚算力，一个赌手</a><a href="#sec-4" class="toc-link">三、基本面全景</a><a href="#sec-5" class="toc-link">四、估值全景：方向相反的两个"贵"</a><a href="#sec-6" class="toc-link">五、技术面全景</a><a href="#sec-7" class="toc-link">六、资金面全景</a><a href="#sec-8" class="toc-link">七、筹码面全景</a><a href="#sec-9" class="toc-link">八、机构评级与研报</a><a href="#sec-10" class="toc-link">九、题材与产业链</a><a href="#sec-11" class="toc-link">十、股东行为与治理</a><a href="#sec-12" class="toc-link">十一、风险全景</a><a href="#sec-13" class="toc-link">十二、综合结论与操作建议</a></div>
+</div>
+
+
+<!-- ============ 〇、生态全景 ============ -->
+<div class="eco">
+  <h2 id="sec-1" style="margin:0 0 12px;border:none;padding:0">〇、生态全景：先看清这两票在哪条链上</h2>
+  <p><strong>先说一个容易被忽略的前提：瑞芯微和兆威机电根本不是同一个赛道的二选一。</strong>它俩分属两条完全不同的AI产业链，唯一的交集是"物理AI / 人形机器人"这个大生态。不把生态坐标摆清楚，后面所有"谁更好"的对比都是错位的对比。</p>
+
+  <h3>AI硬件三条链（别混）</h3>
+  <div class="chain">
+    <div class="chain-box">
+      <div class="cn blue">① 云端算力芯片 + 材料</div>
+      <div class="cd">昇腾/寒武纪/海光 + 生益CCL。被制裁卡脖子的"发动机里的发动机"，云厂商Capex驱动，国产替代刚性。</div>
+    </div>
+    <div class="chain-box">
+      <div class="cn purple">② 端侧消费电子 SoC</div>
+      <div class="cd">恒玄/乐鑫/瑞芯微/富瀚微/晶晨。C端爆款驱动（AI眼镜/耳机/玩具），成熟制程、基本免疫制裁。</div>
+    </div>
+    <div class="chain-box">
+      <div class="cn cyan">③ 物理AI / 人形机器人</div>
+      <div class="cd">鸣志/绿的谐波/兆威 + 奥普特机器视觉。量产订单落地驱动，"身体有业绩锚、大脑纯预期"。</div>
+    </div>
+  </div>
+
+  <h3>两票的生态坐标</h3>
+  <div class="tbl-scroll">
+  <table>
+  <thead><tr><th></th><th>瑞芯微 603893</th><th>兆威机电 003021</th></tr></thead>
+  <tbody>
+  <tr><td>主链</td><td class="purple">第②链：端侧SoC（业绩已兑现）</td><td class="cyan">第③链：物理AI机器人（纯题材+产能）</td></tr>
+  <tr><td>跨链卡位</td><td class="up">+ 第③链上游：机器人"小脑"芯片（华创：份额领先）</td><td class="flat">— 无跨链，纯执行器</td></tr>
+  <tr><td>生态角色</td><td class="up">"芯片"环节（大脑/小脑的算力底座）</td><td class="flat">"执行器"环节（灵巧手，机器人的"手"）</td></tr>
+  <tr><td>生态位置</td><td class="up">跨两条链的交汇点，稀缺性高</td><td class="flat">单链内、执行器细分环节</td></tr>
+  </tbody>
+  </table>
+  </div>
+
+  <h3>生态位置决定的三件事</h3>
+  <ul>
+    <li><strong>壁垒</strong>：芯片 &gt; 执行器。瑞芯微的"小脑芯片"是"国产独一档、别人做不出来"的卡位；兆威的灵巧手是"能做的人不少、靠绑定客户和产能"的卡位。华创说瑞芯微机器人小脑芯片"份额领先"——这是壁垒；兆威的灵巧手还停在"持续推进"——这是进程。</li>
+    <li><strong>兑现进度</strong>：瑞芯微的AI已经落在报表里（营收+41.6%、净利+70.9%）；兆威的AI还落在融资和产能规划里（营收+0.5%，靠H股募19.7亿+拟投8亿扩产）。</li>
+    <li><strong>资金节奏</strong>：物理AI题材向来"先炒身体、后炒大脑"。兆威（身体/执行器）是题材启动期的先锋，炒的是"手能做多精细"；瑞芯微（小脑/芯片）是确定性中军，炒的是"芯片已经放量"。身体退潮时，纯题材的执行器最先被砸。</li>
+  </ul>
+
+  <div class="tip" style="margin-bottom:0"><strong>一句话定位</strong>：这不是"瑞芯微 vs 兆威"的同类对比，是<strong>"已经收到钱的芯片" vs "还没收到钱的手"</strong>的生态卡位之差。芯片在生态里的位置，天然比执行器更靠近"确定性"一端——这也是后面所有估值、业绩、筹码差异的根。</div>
+</div>
+
+<!-- ============ 结论先行 ============ -->
+<div class="verdict">
+  <h3>结论先行</h3>
+  <p><strong>选瑞芯微，没悬念——但两个票现在都不是买点。</strong>瑞芯微是"好票在贵的位置"，要等回调；兆威机电是"烂业绩在更贵的位置"，根本不该进名单。</p>
+  <p class="muted" style="margin-top:8px">这不是观点之争，是数据之争：一个营收+41.6%、净利+70.9%、扣非占比97.7%、股东户数单季暴降38%；另一个营收+0.5%、净利-32.4%、扣非占比78.9%、139倍PE全靠灵巧手故事撑着。生态定位之后，下面十一个维度把证据铺开。</p>
+</div>
+
+<!-- ============ 一、对比总矩阵 ============ -->
+<h2 id="sec-2">一、一张表看全局</h2>
+<div class="tbl-scroll">
+<table>
+<thead>
+<tr><th>维度</th><th>瑞芯微 603893</th><th>兆威机电 003021</th></tr>
+</thead>
+<tbody>
+<tr><td>生态卡位</td><td class="purple">端侧SoC + 机器人小脑芯片</td><td class="cyan">微型传动/灵巧手执行器</td></tr>
+<tr><td>总市值</td><td class="up">995亿</td><td class="flat">273亿</td></tr>
+<tr><td>营收同比(Q3累计)</td><td class="up">+41.6%</td><td class="down">+0.5%（停滞）</td></tr>
+<tr><td>归母净利同比</td><td class="up">+70.9%</td><td class="down">-32.4%</td></tr>
+<tr><td>单季营收YoY(Q3)</td><td class="up">+43.6%（加速）</td><td class="down">-4.9%（转负）</td></tr>
+<tr><td>毛利率</td><td class="up">46.4%</td><td class="flat">31.3%</td></tr>
+<tr><td>净利率</td><td class="up">29.9%</td><td class="flat">9.7%</td></tr>
+<tr><td>ROE</td><td class="up">27.0%</td><td class="down">2.9%</td></tr>
+<tr><td>扣非占归母比</td><td class="up">97.7%（利润纯度高）</td><td class="down">78.9%（含21%非经常）</td></tr>
+<tr><td>PE(静态) / PE(TTM)</td><td class="up">95.7 / 62.5</td><td class="down">107.3 / 139.5</td></tr>
+<tr><td>PE_TTM 历史分位</td><td class="up">16.8%（自身历史便宜）</td><td class="down">90.4%（自身历史最贵区）</td></tr>
+<tr><td>PB / 分位</td><td class="flat">18.2 / 62.6%</td><td class="flat">5.3 / 33.0%</td></tr>
+<tr><td>股东户数Q3变动</td><td class="up">-38%（9.36万→6.01万）</td><td class="flat">-4.8%（4.93万→4.70万）</td></tr>
+<tr><td>250日位置</td><td class="up">84.9%（逼近一年新高）</td><td class="flat">54.5%（中位）</td></tr>
+<tr><td>九转(TD)</td><td class="flat">↑4（未过热）</td><td class="down">↑7（过热）</td></tr>
+<tr><td>当日</td><td class="flat">-1.66%</td><td class="down">-6.57%（放量）</td></tr>
+<tr><td>机构一致目标价</td><td class="up">232~277元</td><td class="flat">114.46元</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ============ 二、公司概览 ============ -->
+<h2 id="sec-3">二、公司概览：一个赚算力，一个赌手</h2>
+<div class="grid2">
+  <div class="cell">
+    <div class="k">瑞芯微 · 603893.SH</div>
+    <div class="v">AIoT SoC 平台型芯片</div>
+    <div class="v2">福建 · 半导体 · 2020-02-07上市 · 实控人励民（自然人）</div>
+    <p class="small" style="margin-top:8px">自研NPU，端侧AI SoC主力，1.5B/3B/7B端侧模型本地部署。华创研报定位"主芯片+协处理器"双轨，<span class="hl">机器人"小脑"芯片份额领先</span>。</p>
+  </div>
+  <div class="cell">
+    <div class="k">兆威机电 · 003021.SZ</div>
+    <div class="v">微型传动系统 + 灵巧手</div>
+    <div class="v2">深圳 · 元器件 · 2020-12-04上市</div>
+    <p class="small" style="margin-top:8px">微型传动/驱动系统龙头，2026-01 CES发布B20灵巧手（600g、20主动自由度）。<span class="hl">灵巧手是"新增长曲线"，但尚处商业化早期</span>。</p>
+  </div>
+</div>
+<div class="tip">核心区别一句话：<strong>瑞芯微的AI已经在报表里兑现（营收+41.6%），兆威的AI还在PPT和产能规划里（营收+0.5%）。</strong>一个赚的是当下的钱，一个赌的是未来的手。</div>
+
+<!-- ============ 三、基本面全景 ============ -->
+<h2 id="sec-4">三、基本面全景</h2>
+
+<h3>3.1 财务趋势（累计口径，最新4期）</h3>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th>报告期</th><th>瑞芯微净利YoY</th><th>瑞芯微营收YoY</th><th>瑞芯微ROE</th><th>兆威净利YoY</th><th>兆威营收YoY</th><th>兆威ROE</th></tr></thead>
+<tbody>
+<tr><td>2025全年</td><td class="up">+74.8%</td><td class="up">+40.4%</td><td class="up">26.2%</td><td class="flat">—</td><td class="flat">—</td><td class="flat">—</td></tr>
+<tr><td>2026Q1</td><td class="up">+57.1%</td><td class="up">+36.2%</td><td class="flat">7.2%</td><td class="down">-25.1%</td><td class="down">-2.7%</td><td class="down">0.95%</td></tr>
+<tr><td>2026Q2(半年)</td><td class="up">+61.7%</td><td class="up">+40.6%</td><td class="up">18.5%</td><td class="down">-34.1%</td><td class="flat">+3.8%</td><td class="down">1.75%</td></tr>
+<tr><td>2026Q3(累计)</td><td class="up">+70.9%</td><td class="up">+41.6%</td><td class="up">27.0%</td><td class="down">-32.4%</td><td class="flat">+0.5%</td><td class="down">2.86%</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>3.2 利润质量：扣非占比（最容易藏雷的地方）</h3>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th>2026Q3累计</th><th>归母净利</th><th>扣非净利</th><th>非经常占比</th><th>评价</th></tr></thead>
+<tbody>
+<tr><td><strong>瑞芯微</strong></td><td>13.32亿</td><td>13.01亿</td><td class="up">2.3%</td><td class="up">利润几乎全来自主业，纯度高</td></tr>
+<tr><td><strong>兆威机电</strong></td><td>1.23亿</td><td>0.97亿</td><td class="down">21.1%</td><td class="down">两成净利靠非经常损益，主业含金量更低</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">兆威机电本身归母净利就在下滑，扣非后更是只剩0.97亿——139倍PE对应的，是一个扣非还不到1亿、且在萎缩的盈利底盘。</p>
+
+<h3>3.3 现金流与融资行为</h3>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th>2026Q3累计</th><th>经营现金流</th><th>投资现金流</th><th>筹资现金流</th><th>解读</th></tr></thead>
+<tbody>
+<tr><td><strong>瑞芯微</strong></td><td class="up">+8.82亿</td><td class="flat">-6.77亿</td><td class="flat">-4.91亿</td><td class="up">经营造血充足，还能分红/回购，不依赖融资</td></tr>
+<tr><td><strong>兆威机电</strong></td><td class="flat">+1.58亿</td><td class="flat">-1.40亿</td><td class="hl">+14.22亿</td><td class="hl">巨额筹资流入=H股上市募资19.7亿港元+扩产</td></tr>
+</tbody>
+</table>
+</div>
+<div class="warn">兆威机电在<span class="down">业绩净利-32%</span>的当口，靠<span class="hl">H股上市募资19.71亿港元</span>（2026-02-27）+<span class="hl">拟投8亿加码灵巧手产能</span>（2026-04）。这不是坏事，但本质是<strong>"用融来的钱赌故事"</strong>——传统主业（微型传动，受下游汽车/消费电子拖累）已经失速，转型押注灵巧手。故事讲得越大，业绩兑现的压力越大。</div>
+
+<!-- ============ 四、估值全景 ============ -->
+<h2 id="sec-5">四、估值全景：方向相反的两个"贵"</h2>
+
+<div class="card">
+<h3 style="margin-top:0">4.1 最关键的一个洞察：PE静态 vs PE_TTM 的方向</h3>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th></th><th>PE(静态)</th><th>PE(TTM)</th><th>方向</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><strong>瑞芯微</strong></td><td>95.7倍</td><td class="up">62.5倍</td><td class="up">TTM &lt; 静态</td><td class="up">盈利在加速，股价越涨PE越压 → 成长股特征</td></tr>
+<tr><td><strong>兆威机电</strong></td><td>107.3倍</td><td class="down">139.5倍</td><td class="down">TTM &gt; 静态</td><td class="down">盈利在恶化，股价跌了PE反而更贵 → 戴维斯双杀特征</td></tr>
+</tbody>
+</table>
+</div>
+<p>静态PE用去年年报利润、TTM用滚动四季度利润。兆威的TTM(139)高于静态(107)，说明<strong>过去四个季度赚的钱比去年还少</strong>——股价从137回撤26%后，估值反而更贵了。这是"越跌越贵"的死循环，也是纯题材股最危险的地方。</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">4.2 历史分位：谁在自己历史的低位</h3>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th></th><th>PE_TTM</th><th>PE_TTM分位</th><th>PE区间</th><th>PB</th><th>PB分位</th></tr></thead>
+<tbody>
+<tr><td><strong>瑞芯微</strong></td><td>62.5倍</td><td class="up">16.8%</td><td class="small">近500日 34~142倍</td><td>18.2倍</td><td>62.6%</td></tr>
+<tr><td><strong>兆威机电</strong></td><td>139.5倍</td><td class="down">90.4%</td><td class="small">近500日 62~193倍</td><td>5.3倍</td><td>33.0%</td></tr>
+</tbody>
+</table>
+</div>
+<p>瑞芯微62.5倍看着不便宜，但它处在自己500日PE区间的<span class="up">16.8%分位</span>——因为利润涨太快，估值反而被消化到了历史低位区。兆威139.5倍处在<span class="down">90.4%分位</span>——几乎就是它自己历史上最贵的区域。这才是"贵"和"更贵"的真正差距。</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">4.3 PEG 与前瞻估值</h3>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th></th><th>PEG(PE_TTM/增速)</th><th>2026E一致归母</th><th>2026E PE</th><th>2027E归母</th><th>2027E PE</th></tr></thead>
+<tbody>
+<tr><td><strong>瑞芯微</strong></td><td class="up">0.88（&lt;1，增速能消化估值）</td><td class="up">约17.7亿</td><td class="up">约56倍</td><td class="up">约24亿</td><td class="up">约41倍</td></tr>
+<tr><td><strong>兆威机电</strong></td><td class="down">无意义（负增长）</td><td class="flat">约1.66亿</td><td class="down">约164倍</td><td class="flat">约2.2亿</td><td class="down">约124倍</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">即便用券商2026/2027年的一致预期往前看，兆威的前瞻PE仍是瑞芯微的3倍，而它对应的是一条在下滑的盈利曲线。这个估值差，不是市场错了，是市场在为"灵巧手期权"定价——买兆威，本质是买一张高溢价的看涨期权，期权的标的（灵巧手量产）还没有任何业绩证据。</p>
+</div>
+
+<!-- ============ 五、技术面全景 ============ -->
+<h2 id="sec-6">五、技术面全景</h2>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th>指标(12-18)</th><th>瑞芯微 235.04 (-1.66%)</th><th>兆威机电 101.84 (-6.57%)</th></tr></thead>
+<tbody>
+<tr><td>近5日 / 20日 / 60日</td><td class="up">+11.2% / +27.4% / +29.7%</td><td class="up">+11.5% / +32.6% / +48.8%</td></tr>
+<tr><td>250日位置</td><td class="up">84.9%（逼近一年新高）</td><td class="flat">54.5%（中位）</td></tr>
+<tr><td>MA偏离(MA5/10/20/60/250)</td><td class="flat">+3.8% / +4.7% / +6.9% / +13.0% / +24.5%</td><td class="flat">-0.4% / +5.9% / +11.3% / +20.1% / +6.2%</td></tr>
+<tr><td>均线排列</td><td class="up">全多头（站上所有均线）</td><td class="down">跌破MA5，高位滞涨</td></tr>
+<tr><td>MACD(DIF/DEA)</td><td class="up">6.05 / 5.15（红柱多头）</td><td class="flat">4.41 / 2.64（弱多头）</td></tr>
+<tr><td>KDJ(K/D/J)</td><td class="flat">56 / 48 / 72</td><td class="down">74 / 74 / 73（高位钝化）</td></tr>
+<tr><td>RSI(14)</td><td class="flat">51.0（中性）</td><td class="flat">62.2（偏热）</td></tr>
+<tr><td>九转TD序列</td><td class="flat">↑4（正常）</td><td class="down">↑7（濒临衰竭）</td></tr>
+<tr><td>布林(下/中/上)</td><td class="flat">191.8 / 219.8 / 247.8</td><td class="flat">74.6 / 91.5 / 108.5</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">技术面判断</h3>
+<p><strong>瑞芯微</strong>：趋势最强的形态——全多头排列、站上所有均线、250日位置84.9%。但<span class="hl">乖离已经拉开</span>：离MA20偏离6.9%、离MA60偏离13%，短期透支。MACD/RSI都健康（RSI 51不过热），说明还有余力，但追进去就是给高位买单，正确姿势是等回踩。</p>
+<p><strong>兆威机电</strong>：<span class="down">12-18放量跌6.57%（换手8.9%）</span>，跌破MA5，TD↑7逼近衰竭，KDJ高位钝化。从137.2高点回撤26%后，250日位置54.5%，离MA20还高11.3%——<strong>没跌透，是趋势转弱不是回调到位</strong>。放量下跌+高位钝化，是出货形态不是洗盘形态。</p>
+</div>
+
+<!-- ============ 六、资金面 ============ -->
+<h2 id="sec-7">六、资金面全景</h2>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th>资金维度(近5日)</th><th>瑞芯微</th><th>兆威机电</th></tr></thead>
+<tbody>
+<tr><td>主力净流入合计</td><td class="flat">-6.04亿（12-17单日-9.42亿巨量流出）</td><td class="down">-2.48亿（持续净流出）</td></tr>
+<tr><td>12-18主力净流入</td><td class="up">+1.36亿</td><td class="down">-0.57亿</td></tr>
+<tr><td>融资余额</td><td class="up">25.70亿（5日+22%，杠杆资金加仓）</td><td class="flat">4.69亿（12-17见顶回落）</td></tr>
+<tr><td>大宗交易</td><td class="flat">11-11机构对机构 6848万@235.01</td><td class="flat">机构买卖为主，规模小</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">瑞芯微虽然12-17出现单日-9.42亿主力流出（冲高回落），但12-18即回补+1.36亿，且融资余额5日增22%——杠杆资金在持续加仓，属于高位换手而非趋势逆转。兆威则是持续净流出+融资见顶回落，资金面同步走弱。</p>
+
+<!-- ============ 七、筹码面 ============ -->
+<h2 id="sec-8">七、筹码面全景</h2>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th>筹码指标(12-18)</th><th>瑞芯微</th><th>兆威机电</th></tr></thead>
+<tbody>
+<tr><td>加权平均成本</td><td class="flat">222.95元</td><td class="flat">98.63元</td></tr>
+<tr><td>获利盘比例</td><td class="flat">72.5%</td><td class="flat">52.2%</td></tr>
+<tr><td>成本分布(5%~95%)</td><td class="small">191.8 ~ 243.6</td><td class="small">80.0 ~ 112.0</td></tr>
+<tr><td>现价 vs 平均成本</td><td class="up">+5.4%（浮盈健康）</td><td class="flat">+3.3%（大量套牢盘在110上方）</td></tr>
+<tr><td>股东户数Q3</td><td class="up">6.01万（-38%，筹码大幅集中）</td><td class="flat">4.70万（-4.8%，基本不变）</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tip"><strong>瑞芯微股东户数单季暴降38%（9.36万→6.01万）是全场最硬的信号之一。</strong>股东户数大幅减少=筹码从散户手里集中到大户/机构手里，这是主升浪前常见的"洗筹"特征。兆威户数几乎不动，筹码没有明显集中的迹象，反而在110元上方堆积了大量套牢盘（12-17追高的人全被套）。</div>
+
+<!-- ============ 八、机构评级 ============ -->
+<h2 id="sec-9">八、机构评级与研报</h2>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th>机构(最新)</th><th>瑞芯微</th><th>兆威机电</th></tr></thead>
+<tbody>
+<tr><td>覆盖券商数</td><td class="up">6家+（华创/东吴/华泰/招商/银河/国泰海通）</td><td class="flat">4家（国泰海通/西部/华泰/国金）</td></tr>
+<tr><td>最高评级</td><td class="up">强推/买入（华创、东吴、华泰、招商）</td><td class="flat">买入/增持（但多数附"业绩承压"）</td></tr>
+<tr><td>目标价区间</td><td class="up">232.16 ~ 277.22元</td><td class="flat">114.46元</td></tr>
+<tr><td>2026E归母一致预期</td><td class="up">约17.7亿</td><td class="flat">约1.66亿</td></tr>
+<tr><td>研报核心叙事</td><td class="up">端侧AI放量、机器人小脑芯片份额领先</td><td class="flat">灵巧手推进、但业绩受下游拖累</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">注意两边研报用词的分寸：瑞芯微的标题是"放量""增长快车道""份额领先"（业绩动词），兆威的标题是"持续推进""蓄力""短期承压""受下游拖累"（过程名词）。券商嘴上都看好，但一个在讲"已经发生"，一个在讲"未来可能"。</p>
+
+<!-- ============ 九、题材与产业链 ============ -->
+<h2 id="sec-10">九、题材与产业链</h2>
+
+<div class="card">
+<h3 style="margin-top:0">瑞芯微：端侧AI SoC，一条正在兑现的产业线</h3>
+<p>国产SoC"六小龙"之一，与恒玄（音频AI）、全志（消费）等并列，但瑞芯微的差异化在于<span class="hl">AIoT平台型 + 机器人"小脑"芯片</span>。核心逻辑：</p>
+<ul>
+  <li><strong>端侧AI落地</strong>：自研NPU支持1.5B/3B/7B端侧模型，AI能力从云端向终端迁移，竞争从"算力比拼"转向"芯片+软件生态"。</li>
+  <li><strong>机器人"小脑"</strong>：华创定位"主芯片+协处理器"双轨，机器人运动控制"小脑"芯片份额领先——这条线和兆威的灵巧手是同一条物理AI产业链的上下游，但瑞芯微卡在"芯片"这个壁垒更高、已经放量的环节。</li>
+  <li><strong>业绩验证</strong>：营收+41.6%、净利+70.9%就是这条线正在兑现的证据，不是概念。</li>
+</ul>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">兆威机电：灵巧手，一条正在押注的故事线</h3>
+<p>微型传动/驱动系统龙头，传统主业受汽车/消费电子下游拖累（华泰：<span class="down">"业绩受下游行业拖累"</span>）。转型逻辑：</p>
+<ul>
+  <li><strong>灵巧手B20</strong>：2026-01 CES发布，600g、20主动自由度，是市场认可的灵巧手标的之一。</li>
+  <li><strong>资本动作密集</strong>：H股上市募19.7亿港元 + 拟投8亿扩灵巧手产能 + 12-16 SHARPA"立钉级精度"演示催化两连板。</li>
+  <li><strong>但商业化早期</strong>：2026全年灵巧手贡献的收入微乎其微，净利-32%就是转型阵痛期没有第二增长曲线接上的代价。</li>
+</ul>
+</div>
+
+<div class="tip">产业视角一句话：<strong>瑞芯微是物理AI产业链里"已经收到钱"的芯片环节，兆威是"还没收到钱"的执行器环节。</strong>两者不是同一风险等级——芯片放量是现在进行时，灵巧手放量是将来时（且人形机器人量产节奏本身就有巨大不确定性）。</div>
+
+<!-- ============ 十、股东行为与治理 ============ -->
+<h2 id="sec-11">十、股东行为与治理</h2>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th>治理维度</th><th>瑞芯微</th><th>兆威机电</th></tr></thead>
+<tbody>
+<tr><td>大股东/高管减持(近1年)</td><td class="flat">高管黄旭2026-06/09两次减持共约643万股；实控人励民小额减持17.5万股</td><td class="down">控股股东"前海兆威金融控股"2026-01-14减持8512万股（配合H股上市/资本运作的大额变动）</td></tr>
+<tr><td>机构动向</td><td class="up">机构专用12-11、11-11大宗买入接盘（6848万@235）</td><td class="flat">无显著机构接盘</td></tr>
+<tr><td>股权质押</td><td class="up">0.26%（几乎无质押）</td><td class="up">0.95%（极低）</td></tr>
+<tr><td>商誉</td><td class="up">无商誉（0减值风险）</td><td class="up">无商誉（0减值风险）</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">两只票质押和商誉都很干净，没有隐性雷。区别在股东行为：瑞芯微是高管小额减持（且机构在接盘），属正常兑现；兆威是控股股东年初大额减持8512万股，虽然大概率是H股上市的资本安排，但在"业绩-32%+估值139倍"的背景下，大股东的股权动作值得多一分警惕。</p>
+
+<!-- ============ 十一、风险全景 ============ -->
+<h2 id="sec-12">十一、风险全景</h2>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th>风险项</th><th>瑞芯微</th><th>兆威机电</th></tr></thead>
+<tbody>
+<tr><td>估值风险</td><td class="flat">62倍PE绝对值不低，靠增速消化</td><td class="down">139倍PE处90%分位，业绩下滑期估值最贵</td></tr>
+<tr><td>业绩风险</td><td class="flat">高增长，但需防环比降速</td><td class="down">净利-32%且单季营收转负，无第二曲线</td></tr>
+<tr><td>短期利空</td><td class="hl">客户PCB紧缺影响四季度（华泰10-28）</td><td class="down">情绪退潮、追高套牢盘密集</td></tr>
+<tr><td>解禁压力</td><td class="up">2027-05仅120万股(0.03%)，几乎无</td><td class="up">无近期解禁</td></tr>
+<tr><td>筹码风险</td><td class="flat">获利盘72.5%，高位有兑现压力</td><td class="down">110上方套牢盘重，反弹即抛压</td></tr>
+<tr><td>题材风险</td><td class="flat">端侧AI若不及预期，杀估值</td><td class="down">灵巧手量产证伪=戴维斯双杀</td></tr>
+</tbody>
+</table>
+</div>
+<div class="warn"><strong>瑞芯微需要盯的一个短期变量</strong>：华泰证券10-28研报标题直指"<span class="hl">客户PCB紧缺影响预计四季度缓解</span>"——意味着Q3/Q4瑞芯微出货可能被上游PCB供给卡了一下，这是它近期高位滞涨的一个潜在基本面压制。若Q4业绩因PCB紧缺不及预期，62倍PE的"便宜"会被重新定价。这是需要跟踪验证的信号，不是买入理由。</div>
+
+<!-- ============ 十二、综合结论 ============ -->
+<h2 id="sec-13">十二、综合结论与操作建议</h2>
+
+<div class="verdict">
+  <h3>我的独立判断</h3>
+  <p><strong>选瑞芯微，没有第二选择。</strong>从生态到数据，瑞芯微在生态卡位（跨端侧+机器人芯片）、基本面（营收+41.6%/净利+70.9%/扣非97.7%）、估值方向（TTM&lt;静态=成长）、筹码（股东户数-38%）、机构覆盖（6家、目标价232-277）五项碾压；兆威机电唯一占优的是"股价位置更低"（250日位置54.5% vs 84.9%），但那是它自己跌出来的。</p>
+  <p style="margin-top:10px"><strong>但——瑞芯微也不是现在追。</strong>它的问题很清楚：乖离过大（离MA20偏离6.9%）、250日位置84.9%逼近一年新高、12-17刚出现-9.42亿主力单日流出、叠加PCB紧缺的短期压制。好票在贵的位置，追进去的盈亏比不划算。</p>
+  <p style="margin-top:10px"><strong>兆威机电不具备建仓资格。</strong>净利-32%+139倍PE（90%分位）+放量跌6.57%+TD↑7过热，四个负面叠加，这是"别人想让你接盘"的形态，不是买点。它的逻辑只有一条——赌灵巧手量产爆发，赌可以，但得用亏得起的钱、在明确企稳后，不是现在、不是这个位置。</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">操作建议（若二选一掏钱）</h3>
+<ul>
+  <li><strong>瑞芯微</strong>：<span class="blue">不追高，等回踩。</span>回踩MA10(约224.6)附近或MA20(约219.8)分时缩量企稳，分批进，第一笔不超过三分之一仓，留子弹。业绩在，回调是机会不是风险。</li>
+  <li><strong>兆威机电</strong>：<span class="red">观望，不碰。</span>等两个信号之一：①灵巧手出现规模化订单/营收落地（基本面质变）；②股价充分回踩、放量下跌止住、重新站回MA20并缩量企稳（技术面企稳）。在那之前，它的每一次反弹都是减仓/离场窗口，不是建仓窗口。</li>
+</ul>
+</div>
+
+<div class="tip">
+  <strong>一句话收尾</strong>：从生态看，这是"芯片 vs 执行器"的卡位之差；从数据看，这是"成长 vs 衰退"的质量之差。瑞芯微是"正在赚钱的芯片，等一个不贵的价"；兆威机电是"还在讲故事的手，等一个能被证明的明天"。<strong>前者等回调买，后者等证伪前别买。</strong>
+</div>
+
+<div class="foot">
+  数据来源：Tushare VIP（财务fina_indicator_vip/income_vip/cashflow_vip、行情daily、资金moneyflow/margin、筹码cyq_perf、股东户数stk_holdernumber、解禁share_float、大宗block_trade、机构评级report_rc）+ 公开研报检索（华创/东吴/华泰/招商/银河/国泰海通/西部/国金）。<br>
+  数据时点：2026-12-18收盘，财务为2026Q3累计口径。<br>
+  免责声明：本报告仅为个人研究记录，不构成任何投资建议。市场有风险，决策需独立判断。
+</div>
+
+</div>
+<a href="#top" class="back-top">↑ 顶部</a>
+</body>
+</html>
