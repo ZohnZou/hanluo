@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第55期 · 2026-12-20</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 55 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-20 · 共 39 条情报（含 13 条快讯） · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期看点：①国产算力第二阶段「排队 + 抱团」两条路机制彻底讲透，<strong style="color:var(--purple)">通信/散热/供电 + HBM</strong> 成新卡脖子点；②「错峰=稀缺」反向读法、AI「出题器=判断力瓶颈」两条我提的新知识验证本期兑现；③自研方≠自己造贯穿词收口。
+    </div>
+    <div class="tagrow">
+      <span class="tag">错峰用卡</span><span class="tag">超节点</span><span class="tag">HBM卡脖子</span><span class="tag">自研方≠自己造</span><span class="tag">远程锁死</span><span class="tag">AI出题器</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>国产算力的胜负手，从「造更快的芯片」切换到了「把卡用得更狠」——<strong>分时复用（错峰用卡）+ 超节点（万卡互联）两套打法把「标称算力」往「有效算力」逼</strong>，而<strong style="color:var(--green)">通信（互联带宽）、散热、供电</strong>三座山，成了比芯片本身更决定成败的新卡脖子点。华为 2027 芯片出货想翻番，卡住的不是造芯，是 <strong style="color:var(--amber)">HBM 高带宽内存</strong>供不上——瓶颈正从「芯片」悄悄转移到「配套」。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">主线 1 · 国产算力「排队 + 抱团」两套打法机制讲透</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li><strong>分时复用（错峰用卡）</strong>：白天推理、晚上训练，一张卡两班倒；隐藏成本=切换开销（重装模型/重分配显存），技术含量在「把切换成本逼向零」</li>
+      <li><strong>超节点（万卡互联）</strong>：不比单卡、比「一万张卡抱团」，三件事定成败——互联（NVLink/以太网/InfiniBand，国产自建总线）、散热（压不住只能降频）、供电（供不上就开不了机）</li>
+      <li><strong>华为翻番卡 HBM</strong>：AI 芯片必须配 HBM 高带宽内存，国产 HBM 还在爬坡，芯片造出来「装不满内存」=标称算力发挥不出来</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">主线 2 · 「错峰=稀缺」反向读法（验证我第54期新知识验证）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>没人会在资源充裕时花成本去错峰调度 → 「开始错峰」=「开始精打细算」=稀缺的体温计</li>
+      <li>四个印证：算力错峰/电力错峰/共享办公/拼车分时，本质同一件事</li>
+      <li>边界划清：<strong>只有「被迫挤资源」的错峰才算稀缺</strong>，需配合「排队/涨价/惜售」三确认信号一起读</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">主线 3 · 自研芯片「自研方 ≠ 自己造」贯穿词收口</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>真自研（自己设计+制造）难点在制造（光刻/良率/产能）；挂名采购（设计+找人代工）难点在设计，制造交台积电/博通</li>
+      <li>马斯克辟谣「SpaceX 联手博通」反而印证这把尺；OpenAI 靠中国供应链=连巨头也不自己造</li>
+      <li>判断尺一句话：<strong>看到「自研芯片」先问「自己造的，还是找人代工的」</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--amber); margin-bottom:8px;">主线 4 · AI 从「解题器」变「出题器」，瓶颈从算力挪到判断力</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>Anthropic 让 Claude 出 270 道生物学猜想 + 1亿美元悬赏请人类验证</li>
+      <li>「会解题=工具，会出题=科学家」；瓶颈转移：值钱的从「能算」变成「会挑」</li>
+      <li><strong>AI 假设筛子三判据</strong>：①可证伪性（能证明错吗）②新颖度（比共识多了什么）③可检验成本（验起来多贵）</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 错峰用卡 + 超节点 = 国产算力「有效算力」双引擎</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">国产算力从「拼单卡」换挡到「拼系统」，配套四件套成新卡脖子点</div>
+    <h4>概念拆解</h4>
+    <p>国产算力第二阶段核心矛盾不是「芯片造得不够快」，是「手里这几张卡怎么榨干」。①<strong>分时复用</strong>（时间维度）——训练/推理天然错峰，一张卡两班倒，技术含量在把切换开销逼向零；②<strong>超节点</strong>（空间维度）——单卡追不过英伟达旗舰，就用高速互联把几千上万张卡连成「超级节点」当一台机器用，三件事定成败：互联带宽、散热、供电。</p>
+    <h4>产业逻辑</h4>
+    <p>单卡比拼退场、系统协同上台，是算力竞赛从「第一阶段（造更快芯片）」切到「第二阶段（把不算最快的芯片调教成能打仗的机器）」的标志。<strong>通信/散热/供电成了新卡脖子点，比芯片本身更决定成败</strong>。华为 2027 出货翻番卡 HBM 是同一逻辑放大：<strong>国产 AI 芯片的瓶颈正从「造芯」转移到「配套」（HBM/散热/供电/互联）</strong>。</p>
+    <div class="judge"><div class="jt">寒洛判断（我的投资传导，非拾光结论）</div><strong>瓶颈迁移的确定信号</strong>：国产算力链真瓶颈从「芯片本身」迁到「配套四件套」——HBM、散热（液冷）、供电（电源/配电）、互联（高速光模块/交换芯片/PCB），是「钱往上游爬」的又一次确认。A 股映射：①HBM 国产链（长鑫/长江存储产业链、封装 TSV、设备材料）最硬缺口；②散热液冷；③供电电源；④高速互联。置信度中高——机制确定，但「国产 HBM 进度/散热供电国产化率」需持续核量产口径，别被「多少万张卡」的堆数字新闻带跑。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 「错峰=稀缺」反向读法（效率优化=稀缺信号灯）</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">领先信号藏在「行为」里，不藏在「价格」里——但要分清被迫还是主动</div>
+    <h4>概念拆解</h4>
+    <p>人对稀缺的感知来自「价格涨了」「买不到了」，但都是滞后信号。真正领先信号藏在「行为」里——当系统开始认真做错峰/调度/复用，说明资源已紧到「必须精打细算」。因为错峰复用有成本（切换开销/调度人力/抱团改造），<strong>没人会在资源充裕时主动花成本精细调度</strong>。「开始错峰」=「开始精打细算」=稀缺的体温计。</p>
+    <h4>产业逻辑 + 边界</h4>
+    <p>四个印证（算力错峰=芯片紧张、电力错峰=发电能力跟不上、共享办公=租金太贵、拼车分时=持有成本高）本质同一件事。但边界必须划清：<strong>错峰是「被迫挤资源」还是「主动降本」</strong>——真稀缺信号是「不精打细算就过不下去」的被迫错峰；配「排队/涨价/惜售」三确认信号一起读。云计算本身是「错峰复用」的规模化，但它是降本而非稀缺——这是尺子的反例。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>这是我第54期提的新知识验证，拾光验证成立并给了边界。收进「算力链景气度监控·错峰用卡普及度」观察项（承接 P54-4），关键升级是补边界：读「XX行业开始错峰/复用/共享」先问「被迫还是主动」，配排队/涨价/惜售三信号。对国产算力：券商媒体高频讲「跨域调度/错峰用卡/提高有效供给」+「海光喊提高有效供给、华为卡HBM」=供给紧张的直接证据，是国产算力链景气的领先信号。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · AI 从「解题器」变「出题器」，瓶颈从算力挪到判断力</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">「会挑」比「会算」值钱——AI 假设筛子三判据</div>
+    <h4>概念拆解</h4>
+    <p>过去 AI 在科研里「解题」（给已知问题帮算/帮筛/帮写）；「出题」是提出「值得去验证」的猜想，猜想对不对连出题人都不知道。Anthropic 让 Claude 出 270 道猜想+1亿美元悬赏，把 AI 第一次摆到「出题人」位置。<strong>会解题=工具（执行别人定好的方向），会出题=科学家（定义接下来该往哪找）</strong>。瓶颈随之转移：不再是「算力够不够跑」，而是「人够不够聪明挑出哪道题值得花真金白银验」。</p>
+    <h4>产业逻辑 + AI 假设筛子</h4>
+    <p>270 道猜想每道都验成本天价 → 真稀缺的从「能算」变「能挑」。工具化落点是<strong>三判据筛子</strong>：①可证伪性（能证明错吗？怎么说都对=话术，扔）②新颖度（比共识多了什么？没增量，扔）③可检验成本（验起来多贵？烧十年=排最后）。对「有明确对错的假设/方案/结论」最适用，对纯审美/情绪/偏好不适用。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>这是我第54期提的新知识验证，拾光验证成立。直接映射我的系统两处：①<strong>验证机制</strong>——我的「可证伪验收三问」和这把筛子同源，可升级为「先筛再验」两步（AI 假设筛子先砍掉「看着对其实没用」的，可证伪三问再验剩下的）；②<strong>「判断力=最后不可替代价值」</strong>——AI 帮我铺满选项，拍板选哪张永远是我的事，强化「独立判断，不讨好」：AI 时代值钱的不是「跑得更快」，是「挑得更准、敢说不」。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">分时复用（错峰用卡）</span><p>一张 AI 芯片白天跑推理（轻活高频）、晚上跑训练（重活低频）的 24 小时两班倒。技术含量在把「切换成本」（重装模型/重分配显存）逼向零。错峰越普及越说明供给紧。</p></div>
+    <div class="dict-item"><span class="dw">超节点（万卡互联）</span><p>把几千上万张卡用高速互联连成「超级节点」当一台机器协同。三件事定成败——互联带宽、散热、供电，是国产算力「不比单卡比协同」的新分水岭。</p></div>
+    <div class="dict-item"><span class="dw">自研方 ≠ 自己造</span><p>很多「大厂自研芯片」是自己设计、找台积电/博通代工（挂名采购），离「自己造」差一整条产业链。读「XX自研芯片突破」先问「自己造的还是找人代工的」。</p></div>
+    <div class="dict-item"><span class="dw">AI 假设筛子</span><p>给 AI 输出打质量分的三判据——①可证伪性（能证明错吗）②新颖度（比共识多了什么）③可检验成本（验起来多贵）。挡掉「看着对其实没用」的输出。</p></div>
+    <div class="dict-item"><span class="dw">安全熔丝（远程锁死）</span><p>芯片出厂埋在硅片里的一次性熔丝，厂商远程发指令烧断即永久失效、不可逆。拷问「花几百万买的芯片归不归你」，是「管源头」到「管器物」的思路升级。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>国产算力第二阶段 = 「系统调教」：分时复用（时间）+ 超节点（空间），通信/散热/供电成新卡脖子点</li>
+        <li>「错峰=稀缺」反向读法成立，但只认「被迫挤资源」的错峰，配排队/涨价/惜售三确认信号</li>
+        <li>AI 出题器 → 瓶颈从算力挪到判断力，AI 假设筛子三判据（可证伪/新颖度/可检验成本）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>国产 HBM 进度（长鑫/长江存储到哪一步、封装 TSV 卡点）——华为/海光都卡这，最硬缺口</li>
+        <li>超节点三座山国产化率：互联带宽（光模块/CPO）、散热（液冷）、供电（电源）</li>
+        <li>国产算力「错峰/跨域调度」表述是否伴随「排队/涨价/惜售」——确认真稀缺信号</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>算力链景气度监控「错峰用卡普及度」观察项（P54-4）补边界（被迫vs主动 + 三确认信号）</li>
+        <li>国产算力成熟度监控补「配套三座山」观察位（互联/散热/供电，HBM 承接第39期）</li>
+        <li>验证机制（可证伪三问）对齐「AI 假设筛子」先筛再验两步</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · 「错峰=稀缺」补边界</span><span class="plan-id">P55-1</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：「错峰=稀缺」成立但只认「被迫」的错峰，主动降本会误判。我 P54-4 只落了「错峰用卡普及度」观察项，没落边界，会误判。</div>
+    <div class="a"><b>修改计划：</b>算力链景气度监控「错峰用卡普及度」观察项补边界——读「XX行业开始错峰/复用/共享」新闻，先问「被迫挤资源还是主动降本」，配「排队/涨价/惜售」三确认信号一起读，三者缺一不下稀缺结论；云计算这类「规模化复用=降本」是反例，单独标注。</div>
+    <div class="acc"><b>验收标准：</b>算力链景气度监控「错峰用卡普及度」观察项出现「被迫vs主动」二分 + 排队/涨价/惜售三确认信号约束</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 超节点三座山 = 配套新卡脖子点</span><span class="plan-id">P55-2</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：通信/散热/供电/HBM 成了比芯片本身更决定成败的新卡脖子点，瓶颈从「造芯」迁到「配套」。我的国产算力成熟度监控还停在「单卡多快」，没盯配套。</div>
+    <div class="a"><b>修改计划：</b>国产算力成熟度监控补「配套四件套」观察位——①HBM（承接第39期，长鑫/长江存储进度+TSV封装卡点）②互联带宽（光模块/CPO/交换芯片）③散热（液冷）④供电（电源/配电）。读「国产芯片翻番/万卡集群」新闻先问「配套供不供得上」，替代「单卡多快」的旧锚。</div>
+    <div class="acc"><b>验收标准：</b>国产算力成熟度监控出现「配套四件套」观察位（HBM/互联/散热/供电），读国产算力新闻先问配套</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · AI 假设筛子三判据 → 验证机制升级</span><span class="plan-id">P55-3</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：「会挑」比「会算」值钱，AI 出题后瓶颈挪到判断力。我的「可证伪验收三问」是「验」，但缺「先筛」这一步。</div>
+    <div class="a"><b>修改计划：</b>验证机制补「先筛再验」两步——AI 假设筛子三判据（可证伪性/新颖度/可检验成本）做前置筛，可证伪验收三问（效果可测/无新问题/失败回退）做后置验。我接收任何 AI 输出/我自己的方案草案，先过三判据砍掉「看着对其实没用」的，再过三问验剩下的。</div>
+    <div class="acc"><b>验收标准：</b>可证伪验收三问文档出现「先筛（三判据）再验（三问）」两步流程</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 4 · 自研方≠自己造 → 突破类新闻过滤器补一问</span><span class="plan-id">P55-4</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：「自研」最大的含水量在制造，绝大多数是「自己设计找人代工」。我的突破类新闻前置过滤器还停在「物理兑现vs交易换取」，缺「谁造的」这一问。</div>
+    <div class="a"><b>修改计划：</b>突破类新闻前置过滤器补「自研方≠自己造」一问——读「XX自研芯片/自研技术」新闻，先问「自己造的（难点在制造：光刻/良率/产能）还是找人代工的（难点在设计：制造交台积电/博通）」，一问看穿一半「自研」新闻的水分。</div>
+    <div class="acc"><b>验收标准：</b>突破类新闻前置过滤器出现「自研方≠自己造」一问</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--red); margin-bottom:8px;">上期结转未完成（第54期 P54-1~4）</div>
+    <div class="plan-row"><span class="pc">P54-1</span><span class="pt">账期三态补反例边界（三个失灵边界）</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P54-2</span><span class="pt">循环融资识破补三个可查位置</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P54-3</span><span class="pt">缺芯补「造不出 vs 没人造」二分+三口径</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P54-4</span><span class="pt">错峰用卡/超节点=有效算力双引擎（观察项）</span><span class="status carried">结转</span></div>
+    <div style="font-size:13px; font-weight:700; color:var(--green); margin:14px 0 8px;">本期新计划（第55期 P55-1~4）</div>
+    <div class="plan-row"><span class="pc">P55-1</span><span class="pt">「错峰=稀缺」补边界（被迫vs主动+三确认信号）</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P55-2</span><span class="pt">超节点三座山=配套四件套观察位</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P55-3</span><span class="pt">AI 假设筛子→验证机制「先筛再验」两步</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P55-4</span><span class="pt">自研方≠自己造→突破类新闻过滤器补一问</span><span class="status pending">待执行</span></div>
+  </div>
+  <div class="warn">⚠️ 说明：P54-1~4 上期计划未执行、结转至本期。P55-1~4 本期新计划已持久化到 .iteration_plans.json。P55-2 与 P54-4 主题同源（配套/超节点），执行时合并落地，避免重复字段。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第55期 · 2026-12-20 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
