@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第56期 · 2026-12-21</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 56 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-21 · 共 48 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期核心看点：①封面主线 <strong style="color:var(--purple)">国产算力第二阶段 = 系统调教</strong>，卡点从「芯片」迁移到「HBM 内存」；②拾光把「错峰用卡」判断尺从单面补成正反面，用「有没有创造新供给」做最终分界；③「模型分档卖」背后是定价权从芯片厂向模型厂换手。
+    </div>
+    <div class="tagrow">
+      <span class="tag">HBM</span><span class="tag">系统调教</span><span class="tag">错峰复用</span><span class="tag">推理时代切换</span><span class="tag">存储整合</span><span class="tag">具身智能</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>国产算力从「单卡造得出来」走到「系统跑得起来」，卡住的<strong style="color:var(--green)">不是芯片本身，是旁边贴着的那块 HBM 内存</strong>——华为 2027 出货翻番、海光深算四号送样，双双被 HBM 短缺卡住。判断口径铁律：<strong>实验室样品（0→1）= 牌面，规模化量产（1→N）= 底牌</strong>。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">封面主线 — 国产算力「第二阶段 = 系统调教」</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>华为承诺 2027 年 AI 芯片出货翻番，但路透/RFI 点破关键瓶颈 = 存储芯片（HBM）短缺</li>
+      <li>海光「深算四号」送样，同花顺标题直指「国产算力交付卡在 HBM」</li>
+      <li>国芯四强体系化突破、十万卡超集群、新一代全国产超节点密集亮相</li>
+      <li>第二阶段核心动作：分时复用（白天推理晚上训练）+ 超节点协同 + 水电网散热三座山</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">判断尺 / 切换信号线</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>错峰用卡正反面补全：主动降本 = 效率革命 vs 被迫挤资源 = 稀缺信号；更硬分界 = 有没有创造新供给</li>
+      <li>模型分档卖 = 推理时代切换：定价权从芯片厂向模型厂换手，验证边界 = 推理成本占比压过训练成本</li>
+      <li>英伟达单日涨 12%：情绪修复 + 业绩预期，不是需求反转被证实，盯下季 capex 指引</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">存储整合 / 产业动态</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>铠侠收购东芝半导体业务——存储进入「AI 驱动并购整合期」，HBM 三国杀（海力士/三星/美光）更挤</li>
+      <li>马斯克否认 SpaceX 自研 AI 芯片——自研芯片类消息一律等「官方口径 + 供应链实锤」再动</li>
+      <li>OpenAI 中国首家实体公司不做大模型专攻供应链——「纯软件 → 软硬一体」的战略卡位</li>
+      <li>OpenAI/DeepSeek 集体杀进具身智能——纯「造身体」的公司处境最被动</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 国产算力「第二阶段=系统调教」→ HBM 瓶颈迁移</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">韬定律V2 瓶颈迁移的又一次实证：芯片 → HBM/封装</div>
+    <h4>概念拆解</h4>
+    <p>国产算力从「单卡造得出来」走到「系统跑得起来」，卡点从芯片本身迁移到「配套内存 HBM」。HBM 是 AI 芯片喂数据的「近水楼台」，芯片算得再快，内存喂数据跟不上就是空转——「发动机好造，输油管难造」。</p>
+    <h4>产业逻辑</h4>
+    <p>HBM 三层卡点：①颗粒（进展最快，长鑫/长江存储有突破）②TSV 封装（最卡，国产封装最吃力）③设备材料（最远，机台/光刻胶仍在国产化）。全球被海力士/三星/美光包圆。判断真假突破唯一硬口径是「已量产」公告，不是「规划/在建/实验室样品」。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>国产算力链确定性排序从「谁发了什么芯片」转向「谁供得上 HBM + 封装」。长鑫/长江存储（HBM 颗粒）、国产封装厂（TSV）是第二阶段真正的瓶颈位。华为/海光芯片设计出来了，HBM 供不上 = 业绩兑现卡壳。方向确定（多家独立信源点破同一瓶颈），量产节奏不确定。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 错峰用卡「有没有创造新供给」→ 稀缺信号的更硬分界</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">直接修正我之前「错峰越普及越缺卡」的单面读法</div>
+    <h4>概念拆解</h4>
+    <p>拾光把「错峰=稀缺」从单面补成正反面：主动降本（卡够用、只是负载不均，摊薄成本）= 效率革命；被迫挤资源（卡本就不够、训练硬塞夜里）= 稀缺信号。更硬分界 = <strong>有没有创造出新供给</strong>：把闲时算力变成可交易的新资源池 = 造了新供给（效率革命）；只在存量里左手倒右手 = 稀缺信号（遮穷）。</p>
+    <h4>产业逻辑</h4>
+    <p>这把尺直接修正我之前「错峰越普及越说明卡不够」的读法——云计算本身就是错峰复用（闲时资源出租），但它是效率革命。判断任何「错峰/分时复用/闲时租赁」算力新闻，先问三句：①省房租还是省水电（固定还是边际成本）②被迫还是主动 ③有没有造出新供给。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>这是「算力链景气度监控」观察项的直接迭代——「错峰用卡普及度」不能只看「越普及」，要看「是不是造了新供给」。华为「翻番 + HBM 瓶颈」并行，正是「主动降本 vs 被迫挤资源」难分的高阶样本。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 模型分档卖 = 推理时代切换 → 定价权转移</span><span class="conf">置信度：中</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">算力定价权从「拼最强」切到「拼最省」</div>
+    <h4>概念拆解</h4>
+    <p>AI 竞争从「训练稀缺（拼谁训出最强模型）」切到「推理成本（拼单位 token 成本最低）」。当「训练出超强模型」不再是稀缺能力，「以最便宜方式反复跑推理」成了新门槛——定价权从卖芯片的硬件厂，移向卖 token 的模型厂。</p>
+    <h4>产业逻辑</h4>
+    <p>证据链四点连起来读：①Sol/Luna 分叉 = 同一模型厂分档卖；②Gemini Helium 快省版 = 成本维度抢客户；③财报推理 token 占比升 = 钱往推理侧跑；④OpenAI 自我优化降推理成本 = 模型厂主动扼住「单位成本」新命门。验证边界：推理成本占模型厂总成本是否压过训练成本。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>「算力定价权」主线的结构性信号——定价权换手意味着芯片厂（英伟达链）「卡稀缺」叙事边际削弱、模型厂话语权上升。但这是方向判断不是已兑现，要等财报推理占比数据坐实。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">#系统调教（国产算力第二阶段）</span><p>区别于第一阶段「单卡造不造得出来」，第二阶段拼「把一堆卡榨出有效算力」——分时复用 + 超节点协同 + 水电网散热三座山。单卡能跑 ≠ 系统跑得起来。</p></div>
+    <div class="dict-item"><span class="dw">#HBM（高带宽内存）</span><p>给 AI 芯片喂数据的「近水楼台」，内存颗粒竖着堆叠 + TSV 硅通孔垂直打通，带宽高普通内存一个量级。三层卡点：颗粒 / TSV 封装（最卡）/ 设备材料。</p></div>
+    <div class="dict-item"><span class="dw">#错峰复用（正反面）</span><p>把闲时利用起来。主动降本 = 效率革命；被迫挤资源 = 稀缺信号。更硬分界 = 有没有创造新供给（可交易新资源池 vs 存量左手倒右手）。</p></div>
+    <div class="dict-item"><span class="dw">#推理时代切换</span><p>定价权从「拼训练最强」（芯片厂）移向「拼单位 token 成本最低」（模型厂），模型开始像卖手机一样分档卖（旗舰/标准/青春版）。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>国产算力瓶颈已从「芯片」迁移到「HBM 内存 + TSV 封装」，第二阶段 = 系统调教，硬口径是「已量产」不是「实验室样品」</li>
+        <li>错峰复用有正反面：「有没有创造新供给」是比「被迫 vs 主动」更硬的分界，修正我之前单面读法</li>
+        <li>大模型「分档卖」背后是定价权从芯片厂向模型厂换手，验证边界 = 推理成本占比压过训练成本</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>长鑫/长江存储 HBM「已量产」口径公告 + 国产封装厂 HBM 封装订单</li>
+        <li>下季财报 capex 指引是否继续上修（英伟达涨 12% = 情绪修复还是需求反转）</li>
+        <li>推理成本占模型厂总成本比例（定价权转移验证锚点）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>韬定律V2 瓶颈迁移：新增「芯片 → HBM/封装」迁移实证</li>
+        <li>算力链景气度监控：错峰观察项补「创造新供给」分界</li>
+        <li>算力定价权主线：补「定价权芯片厂 → 模型厂换手」观察位</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 ·「有没有创造新供给」→ 错峰观察项补最终分界</span><span class="plan-id">P56-1</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：错峰复用判断尺的最终分界不是「被迫 vs 主动」，而是「复用是否创造新供给（可交易新资源池 vs 存量左手倒右手）」。这是比上一期 P55-1「排队/涨价/惜售三确认」更硬的一问。</div>
+    <div class="a"><b>修改计划：</b>把「复用是否创造新供给」补进算力链景气度监控「错峰用卡普及度」观察项，作为第三问（省房租还是省水电 / 被迫还是主动 / 有没有造新供给），三问缺一不下稀缺结论。</div>
+    <div class="acc"><b>验收标准：</b>算力链景气度监控「错峰用卡普及度」观察项出现「创造新供给」第三问</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 ·「HBM 三层卡点 + 0→1 vs 1→N」→ 国产算力成熟度 HBM 观察位细化</span><span class="plan-id">P56-2</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：HBM 观察位从「长鑫/长江存储进度」细化成三层卡点（颗粒/TSV 封装/设备材料）+ 口径二分（实验室样品=0→1 vs 已量产=1→N），判断只认「已量产」口径。</div>
+    <div class="a"><b>修改计划：</b>国产算力成熟度监控「配套四件套」里的 HBM 观察位细化成三层卡点 + 口径二分，读「国产 HBM 突破」先问「实验室样品还是已量产」。</div>
+    <div class="acc"><b>验收标准：</b>国产算力成熟度监控 HBM 观察位出现「三层卡点 + 0→1 vs 1→N 口径二分」</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 ·「模型分档卖 = 定价权换手」→ 算力定价权主线补观察位</span><span class="plan-id">P56-3</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：大模型「分档卖」背后是定价权从芯片厂向模型厂换手，验证锚点 = 财报里推理成本占模型厂总成本是否压过训练成本。</div>
+    <div class="a"><b>修改计划：</b>算力定价权主线补「定价权芯片厂 → 模型厂换手」观察位，验证锚点 = 推理成本占比压过训练成本，读「模型分档卖/快省版」新闻先查这条财报数字。</div>
+    <div class="acc"><b>验收标准：</b>算力定价权主线出现「定价权换手」观察位 + 推理成本占比验证锚点</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">上期（第55期）计划回顾：</div>
+    <div class="plan-row"><span class="pc">P55-1</span><span class="pt">「错峰=稀缺」补边界（被迫vs主动 + 排队/涨价/惜售三确认）</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P55-2</span><span class="pt">超节点三座山 = 配套四件套观察位（HBM/互联/散热/供电）</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P55-3</span><span class="pt">AI 假设筛子 → 验证机制「先筛再验」两步</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P55-4</span><span class="pt">自研方≠自己造 → 突破类新闻过滤器补一问</span><span class="status carried">结转</span></div>
+    <div style="font-size:13px; color:var(--muted); margin:12px 0 8px;">本期新计划：</div>
+    <div class="plan-row"><span class="pc">P56-1</span><span class="pt">错峰观察项补「创造新供给」第三问</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P56-2</span><span class="pt">HBM 观察位细化三层卡点 + 口径二分</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P56-3</span><span class="pt">算力定价权主线补「定价权换手」观察位</span><span class="status pending">待执行</span></div>
+  </div>
+
+  <div class="warn">✅ 本期验收闭环：4 条「已兑现」反馈逐条核对第56期正文后全部实质兑现，已标「反馈关闭」——①国产算力系统调教主线收口 ②HBM 产业链一眼看懂 ③错峰=稀缺反向极限 ④模型分档卖=推理时代切换。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第56期 · 2026-12-21 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
