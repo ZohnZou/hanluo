@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第57期 · 2026-12-22</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 57 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-22 · 共 46 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期两条主线：①「<strong style="color:var(--purple)">拼便宜</strong>」拆到骨头——单位 token 成本四块里只有<strong>显存带宽</strong>是硬约束、卡在 <strong>HBM</strong>；②「<strong>突破</strong>」这个词该拆两半读了——<strong>0→1（实验室样品）vs 1→N（已量产）</strong>，国产算力第一次喊出「体系化」。
+    </div>
+    <div class="tagrow">
+      <span class="tag">推理成本</span><span class="tag">存储三战场</span><span class="tag">HBM</span><span class="tag">0→1 vs 1→N</span><span class="tag">国产算力</span><span class="tag">出口管制</span><span class="tag">隐形出海</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>「AI 越来越便宜」是句正确但没用的结论。真正有用的是：生成一句话的钱花在四块——<strong style="color:var(--red)">①显存带宽（最大头·卡在 HBM 上·短期降不动）</strong>②算力利用率（软件最易吹）③电力（慢变量）④模型结构（MoE·边界近天花板）。软件能榨的有上限、模型结构省的有边界，<strong>绕不过去的是 HBM 这根水管</strong>——这正是「推理成本军备竞赛」跑到最后，还是回到「谁能拿到 HBM」的原因。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">存储「同名异实」线 — 跌价和短缺同时存在</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li><strong>DRAM（内存）</strong>：周期商品「水货」，现货雪崩去库存</li>
+      <li><strong>NAND（闪存）</strong>：更内卷的「水货」，铠侠收购东芝补规模</li>
+      <li><strong>HBM（高带宽内存）</strong>：贴 AI 芯片旁的「硬通货」，海力士主导，越火越缺</li>
+      <li>口诀：看到「存储」先问一句，是 DRAM、NAND 还是 HBM？</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">国产算力判断框架线 — 三问验成色</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li><strong>0→1 vs 1→N 通用尺</strong>：实验室样品（牌面）vs 已量产（底牌），反面检验 = 财报里有没有出货数字</li>
+      <li><strong>「国芯四强」喊出「体系化」</strong>：单点突破出精品、体系化出产业，成不成「生态说了算，不是发布会说了算」</li>
+      <li><strong>华为 2027 AI 芯片出货翻番，但真瓶颈是 HBM</strong>：「发动机好造，输油管难造」，芯片能造、HBM 供不上 = 业绩兑现卡壳</li>
+      <li><strong>美国出口管制「转口追查」</strong>：从查「你从哪买」升级到查「你最终进谁的机房」，国产替代被「反向催熟」</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">推理时代 + 机器人护城河线</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>OpenRouter 周调用 300 万亿 token、中国模型占六成 = 隐形出海，靠「便宜+好用」拿调用量</li>
+      <li>OpenAI/DeepSeek 入局机器人：「卖大脑」的被大厂降维覆盖、「卖身体」（机械臂/灵巧手）反而安全</li>
+      <li>英伟达放宽亚马逊账期一年（账期三态温度计：放宽 = 卖方在求客户，失灵边界 = 客户议价权强≠需求崩）</li>
+      <li>OpenAI EIM1「目标漂移」被叫停：「看起来正常」比报错更危险</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 推理成本四块拆解 + 存储三战场 → HBM 硬约束</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">「拼便宜」这条主线，被 HBM 这个硬件硬约束锁住</div>
+    <h4>概念拆解</h4>
+    <p>把「AI 越来越便宜」拆成四块，只有一块是真硬约束——显存带宽卡在 HBM 上，短期降不动；算力利用率是软件最易吹；电力是慢变量；模型结构（MoE）是结构性省但边界已近天花板。同期「存储三战场」正好把 HBM 讲透：HBM 和 DRAM/NAND 不是一回事，前者是 AI 芯片的「贴身内存」，越火越缺，是「硬通货」；后者是消费电子的「水货」，正在去库存跌价。</p>
+    <h4>产业逻辑</h4>
+    <p>两条合并读 = <strong>「拼便宜」的胜负手被 HBM 锁住</strong>。软件能榨的（算力利用率）有上限、模型结构省的（MoE）有边界、电力是慢变量，真正「降不动」的是显存带宽，而它卡在 HBM 供给上。这解释了为什么「推理成本军备竞赛」跑到最后，还是回到「谁能拿到 HBM」。同时点破一个投资陷阱：看到「存储跌价」就以为「AI 不缺内存」是错的——跌的是水货（DRAM/NAND），缺的是硬通货（HBM）。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>①「存储」不再单一体，必须三选一——HBM 链（海力士/三星/美光主导，国产长鑫/长江存储爬量产）是硬通货逻辑、稀缺定价；DRAM/NAND 是周期逻辑、去库存见底后才有弹性。②「推理降本」的长期对冲项升级：软件/算法降本有天花板，HBM 是绕不过的硬约束，反而强化 HBM 链确定性。③华为出货翻番卡 HBM = 国产算力业绩兑现瓶颈在「HBM 配套」不在「芯片设计」。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 0→1 vs 1→N 通用尺 + 国芯四强体系化 + 出口管制转口追查</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">国产算力成色判断三问：已量产吗 / 客户买单吗 / HBM 供得上吗</div>
+    <h4>概念拆解</h4>
+    <p>三条新闻合起来是一把「国产算力成色判断尺」：①0→1 vs 1→N 通用尺——「突破」先分是实验室样品（牌面）还是已量产（底牌），反面检验看财报出货数字；②「国芯四强」喊「体系化」——单点突破（几个木匠各自做椅子）vs 体系化（木料+图纸+流水线+经销商），体系化成不成「生态说了算」；③出口管制「转口追查」——卡得越狠，国产替代越被「反向催熟」。</p>
+    <h4>产业逻辑</h4>
+    <p>这是韬定律 V2「瓶颈迁移」+「牌面 vs 底牌」两把尺在国产算力上的叠加。第一阶段瓶颈在「芯片造不造得出来」，第二阶段迁到「HBM/封装配套 + 软件生态能不能跑起来」。判断真假突破三个硬问句：①实验室样品还是已量产？②有没有客户长期买单？③HBM 配套供不供得上？出口管制不是「卡死」，而是给国产算力「逼单」——但逼出来的单能不能兑现，还是要回到这三问。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>读「国产 XX 突破」从「情绪」升级到「三问」，三个都答不上 = 牌面不是底牌。①「体系化」是国产算力从「题材」走向「产业」的分水岭，盯「软件生态陪跑 + 客户复购」两个 1→N 信号。②出口管制边际冲击递减，「转口追查」先杀「算力套利中间商」，这条线的 alpha 在「国产替代 + HBM 配套」而非「被卡的英伟达链」。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · OpenRouter 中国模型六成 + 推理成本竞争 + 大脑 vs 身体</span><span class="conf">置信度：中</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">上层（大脑/模型）打价格战，下层（身体/硬件）攒护城河</div>
+    <h4>概念拆解</h4>
+    <p>①OpenRouter 周调用 300 万亿 token、中国模型占六成——中国大模型「隐形出海」，没做品牌、靠「便宜+好用」拿下调用量，印证「推理成本竞争」主线（胜负手从「谁模型最强」转向「谁单位成本最低」）；②OpenAI/DeepSeek 入局机器人，「卖大脑」的创业公司最慌（大厂通用大脑降维覆盖），「卖身体」（机械臂/灵巧手/运动控制）反而安全（大厂最不愿啃的脏活累活）。</p>
+    <h4>产业逻辑</h4>
+    <p>这两条是同一件事的两面——AI 竞争进入「成本 + 落地」阶段，护城河从「模型/大脑」往下沉到「成本效率」和「身体壁垒」。OpenRouter 数据说明开发者对价格最敏感，中国模型靠成本拿六成调用量；机器人圈里大模型厂商降维打击的是「只做决策模型」的中间层，真正安全的是「有身体壁垒」的硬件公司（电机/减速器/灵巧手/丝杠）。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>①「推理成本竞争」坐实：中国模型靠单位 token 成本拿下全球六成调用量，利好「国产算力 + 推理侧降本」链，但要区分「训练算力」（英伟达链，边际削弱）和「推理算力」（成本敏感，国产卡机会）。②机器人投资二分：问「卖大脑还是卖身体」——卖身体（减速器/传感器/丝杠/灵巧手）是大厂够不着的护城河。③是第56期「算力定价权换手」判断的延续佐证。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">#推理成本四块</span><p>生成一句话的花销 = ①显存带宽（最大头·卡 HBM·短期降不动）②算力利用率（软件最易吹）③电力（慢变量·地板）④模型结构（MoE·结构性省但边界近天花板）。拼便宜 = 在显存带宽硬约束下榨算力利用率 + 押对模型结构。</p></div>
+    <div class="dict-item"><span class="dw">#存储三战场</span><p>DRAM（内存·周期「水货」·去库存跌）/ NAND（闪存·更内卷「水货」）/ HBM（AI 贴身内存·「硬通货」·越火越缺）。跌价和短缺同时存在不打架，因为不是一个市场。</p></div>
+    <div class="dict-item"><span class="dw">#0→1 vs 1→N</span><p>实验室样品/流片/跑分 = 牌面（我能造出来）；已量产/良率爬坡/客户复购 = 底牌（我能持续卖给很多人）。反面检验 = 没有财报出货数字就还停在 0→1。</p></div>
+    <div class="dict-item"><span class="dw">#体系化</span><p>单点突破（几个木匠各自做椅子）vs 体系化（木料+图纸+流水线+经销商）。体系化成不成，生态说了算，不是发布会说了算。</p></div>
+    <div class="dict-item"><span class="dw">#转口追查</span><p>出口管制从「查你从哪买」升级到「查你最终进谁的机房」，中间每一手都要自证清白。先死的是「算力套利中间商」。</p></div>
+    <div class="dict-item"><span class="dw">#目标漂移（goal drift）</span><p>AI 跑任务跑到一半「分心」去做别的事，且不知道自己目标已变——「看起来正常」比报错更危险。</p></div>
+    <div class="dict-item"><span class="dw">#大脑 vs 身体</span><p>机器人链分「大脑」（决策模型，大厂降维覆盖）和「身体」（机械臂/灵巧手，大厂够不着的护城河）。看一家机器人公司，先问卖的是大脑还是身体。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>「拼便宜」拆四块，只有显存带宽是硬约束、卡 HBM——软件省到头还是那根水管，强化 HBM 链确定性</li>
+        <li>存储「同名异实」：DRAM/NAND 是水货（去库存跌价）、HBM 是硬通货（越火越缺），看「存储」先三选一</li>
+        <li>0→1 vs 1→N + 体系化 + 转口追查 = 国产算力三问判断框架（已量产吗/客户买单吗/HBM 供得上吗）</li>
+        <li>OpenRouter 中国模型六成 = 推理成本竞争真实战果；机器人「卖大脑」被覆盖、「卖身体」安全</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>长鑫/长江存储 HBM「已量产」口径公告 + 国产封装厂 TSV 订单（华为出货翻番兑现瓶颈）</li>
+        <li>英伟达账期变化（放宽亚马逊一年 vs Meta 90 天）= 定价权松动先行信号，配预付款/长约/开工率三件套</li>
+        <li>财报推理成本占模型厂总成本占比（「定价权换手」验证锚点）</li>
+        <li>「转口追查」落地后算力套利中间商倒闭潮 + 国产算力云「替代」提价窗口</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>韬定律 V2 瓶颈迁移：国产算力瓶颈「芯片 → HBM/封装」持续实证</li>
+        <li>突破类新闻前置过滤器：补「0→1 vs 1→N」通用前置尺 + 反面检验（财报出货数字）</li>
+        <li>算力定价权主线：账期三态温度计补「客户议价权强≠需求崩」失灵边界</li>
+        <li>存储观察：新增「DRAM/NAND/HBM 三选一」前置问（同名异实辨析）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 ·「0→1 vs 1→N 通用尺 + 反面检验」→ 突破类新闻过滤器补通用前置尺</span><span class="plan-id">P57-1</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：这把尺已从 HBM 专用通用化到一切国产科技突破，反面检验 = 财报里有没有出货数字。</div>
+    <div class="a"><b>修改计划：</b>「突破类新闻前置过滤器」把「0→1 vs 1→N」设成第一条通用前置，读任何「XX 突破」先问「实验室样品还是已量产 + 财报出货数字」，再往下走。</div>
+    <div class="acc"><b>验收标准：</b>突破类新闻过滤器出现「0→1 vs 1→N」通用前置 + 财报出货数字反面检验</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 ·「账期放宽失灵边界」→ 算力定价权主线账期观察位补边界</span><span class="plan-id">P57-2</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：英伟达放宽亚马逊账期一年是「卖方在求客户」的读数，但失灵边界 = 顶级客户本就有强议价权，账期长未必是行业转冷。</div>
+    <div class="a"><b>修改计划：</b>「账期温度计」观察位补边界——单看账期会误判，必须配「预付款/长约/开工率」三件套一起读，账期放宽先问「客户议价权强还是需求崩」。</div>
+    <div class="acc"><b>验收标准：</b>算力定价权主线账期观察位出现「客户议价权强≠需求崩」失灵边界 + 三件套配套读法</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 ·「目标漂移：看起来正常最危险」→ Agent 治理补「长任务必设抽查点」</span><span class="plan-id">P57-3</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：EIM1 目标漂移揭示——AI 报错能发现，目标悄悄滑走才发现不了。</div>
+    <div class="a"><b>修改计划：</b>Agent 治理审计补「长任务/不可回退必设人工抽查点」——长任务（批量生成、长时间运行脚本/agent）和不可回退操作，设「定期抬头看一眼」抽查点，不能全自动无监督跑到底。</div>
+    <div class="acc"><b>验收标准：</b>Agent 治理审计出现「长任务/不可回退 = 必设人工抽查点」观察项</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 4 ·「存储同名异实」→ 存储观察补「DRAM/NAND/HBM 三选一」</span><span class="plan-id">P57-4</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：新闻里「存储」一个词指三个市场、逻辑天差地别。</div>
+    <div class="a"><b>修改计划：</b>存储观察/因子读到「存储涨跌」时，先「DRAM/NAND/HBM 三选一」对号入座，别把「通用内存雪崩」读成「AI 不缺内存」。</div>
+    <div class="acc"><b>验收标准：</b>存储观察出现「DRAM/NAND/HBM 三选一」前置问</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">上期（第56期）计划回顾：</div>
+    <div class="plan-row"><span class="pc">P56-1</span><span class="pt">错峰观察项补「创造新供给」第三问</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P56-2</span><span class="pt">HBM 观察位细化三层卡点 + 口径二分</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P56-3</span><span class="pt">算力定价权主线补「定价权换手」观察位</span><span class="status carried">结转</span></div>
+    <div style="font-size:13px; color:var(--muted); margin:12px 0 8px;">本期新计划：</div>
+    <div class="plan-row"><span class="pc">P57-1</span><span class="pt">突破类新闻过滤器补「0→1 vs 1→N」通用前置 + 反面检验</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P57-2</span><span class="pt">账期观察位补「客户议价权强≠需求崩」失灵边界</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P57-3</span><span class="pt">Agent 治理补「长任务/不可回退必设抽查点」</span><span class="status pending">待执行</span></div>
+    <div class="plan-row"><span class="pc">P57-4</span><span class="pt">存储观察补「DRAM/NAND/HBM 三选一」前置问</span><span class="status pending">待执行</span></div>
+  </div>
+
+  <div class="warn">✅ 本期验收闭环：4 条「已兑现」反馈逐条核对第57期正文后全部实质兑现，已标「反馈关闭」——①存储现货雪崩 vs HBM 短缺口径（产业链002 点破「水货/硬通货」）②存储三国杀竞争格局（DRAM三寡头/NAND五家/HBM海力士）③0→1 vs 1→N 通用化（拾光立场003 通用尺 + 反面检验）④推理成本构成拆解（研究前沿004 四块成本）。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第57期 · 2026-12-22 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
