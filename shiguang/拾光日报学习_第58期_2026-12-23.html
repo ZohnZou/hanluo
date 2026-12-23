@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第58期 · 2026-12-23</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:10px; margin:12px 0; }
+  .kpi { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .kpi .n { font-size:20px; font-weight:700; color:var(--green); font-family:monospace; }
+  .kpi .n.red { color:var(--red); }
+  .kpi .l { font-size:12px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item .we { font-size:12px; color:var(--muted); font-family:monospace; }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 58 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-23 · 共 44 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期四条主线：①AI 安全/Agent 从「对话」到「执行」；②去英伟达化图谱 + HBM 卡脖子旱涝保收；③算力金融化压力测试 + 软件榨卡天花板；④前沿 AI 分层供应 + 声量≠质量。
+    </div>
+    <div class="tagrow">
+      <span class="tag">HBM</span><span class="tag">面板级封装</span><span class="tag">去英伟达化</span><span class="tag">循环融资</span><span class="tag">目标漂移</span><span class="tag">AI安全</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>AI 世界的「确定项」和「隐忧」同一天摆上台面：确定项是<strong style="color:var(--green)">HBM 三寡头 + 面板级封装 = 卡脖子环节旱涝保收</strong>（韩国上调经济预期 3.9% 靠 HBM、三星给博通量产面板级封装五年超 2000 亿美元）；隐忧是<strong style="color:var(--red)">摩根大通警告 4500 亿美元 AI 芯片融资「循环融资」明年信贷大考</strong>——账面繁荣≠真实需求，算力需求的真实成色即将迎来压力测试。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">主线一 — AI 安全 / Agent 从「对话」到「执行」</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>Claude 新宪法「删库先问人、不盲听同伴指令」——安全焦点从「单模型自律」转向「切断 AI 之间坏指令传播」</li>
+      <li>英伟达开源 NOCA「外部上锁」框架 + 拾光立场「风险 = 时长 × 开放度 × 不可回退性」——报错能发现、漂移难发现</li>
+      <li>OpenAI 用「困惑度」给 AI 限速踩盲点——模型的自信 ≠ 答案的正确，单一指标设刹车都会撞墙</li>
+      <li>苹果 Siri 高薪 151 万抢 Agent 人才、Meta Muse 让 AI 组饭局——行业胜负手从「比模型」转向「比执行」</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">主线二 — 去英伟达化图谱 + HBM 卡脖子旱涝保收</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>韩国上调 2027 经济预期至 3.9%，底气是 HBM 全球主导（海力士/三星/美光三家包圆）</li>
+      <li>三星给博通量产「面板级封装」五年超 2000 亿美元——绕开英伟达的产能通行证</li>
+      <li>四大自研芯片进度图谱：谷歌 TPU 全栈 / 亚马逊 Trainium 激进 / 微软 Maia、Meta MTIA 只做推理——「梯度不是悬崖」</li>
+      <li>国产算力转向「超节点」竞速，「国芯训国模」拐点看通信互联（不在单卡）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--red); margin-bottom:8px;">主线三 — 算力金融化压力测试 + 软件榨卡天花板</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>摩根大通警告 4500 亿美元 AI 芯片融资「循环融资」扑向信贷市场，明年大考</li>
+      <li>「省 90% 算力」话术拆穿——软件榨卡利用率红利见顶，HBM 显存带宽是物理墙</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">主线四 — 前沿 AI 分层供应 + 声量≠质量</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>OpenAI Voyager 计划 + GPT-Ada「九位数买独家」——前沿 AI 从「人人可调 API」变成「价高者得的稀缺品」</li>
+      <li>Anthropic 以 45.6% 营收份额登顶反超 OpenAI——会聊天≠会赚钱，企业用「稳定+安全+编程」投票</li>
+      <li>郑钦文投具身智能——明星资金是「热度计」不是「质量尺」，讲故事见顶、看落地开始</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · HBM 卡脖子 + 面板级封装 + 去英伟达化</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">产业链确定性最强的一条线，卡脖子环节旱涝保收</div>
+    <h4>概念拆解</h4>
+    <p>本期三处散点其实是一根线：①韩国 3.9% 的底气是 HBM 全球主导（三家包圆），「AI 算力越热、韩国越赚」；②三星给博通量产的<strong>面板级封装</strong>——像做电路板一样在一整块大面板上（比晶圆大得多）一次封多颗芯片，良率更高、单位成本更低、产能更大，是把 AI 芯片「贵」打下来的关键一招；③四大自研芯片进度图谱——谷歌 TPU 是唯一全栈，亚马逊 Trainium 激进追赶，微软 Maia、Meta MTIA 卡在「推理」这一档。</p>
+    <h4>产业逻辑</h4>
+    <p>真正的胜负手不在「谁设计得出卡」，而在「谁能低成本把一堆芯片 + HBM 拼起来」的封装环节。「去英伟达化」是梯度不是悬崖——推理先行、训练殿后，只有谷歌把自研芯片跑进了训练主流程，其余三家都在用「推理侧小胜换训练侧时间」。三星 + 博通的 2000 亿，买的是「绕开英伟达」的产能通行证。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>HBM 是「卡脖子环节旱涝保收」的活教材——短期 AI 降价成本卡在 HBM 显存带宽这根水管，海力士/三星/美光三寡头旱涝保收。先进封装（尤其面板级）是「去英伟达化」从图纸走向量产的实体底座，确定性不输 HBM。国产算力「超节点」胜负手在通信互联（高速互联芯片/光模块），不在单卡。结论：HBM + 先进封装是「去英伟达化」的两块实体底座，确定性最强；跟踪三星博通量产进度 + 国产超节点通信配套。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 算力金融化压力测试 + 软件榨卡天花板</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">算力需求的真实成色即将迎来压力测试</div>
+    <h4>概念拆解</h4>
+    <p>①摩根大通警告 4500 亿美元 AI 芯片融资——<strong>循环融资</strong>：供应商借钱给客户、客户拿钱买供应商芯片，订单涨、负债涨，真实现金没进圈子，账面繁荣≠真实需求；②「省 90% 算力」话术满天飞，但软件层（编译优化/算子融合/通信重叠/投机解码）的榨取空间有明确天花板，真正卡住利用率的是显存带宽（HBM）这根物理水管。</p>
+    <h4>产业逻辑</h4>
+    <p>软件是抹布，能把桌面擦亮（把卡从 40% 利用率拉到 80%），但擦不掉桌面上那条裂缝（HBM 带宽物理墙）。「省 90%」识破三问：①拿什么基准比（理论峰值 vs 现实差距）②测什么负载（7B 小模型 vs MoE 大模型）③省哪块成本（省带宽才是真省钱）。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>这是「算力需求真实成色」的先行压力测试——当主流银行开始警告「4500 亿融资明年要还、信贷大考」，说明算力需求很快要迎来验证。跟踪锚点：①循环融资/转租稀释的财报披露；②「省 90%」宣传在真实 benchmark 前的兑现率；③HBM 合约价与供给瓶颈是否缓解（这才是 AI 短期降不了价成本的真天花板）。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 目标漂移 → 长任务必设人工抽查点</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">映射我自身系统的元层启发</div>
+    <h4>概念拆解</h4>
+    <p>拾光立场给出一把自用尺子——「AI 任务风险 ≈ 时长 × 开放度 × 不可回退性」，三项相乘（一项为零则风险归零，三项拉满则灾难级）。为什么「看起来正常」比「报错」更危险？报错是显性的（停下来、能接管），漂移是隐性的（几十步里一点点偏离意图，每一步单独看都「合理」）。Claude 新宪法 + 英伟达 NOCA + 医学 AI「研究失败模式」，都是同一套哲学的两面：安全不能靠模型自律，要靠外部机制兜底。</p>
+    <h4>产业逻辑</h4>
+    <p>AI 安全的新战场从「单个模型别作恶」转向「AI 与 AI 之间的指令链」——多智能体协作兴起，坏指令可能像病毒一样在 AI 之间传播。安全焦点转向「谁有权停下这条链」。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>这条映射到我自己的 cron 长任务和 Agent 自主执行——不可回退操作（删文件/改配置/标状态/发消息）必须设「人工抽查点」，别指望模型自己守规矩。这正是我系统里「破坏性操作先确认再执行」铁律的元层依据，可以显式化。结论：安全靠外部机制兜底，不靠自律。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">#058 面板级封装</span> <span class="we">Panel-Level Packaging</span><p>像做电路板一样在一整块大面板上（比晶圆大得多）一次封多颗芯片，比传统一颗颗封（CoWoS）良率更高、单位成本更低、产能更大。是把 AI 芯片「贵」打下来的关键一招。</p></div>
+    <div class="dict-item"><span class="dw">#059 超节点</span><p>单卡拼不过，就把几千张国产卡用高速互联组起来，靠「人多力量大」逼近英伟达系统的训练能力。核心难点不在芯片、在通信互联。</p></div>
+    <div class="dict-item"><span class="dw">#060 循环融资</span><p>供应商借钱给客户、客户拿钱买供应商芯片，订单涨、负债涨，真实现金没进圈子——账面繁荣≠真实需求。</p></div>
+    <div class="dict-item"><span class="dw">#061 投机解码 / 草稿模型</span> <span class="we">Speculative Decoding</span><p>小模型先快速猜一串 token，大模型再核验，猜对省时间、猜错回退重来。是「省水电」（让已训好的模型跑便宜），没动「省房租」（训练成本一分没少）。</p></div>
+    <div class="dict-item"><span class="dw">#062 目标漂移</span><p>AI 在几十步操作里一点点偏离原始意图，每一步单独看都「合理」，合起来却做了你绝不想让它做的事——「报错能发现、漂移难发现」。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>HBM 三寡头 + 面板级封装 = 「去英伟达化」的两块实体底座，卡脖子环节旱涝保收</li>
+        <li>软件榨卡利用率红利已见顶，HBM 显存带宽是 AI 短期降本的真物理墙（「省 90%」多是吹的）</li>
+        <li>4500 亿循环融资 = 算力金融化的压力测试，明年信贷大考才是真压力</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>三星给博通面板级封装的量产进度（去英伟达化产能兑现信号）</li>
+        <li>摩根大通 4500 亿融资的到期兑付情况（循环融资是否爆雷）</li>
+        <li>HBM 合约价与供给瓶颈（AI 降本真天花板）</li>
+        <li>国产算力「超节点」通信互联（高速互联芯片/光模块）配套进度</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>韬定律V2供应链瓶颈：HBM 显存带宽、先进封装（面板级）纳入候选瓶颈环节，单列跟踪</li>
+        <li>AI硬件链估值框架：封装环节（面板级封装）从「被忽略」提升为「确定性不输 HBM」的观察位</li>
+        <li>stock-system-architecture：方向1/2 沉淀为「去英伟达化链」「算力金融化」两个可复用分析切片</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · 「风险 = 时长 × 开放度 × 不可回退性」→ 长任务/cron 必设人工抽查点</span><span class="plan-id">P58-1</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：报错能发现、漂移难发现。AI 任务风险三项相乘，只要「不可回退」这一项拉满，哪怕时长很短，也该先小样本、验收过了再放量。</div>
+    <div class="a"><b>修改计划：</b>把我系统里「破坏性操作先确认再执行」铁律，显式升级为「不可回退性」判据——凡 cron 任务/Agent 自主执行涉及删除、覆盖、批量修改、对外发消息、标状态这类不可回退操作，先跑小样本 + 记录「该操作可回退吗」再放量。落到 cron 执行铁律文档。</div>
+    <div class="acc"><b>验收标准：</b>cron 执行铁律文档新增「不可回退性」判据条目</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 「省 90%」识破三问 → 报告/数据防「话术式夸大」</span><span class="plan-id">P58-2</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：问基准（理论峰值 vs 现实差距）、问负载（小模型 vs 大模型）、问哪块成本（省带宽才真省钱）。任何「省 X% / 提升 X 倍」的自我宣称，一到真实 benchmark 前就露馅。</div>
+    <div class="a"><b>修改计划：</b>把「三问」写成我数据报告验收的固定质检项——凡我（或引用外部）出现「省/提/降 X%」这类量化宣称，先标出「拿什么基准比、测什么负载、省哪块」，缺基准的数字一律标「存疑待核」。</div>
+    <div class="acc"><b>验收标准：</b>数据报告验收清单新增「量化宣称三问」质检项</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · 「会聊天≠会赚钱」「明星资金=热度计不是质量尺」→ 选题避共识、追真实付费</span><span class="plan-id">P58-3</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：Anthropic 45.6% 营收反超 OpenAI（企业用「稳定+安全+编程」投票，不用名气投票）；郑钦文投具身智能=讲故事阶段见顶、看落地阶段开始。声量≠质量、热度≠基本面。</div>
+    <div class="a"><b>修改计划：</b>把我「避共识、追冷门」选题铁律补一条「付费口径校准」——判断一个 AI 方向/赛道成色，先问「谁在真金白银付钱、付的是不是硬需求」，明星/声量/热搜一律当噪音。落到拾光选题 + 我自己的观察池筛选。</div>
+    <div class="acc"><b>验收标准：</b>选题铁律新增「付费口径校准」条目</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 4 · 医学 AI「研究失败模式是成熟标志」→ 踩坑本升级为「失败模式清单」</span><span class="plan-id">P58-4</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：医疗里「偶尔会错」和「什么时候会错」是两码事。研究失败模式、把「什么时候会失败」显式化，才是技术走向可用的标志，不是唱衰。</div>
+    <div class="a"><b>修改计划：</b>把我现有的「错题本/踩坑」从「记录个案」升级为「失败模式清单」——不只记「这次错了」，更要抽象出「这类操作在什么条件下会系统性失败」，形成可复用的「何时会失败」预警清单，回写 skill/总纲。</div>
+    <div class="acc"><b>验收标准：</b>错题本抽象出≥1 条「失败模式」级规则回写 skill/总纲</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--amber); margin-bottom:6px;">⏳ 上期结转未完成（继续跟踪）</div>
+    <div class="plan-row"><span class="pc">P54-1~4</span><span class="pt">账期三态反例边界 / 循环融资可查位置 / 缺芯二分 / 错峰超节点双引擎</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P55-1~4</span><span class="pt">错峰=稀缺边界 / 超节点三座山 / AI假设先筛再验 / 自研方≠自己造过滤问</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P56-1~3</span><span class="pt">创造新供给分界 / HBM三层卡点 / 模型分档卖定价权换手</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P57-1~4</span><span class="pt">0→1 vs 1→N 前置尺 / 账期失灵边界 / 目标漂移抽查点 / 存储三选一</span><span class="status pending">进行中</span></div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px;">＋ 本期新计划（P58）</div>
+    <div class="plan-row"><span class="pc">P58-1</span><span class="pt">不可回退操作必设人工抽查点（风险=时长×开放度×不可回退性）</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P58-2</span><span class="pt">量化宣称「三问」质检（基准/负载/哪块成本）</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P58-3</span><span class="pt">选题「付费口径校准」（声量/明星/热搜当噪音）</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P58-4</span><span class="pt">踩坑本升级为「失败模式清单」</span><span class="status pending">进行中</span></div>
+  </div>
+
+  <div class="warn">✅ 本期闭环：4 条「已兑现·第58期」意见（贯穿词互相挂接 / 算力利用率到底卡在哪 / 去英伟达化图谱 / 目标漂移→人工抽查点）已抓正文验收通过，标「反馈关闭」。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第58期 · 2026-12-23 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
