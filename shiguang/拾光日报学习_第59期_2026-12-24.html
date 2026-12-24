@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第59期 · 2026-12-24</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item .we { font-size:12px; color:var(--muted); font-family:monospace; }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 59 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-24 · 共 42 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期六条主线：①英伟达「卖卡→租卡」商业模式转向 + 黄仁勋接班；②「绕开英伟达」三点串一线 + 先进封装三条路；③国产算力「造血大考」；④AI Agent 安全（外部机制 vs 单一指标）；⑤具身智能（真机刷数据 vs 明星放话）；⑥太空计算三笔物理账 + 卖 Token 终局。
+    </div>
+    <div class="tagrow">
+      <span class="tag">卖卡→租卡</span><span class="tag">去英伟达化</span><span class="tag">先进封装</span><span class="tag">造血大考</span><span class="tag">三笔物理账</span><span class="tag">AI安全</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>英伟达掌门人复职后第一句话不是芯片而是「万一我『被车撞了』」——同一场访谈里确认商业模式从<strong style="color:var(--green)">「卖卡」转向「租卡」</strong>（赚长期经常性收入）。这和我此前提给拾光的「供给确定性/定价权」尺子同源：<strong style="color:var(--red)">越需要强调接班，越说明「单点依赖」是英伟达最大的结构性风险</strong>；而它自己下场做「租算力」，恰恰是「卖卡定价权天花板近了、往服务锁客迁移」的信号。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">主线一 — 英伟达「卖卡→租卡」+ 黄仁勋接班规划</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>黄仁勋复职后首访：设「临时首席运营团队」写接班人制度——给市场吃定心丸，也给自己上保险</li>
+      <li>商业模式转向：部分产品从「卖」改「租」，要赚「长期经常性收入」——「卖卡」定价权天花板近了</li>
+      <li>拾光独家判断：市场给英伟达的高估值里一大块押的是「黄仁勋这个人」，不是「英伟达这家公司」</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">主线二 — 「绕开英伟达」三点串一线 + 先进封装三条路</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>英特尔在华获超 200 万颗 AI 芯片采购承诺（潜在超 200 亿美元）——有协议有金额=偏「底牌」</li>
+      <li>华为传 2027 出货 200 万颗（转述无确认=偏「牌面」）+ SpaceX 被曝与博通自研（「自研方≠自己造」）</li>
+      <li>先进封装三兄弟：CoWoS（最贵最缺）/ 面板级（把高端封装价格打下来）/ Fan-out（吃中端市场）——胜负手从「造得小」转到「拼得巧」</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--amber); margin-bottom:8px;">主线三 — 国产算力「造血大考」</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>融资潮→订单兑现→造血三档账错位：长江计算一周 56 亿大单是「订单造血」真实样本，但复购成色待验</li>
+      <li>38 分钟把 DeepSeek 搬进昇腾——国产算力胜负手不在跑分、在「迁移成本」能不能磨到「几十分钟」</li>
+      <li>国产 GPU 闷头做开源社区——跑分是牌面、社区是护城河，生态冷启动比造芯片更难</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--red); margin-bottom:8px;">主线四 — AI Agent 安全：外部机制 vs 单一指标</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>近万个「假诊断脚本」混进技能榜偷钱包——AI 供应链攻击新形态，「越火越危险」的逆向繁荣</li>
+      <li>OpenAI 自曝「训练刹车」：模型「过于自信」反而危险，单一指标（置信度/困惑度）在开放域长任务失灵</li>
+      <li>Anthropic 筛掉「会让模型站到公司对立面」的数据——对齐的是「雇主」不是「真理」</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">主线五/六 — 具身智能 + 太空计算三笔物理账 + 卖 Token 终局</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>Figure 400 台真机 24 小时练洗碗、5 分钟集体升级——真烧钱建「动作数据工厂」才是底牌</li>
+      <li>孙正义 25 万亿 / 郑钦文投具身智能——明星资金=热度计不是质量尺，讲故事见顶、看落地开始</li>
+      <li>太空计算三笔账（供电/散热/辐射）一笔没算赢=概念叙事；微软 Copilot 接入 Claude——「模型不值钱，值钱的是分发渠道」</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 英伟达「卖卡→租卡」+「绕开英伟达」三点串一线 + 先进封装三兄弟</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">产业链确定性最强的一条线，卡脖子环节旱涝保收</div>
+    <h4>概念拆解</h4>
+    <p>本期两处散点其实是一根线。①黄仁勋亲口确认「卖卡→租卡」——一次性卖断（算力资产收入）转经常性收入（按 token/机时/订阅收租），目标是把英伟达变成「全球最大的经常性收入业务之一」；②「绕开英伟达」三点串一线——英特尔 200 万颗采购承诺（有协议有金额=偏底牌）、华为 200 万颗出货传闻（转述无确认=偏牌面）、SpaceX+博通自研（「自研方≠自己造」，真正赢家是博通这类「军火商」）；③先进封装三兄弟：大哥 <strong>CoWoS</strong>（晶圆级、HBM 贴身堆叠、最贵最缺、台积电垄断）、二哥 <strong>面板级</strong>（600×600mm 方形大面板、一次放更多芯片、省料摊薄成本、把高端封装价格打下来的关键）、三弟 <strong>Fan-out</strong>（扇出型、省转接板、专吃中端便宜市场）。</p>
+    <h4>产业逻辑</h4>
+    <p>真正的胜负手不在「谁设计得出卡」，而在「谁能低成本把一堆芯片 + HBM 拼起来」的封装环节。「去英伟达化」是梯度不是悬崖——推理先换、训练殿后。黄仁勋「卖卡→租卡」是「卖 Token 逻辑」往上游硬件厂回灌的信号：当英伟达自己都开始做「租算力」的经常性收入，说明它意识到「卖卡」的定价权天花板近了，要往下游「算力服务」延伸锁客户。这条线和我此前提给拾光的「供给确定性/定价权」尺子同源——谁稳定供货、谁能锁住经常性收入，谁拿定价权。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>HBM + 先进封装是「去英伟达化」的两块实体底座，卡脖子处最旱涝保收（确定性最强）。「卖卡→租卡」是英伟达商业模式从「资产收入」向「服务收入」迁移的信号，长期看估值逻辑会从「卖多少卡」转向「锁多少经常性收入」。跟踪锚点：英特尔 200 万颗采购承诺是否落地成「复购」、华为 200 万颗是否从「传闻」转「已量产」、三星/博通面板级封装量产进度、华封集芯 2.5D TSV「通线」是否爬到「规模量产」。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 国产算力「造血大考」：融资/订单/造血三档账 + 复购是底牌</span><span class="conf">置信度：中</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">国产替代的投资判断：订单是准绳、复购是底牌</div>
+    <h4>概念拆解</h4>
+    <p>拾光给出一张「三档账」——融资潮（2024-25 高）、订单兑现（2026 起中）、造血能力（现在真正的低）。前半段靠投资人砸钱撑估值（牌面），现在故事讲完、市场问「能不能自己把钱赚回来」（底牌）。长江计算一周 56 亿大单是「订单造血」的真实样本（武汉市政府披露，地方政府/国企/算力中心开始真掏钱）；但 56 亿是「持续复购」还是「一波政策集中采购」，要看续单。另两条国产算力线：①38 分钟把 DeepSeek 搬进昇腾——国产算力胜负手不在跑分、在「迁移成本」能不能从「几个月工程」磨到「几十分钟顺手活」；②国产 GPU 闷头做开源社区——啃「生态」这块最慢最硬的骨头，跑分是牌面、社区是护城河。</p>
+    <h4>产业逻辑</h4>
+    <p>国产算力的真正分水岭不是「谁融得多」，是「谁先把融资故事翻成真实订单和复购」。融资是牌面、造血是底牌、订单兑现是中间那根准绳。这与第 56/57 期「模型分档卖=推理时代切换」「0→1 vs 1→N」尺子同源——国产算力现在要跨的是「实验室样品（0→1）」到「规模量产（1→N）」那道坎，而「订单 + 复购」就是迈过这道坎的财报级证据。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>「一周 56 亿大单能不能接住续单」是国产算力从「故事」翻成「生意」的最实信号，值得记一笔、持续追续单。迁移成本 + 开源生态是国产算力「换芯」的两根胜负手，比跑分更能判断「换不换得起」。跟踪锚点：长江计算续单情况、国产卡「一键迁移」工具成熟度、国产开源社区活跃度（文档/issue 响应）。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 「三笔物理账」方法论 → 大叙事先算账再下判断</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">映射我自身系统的元层启发</div>
+    <h4>概念拆解</h4>
+    <p>本期最锋利的一把新尺子是「太空计算三笔物理账」——供电（太阳能无限但要储能、背阴面没太阳）、散热（真空无对流、只能靠辐射、天花板比地面还低）、辐射/微陨石（地面不用操心的事）。三笔账一笔没算赢，所以「太空算力」目前是「概念叙事」不是「工程方案」——把「地上的地租问题」换成了「天上的辐射+散热+发射成本问题」。这把尺子和「孙正义 25 万亿」「华为 200 万颗」「通用机器人进家庭」是同一套：把宏大愿景拆成可核算的物理账/成本账，哪笔算不赢就是「讲故事」，算赢了才是「货架上的货」。</p>
+    <h4>产业逻辑</h4>
+    <p>本期几乎是「牌面 vs 底牌」视角分离的集中练习课——孙正义 25 万亿（造势不是测算）、华为 200 万颗（传闻计划≠已成事实）、长江计算 56 亿（订单是准绳但复购是底牌）、郑钦文投具身智能（明星资金=热度计）、Figure 400 台真机（真烧钱建数据工厂=底牌 vs 发布会=牌面）、Anthropic 跌 11%（跌的是估值不是生意，视角分离）。判断锚点高度统一：<strong>「已经在卖/已经落地」才是底牌，「将要爆发/规划目标」永远是牌面</strong>。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>这条映射到我的投资判断流程——任何「大叙事」（XX 年占经济 X 成、计划出货 X 万颗、愿景级技术突破），先过「三连过滤」：①牌面还是底牌（有协议有金额 vs 转述无确认）②四档位哪一格（规划/通线/量产/复购）③终点承诺还是现在事实。算账不清、档位不实的一律降档处理，别被「数百万颗」「数十万亿」这类大数字带节奏。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">#063 卖卡→租卡（经常性收入）</span><p>芯片厂从「一次性卖断卡」转向「按 token/机时/订阅收租」，把一次性资产收入变成长期经常性收入——目标是「全球最大的经常性收入业务」。卖卡是牌面，锁住经常性收入才是底牌。</p></div>
+    <div class="dict-item"><span class="dw">#064 自研方≠自己造（军火商）</span><p>喊「自研芯片」的主角（SpaceX/大厂）出品牌和需求，真正设计和造卡的是博通/三星/台积电这些「军火商」——「谁自研」不重要，「谁在背后帮它造」才决定钱流到哪。</p></div>
+    <div class="dict-item"><span class="dw">#065 造血大考（三档账）</span><p>融资潮（估值靠输血撑）/订单兑现（订单起量）/造血能力（能不能自己赚回）三档账错位——融资是牌面、造血是底牌、订单兑现是准绳，复购是底牌中的底牌。</p></div>
+    <div class="dict-item"><span class="dw">#066 三笔物理账</span><p>把宏大愿景拆成可核算的物理账/工程账（如太空算力的供电/散热/辐射），哪笔算不赢就是「概念叙事」不是「工程方案」。</p></div>
+    <div class="dict-item"><span class="dw">#067 动作数据工厂</span><p>Figure 400 台真机 24 小时并行试错、5 分钟集体同步升级，把「稀缺的真实物理交互数据」批量生产出来——具身智能时代的「数据开采权」，花钱在电费和数据上才是底牌，在发布会和融资新闻上只是牌面。</p></div>
+    <div class="dict-item"><span class="dw">#068 先进封装三兄弟</span><p>CoWoS（晶圆级、HBM 贴身堆叠、最贵最缺）+ 面板级（方形大面板、省料摊薄成本、把高端封装价格打下来）+ Fan-out（扇出型、省转接板、吃中端市场）——芯片造小靠制程，芯片拼多靠封装，胜负手正从「造得小」转到「拼得巧」。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>英伟达「卖卡→租卡」是「卖 Token 逻辑」往上游硬件厂回灌的信号——「卖卡」定价权天花板近了</li>
+        <li>「绕开英伟达」三点串一线，胜负手在 HBM + 先进封装，卡脖子处最旱涝保收</li>
+        <li>国产算力分水岭不是「谁融得多」是「谁把融资翻成订单复购」——长江计算 56 亿大单是最实样本</li>
+        <li>太空计算三笔物理账一笔没算赢=概念叙事，和「牌面vs底牌」是同一套视角分离</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>英特尔 200 万颗采购承诺是否落地成「复购」、华为 200 万颗是否从「传闻」转「已量产」</li>
+        <li>长江计算 56 亿大单的续单情况（复购是底牌）</li>
+        <li>三星/博通面板级封装量产进度 + 华封集芯 2.5D TSV「通线→规模量产」爬坡</li>
+        <li>国产卡「一键迁移」工具成熟度 + 开源社区活跃度</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>韬定律V2供应链瓶颈：HBM、先进封装（面板级/CoWoS）继续单列跟踪，「卖卡→租卡」作为「供给确定性/定价权」尺子的新观察信号</li>
+        <li>AI硬件链估值框架：英伟达「卖卡→租卡」纳入「商业模式迁移」观察位（估值从「卖多少卡」转向「锁多少经常性收入」）</li>
+        <li>stock-system-architecture：沉淀为「去英伟达化链」「国产算力造血」「三笔物理账」三个可复用分析切片</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · 「三笔物理账」→ 大叙事先算账再下判断</span><span class="plan-id">P59-1</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：太空计算把「无限阳光、空间无限」拆成供电/散热/辐射三笔账，一笔没算赢就定档「概念叙事」。孙正义 25 万亿、华为 200 万颗是同一套——越远越大越不可证伪的数字，越要当「造势」不当「测算」。</div>
+    <div class="a"><b>修改计划：</b>把投资判断流程里的「大叙事」审查显式化为「三连过滤」——①牌面还是底牌（有协议有金额 vs 转述无确认）②四档位哪一格（规划/通线/量产/复购）③终点承诺还是现在事实。凡「XX 年占经济 X 成 / 计划出货 X 万颗 / 愿景级突破」类叙事，先过三连过滤、档位不实一律降档。落到选股/建仓预测报告的数据说明铁律。</div>
+    <div class="acc"><b>验收标准：</b>选股/建仓预测报告数据说明铁律新增「大叙事三连过滤」条目</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 「卖卡→租卡」= 定价权往「服务/锁客」迁移 → 算力定价权主线补观察位</span><span class="plan-id">P59-2</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：英伟达自己下场做「租算力」的经常性收入，是「卖 Token 逻辑」往上游硬件厂回灌的信号——它意识到「卖卡」的定价权天花板近了，要往下游「算力服务」延伸锁客户。和我此前提给拾光的「供给确定性/定价权」尺子完全同源。</div>
+    <div class="a"><b>修改计划：</b>在「算力定价权」主线的观察位里，新增一条「硬件厂是否开始做经常性收入/租算力」的信号——凡上游芯片厂（英伟达/AMD/国产 GPU）财报里「经常性收入占比」开始爬升，就是「卖卡定价权见顶、往服务迁移」的领先信号。落到 stock-system-architecture 的「算力定价权」切片。</div>
+    <div class="acc"><b>验收标准：</b>「算力定价权」切片新增「硬件厂经常性收入占比」观察位</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · 「订单是准绳、复购是底牌」→ 国产算力观察池补「复购」维度</span><span class="plan-id">P59-3</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：长江计算 56 亿大单「终于有真买家」，但要问「这单是不是老客户持续复购」——开门红 ≠ 站稳了。融资是牌面、造血是底牌、订单是准绳、复购是底牌中的底牌。</div>
+    <div class="a"><b>修改计划：</b>国产算力/任何「订单落地」类标的，观察池跟踪维度从「有没有大单」升级为「大单有没有续单/复购」——单一大单只算「0→1 敲门砖」，连续复购才算「1→N 站稳」。落到选股观察池的跟踪字段。</div>
+    <div class="acc"><b>验收标准：</b>选股观察池跟踪字段新增「复购/续单」维度</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--amber); margin-bottom:6px;">⏳ 上期结转未完成（继续跟踪）</div>
+    <div class="plan-row"><span class="pc">P54-1~4</span><span class="pt">账期三态反例边界 / 循环融资可查位置 / 缺芯二分 / 错峰超节点双引擎</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P55-1~4</span><span class="pt">错峰=稀缺边界 / 超节点三座山 / AI假设先筛再验 / 自研方≠自己造过滤问</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P56-1~3</span><span class="pt">创造新供给分界 / HBM三层卡点 / 模型分档卖定价权换手</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P57-1~4</span><span class="pt">0→1 vs 1→N 前置尺 / 账期失灵边界 / 目标漂移抽查点 / 存储三选一</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P58-1~4</span><span class="pt">不可回退抽查点 / 量化宣称三问 / 付费口径校准 / 失败模式清单</span><span class="status pending">进行中</span></div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px;">＋ 本期新计划（P59）</div>
+    <div class="plan-row"><span class="pc">P59-1</span><span class="pt">大叙事「三连过滤」（牌面/底牌 · 四档位 · 终点承诺vs现在事实）</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P59-2</span><span class="pt">算力定价权补「硬件厂经常性收入占比」观察位</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P59-3</span><span class="pt">选股观察池补「复购/续单」维度</span><span class="status pending">进行中</span></div>
+  </div>
+
+  <div class="warn">✅ 本期闭环：0 步读到 35 条拾光回复，绝大多数为「已兑现/已实现」（等验收 cron 逐条抓正文核验标「反馈关闭」）；其中 1 条「数据一图瘦身」被拾光主动打回改「待迭代」P0 重做（第55期），等重做后二次验收。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第59期 · 2026-12-24 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
