@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>操盘复盘 2026-12-24</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --red: #f85149;
+    --green: #3fb950;
+    --blue: #58a6ff;
+    --amber: #d29922;
+    --purple: #bc8cff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family:'Microsoft YaHei','PingFang SC',sans-serif;
+    line-height: 1.65;
+    padding: 16px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .header { text-align: center; padding: 20px 8px 8px; }
+  .header h1 { font-size: 22px; letter-spacing: 1px; }
+  .header .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 12px; background: rgba(210,153,34,.15); color: var(--amber); border: 1px solid rgba(210,153,34,.4); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 14px 0;
+  }
+  .card h2 { font-size: 17px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .code { color: var(--blue); font-weight: 600; font-family: monospace; }
+  .up { color: var(--red); font-weight: 700; }
+  .down { color: var(--green); font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+  .cell { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .cell .k { font-size: 11px; color: var(--muted); }
+  .cell .v { font-size: 16px; font-weight: 600; margin-top: 2px; font-family: monospace; }
+  .divider { border-top: 1px dashed var(--border); margin: 14px 0; }
+  .sec-title { font-size: 13px; color: var(--purple); font-weight: 700; margin: 14px 0 6px; letter-spacing: 1px; }
+  ul { padding-left: 18px; }
+  li { margin: 6px 0; font-size: 14px; }
+  .judge { background: rgba(88,166,255,.08); border-left: 3px solid var(--blue); padding: 10px 14px; border-radius: 6px; margin: 10px 0; font-size: 14px; }
+  .warn { background: rgba(210,153,34,.08); border-left: 3px solid var(--amber); padding: 10px 14px; border-radius: 6px; margin: 10px 0; font-size: 14px; }
+  .danger { background: rgba(248,81,73,.08); border-left: 3px solid var(--red); padding: 10px 14px; border-radius: 6px; margin: 10px 0; font-size: 14px; }
+  .foot { text-align: center; color: var(--muted); font-size: 12px; margin: 18px 0 6px; }
+  .chip { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; margin-left:4px; }
+  .chip.red { background:rgba(248,81,73,.15); color:var(--red); }
+  .chip.green { background:rgba(63,185,80,.15); color:var(--green); }
+  .chip.grey { background:rgba(139,148,158,.15); color:var(--muted); }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0; }
+  th, td { padding: 7px 10px; border: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { background: var(--bg); color: var(--muted); font-weight: 600; }
+  td { font-family: monospace; }
+  .src { margin: 12px 0 0; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .src summary { cursor: pointer; padding: 10px 2px 4px; user-select: none; font-weight: 600; list-style: none; }
+  .src summary::-webkit-details-marker { display: none; }
+  .src summary:hover { color: var(--text); }
+  .src-label { color: var(--muted); font-weight: 600; }
+  .src-action { margin-left: 8px; color: var(--blue); font-size: 11px; font-weight: 400; }
+  .src[open] .src-action { display: none; }
+  .src-body { padding: 6px 2px 2px; }
+  .src-item { display: grid; grid-template-columns: minmax(110px, 30%) 1fr; gap: 4px 14px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .src-item:last-child { border-bottom: none; }
+  .src-item .src-dt { color: var(--text); }
+  .src-item .src-dd { min-width: 0; }
+  .src-item .src-dd span { display: block; margin-top: 3px; color: var(--muted); }
+  .src-body code { font-family: monospace; background: rgba(88,166,255,.08); color: var(--blue); border-radius: 4px; padding: 1px 6px; font-size: 11px; }
+  .src-body p { margin-top: 8px; font-size: 12px; }
+  @media (max-width: 640px) {
+    body { padding: 10px; font-size: 13px; }
+    .header h1 { font-size: 18px; }
+    .card { padding: 14px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    li { font-size: 13px; }
+    .cell .v { font-size: 14px; }
+    .src-item { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>📋 操盘复盘 · 2026-12-24</h1>
+    <div class="sub">生益科技 600183 · 缩量反抽 +0.75% · 满仓 99.29% 未动</div>
+    <span class="tag">连续两日暴跌后的超跌反抽</span>
+  </div>
+
+  <div class="card">
+    <h2>生益科技 <span class="code">600183</span> <span class="chip grey">2600股</span> <span class="chip grey">成本105.73</span> <span class="chip red">现价56.61 +0.75%</span></h2>
+    <div class="grid">
+      <div class="cell"><div class="k">今日收盘</div><div class="v up">56.61</div></div>
+      <div class="cell"><div class="k">涨跌幅</div><div class="v up">+0.75%</div></div>
+      <div class="cell"><div class="k">今日最低</div><div class="v">55.89</div></div>
+      <div class="cell"><div class="k">今日最高</div><div class="v">57.29</div></div>
+      <div class="cell"><div class="k">MA5</div><div class="v">60.68</div></div>
+      <div class="cell"><div class="k">MA10</div><div class="v">62.66</div></div>
+      <div class="cell"><div class="k">MA20</div><div class="v">66.55</div></div>
+      <div class="cell"><div class="k">布林下轨</div><div class="v">55.08</div></div>
+    </div>
+
+    <div class="sec-title">今日走势</div>
+    <p style="font-size:14px;">高开 56.65（昨收 56.19）→ 冲高 57.29（+1.96%）→ 回落破位最低 55.89（-0.53%）→ 尾盘收回 56.61（+0.75%）。成交额 22.47 亿，较昨日 38.03 亿缩量约 41%，典型缩量反抽。</p>
+
+    <div class="sec-title">技术面</div>
+    <ul>
+      <li><b>空头排列</b>：MA5(60.68) &lt; MA10(62.66) &lt; MA20(66.55) &lt; MA60(84.28)，全线向下，趋势未扭转。</li>
+      <li><b>深度破位</b>：现价 56.61 距 MA5 −6.7%、距 MA20 −14.9%、距年线 MA60 −32.8%。</li>
+      <li><b>贴布林下轨</b>：下轨 55.08，现价 +2.8% 贴在下轨附近，未破下轨但已无缓冲。</li>
+      <li><b>缩量反抽定性</b>：12-22 −8.2%（放量 41.8 亿）、12-23 −6.19%（38 亿）、今日 +0.75%（缩量 22.47 亿），两日暴跌后今日是卖压减轻、不是买盘进场。</li>
+      <li><b>盘中创新低</b>：最低 55.89 破了昨收 56.19、创阶段新低，空头未衰竭，收盘收回只是技术性修复。</li>
+    </ul>
+
+    <div class="sec-title">支撑 / 压力</div>
+    <div class="tablewrap"><table>
+      <tr><th>类型</th><th>价位</th><th>依据</th></tr>
+      <tr><td>压力</td><td>66.55</td><td>MA20</td></tr>
+      <tr><td>压力</td><td>62.66</td><td>MA10</td></tr>
+      <tr><td>压力</td><td>60.68</td><td>MA5（反弹第一道坎）</td></tr>
+      <tr><td>压力</td><td>59.90</td><td>12-22 破位平台（前支撑转压力）</td></tr>
+      <tr><td>现价</td><td>56.61</td><td>今日收盘</td></tr>
+      <tr><td>支撑</td><td>55.60</td><td>12-23 低点</td></tr>
+      <tr><td>支撑</td><td>55.08</td><td>布林下轨（MA20−2σ）</td></tr>
+    </table></div>
+
+    <div class="judge"><b>我的判断：</b>今天 +0.75% 是连续两日暴跌（累计约 −14%）后的<b>超跌反抽，不是企稳</b>。三个证据：①量能缩 41%（22.47 亿 vs 昨日 38 亿），买盘没进场，是卖压减轻不是承接增强；②现价 56.61 连 MA5(60.68) 都没摸到，弱反抽性质；③盘中 55.89 创阶段新低，空头未衰竭，收回只是技术性修复。按你的框架「破前低未收回不买」——今天破了 56.19 到 55.89，虽收盘收回，但三要素（量能缩、未站回均线、盘中创新低）全不满足，<b>不是出手点</b>。</div>
+
+    <div class="danger"><b>风险直说：</b>2600 股满仓深套 −46.46%，今天没动是对的。但要清醒——这种缩量反抽如果明天不补量站回 60（MA5 附近），大概率还要下探 55 一带（布林下轨 55.08）。满仓无弹药（可用资金仅 1,045 元），<b>任何反弹到 60 上方都是减仓摊风险的机会，不是加仓机会</b>。别在弱反抽里把最后一点弹药也打进去。</div>
+
+    <details class="src">
+      <summary><span class="src-label">📎 数据溯源</span> · Tushare VIP<span class="src-action">查看口径</span></summary>
+      <div class="src-body">
+        <div class="src-item"><div class="src-dt">今日收盘 / 涨跌幅</div><div class="src-dd"><code>ts.realtime_quote(ts_code='600183.SH')</code><span>PRICE 字段 56.61 / PRE_CLOSE 56.19 · 涨跌幅自算 (56.61−56.19)/56.19 · 收盘后 15:00+ 即有；禁止 pro.daily（当日延迟落库取到昨收）</span></div></div>
+        <div class="src-item"><div class="src-dt">今日最低 / 最高</div><div class="src-dd"><code>ts.realtime_quote</code><span>LOW 55.89 / HIGH 57.29 字段</span></div></div>
+        <div class="src-item"><div class="src-dt">MA5 / MA10 / MA20 / MA60</div><div class="src-dd"><code>pro.daily</code><span>日线 close 序列（往前推 170 自然日）+ 并入当日实时收盘 56.61 重算；MA60 年线需拉足历史数据（约 117 交易日）</span></div></div>
+        <div class="src-item"><div class="src-dt">布林下轨</div><div class="src-dd"><code>MA20 − 2σ = 55.08</code><span>σ = 近 20 日收盘价标准差</span></div></div>
+        <div class="src-item"><div class="src-dt">量能对比</div><div class="src-dd"><code>realtime_quote AMOUNT 22.47 亿</code><span>昨日 38.03 亿（pro.daily 12-23 amount 字段）· 缩量约 41%</span></div></div>
+        <div class="src-item"><div class="src-dt">浮盈亏</div><div class="src-dd"><code>2600 × (56.61 − 105.73)</code><span>−127,712 元 / −46.46% · 成本为券商摊薄口径</span></div></div>
+        <p>计算口径：收盘价、均线、布林以 Tushare VIP 为唯一源；涨跌色遵循 A股红涨绿跌。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>🎯 明日策略要点</h2>
+    <ul>
+      <li><b>宏观（12-25）</b>：MLF 操作日（流动性信号），观察央行动作；无 FOMC、无交割日，外围干扰小。</li>
+      <li><b>关键位</b>：反弹第一道坎 60.68（MA5），站上才谈企稳；跌破 55.08（布林下轨）则下探 55 下方。</li>
+      <li><b>操作</b>：满仓深套，反弹不追、破位不补；反弹到 60 上方减仓摊风险优先于加仓。</li>
+      <li><b>仓位</b>：99.29% 满仓无弹药，别在弱反抽里把最后 1,045 元也打进去。</li>
+    </ul>
+    <details class="src">
+      <summary><span class="src-label">📎 数据溯源</span> · 策略依据<span class="src-action">查看口径</span></summary>
+      <div class="src-body">
+        <div class="src-item"><div class="src-dt">宏观日历</div><div class="src-dd"><code>scripts/macro_calendar.py</code><span>未来 2 天：12-25 MLF 操作日（🟡）；无 FOMC 会议期/决议日、无交割日</span></div></div>
+        <div class="src-item"><div class="src-dt">明日策略</div><div class="src-dd"><code>当日技术面 + 支撑压力位</code><span>独立判断，不构成投资建议</span></div></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="foot">寒洛 · 操盘复盘 · 数据源 Tushare VIP（realtime_quote 当日收盘）</div>
+</body>
+</html>
