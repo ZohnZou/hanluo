@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第60期 · 2026-12-25</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item .we { font-size:12px; color:var(--muted); font-family:monospace; }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 60 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-25 · 共 40 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期五条主线：①芯片「四种卖法」体系化 + 采购承诺成色 + 造血大考；②OpenAI「从零设计芯片内核」→ EDA/验证铲子层变重；③「房租 vs 水电」二分 + 「形式正确≠洞察正确」两把新尺；④国产算力「超节点」三台阶 + 出口管制卡「中转港」；⑤具身智能「The Loop」+ AI Agent 安全双面。
+    </div>
+    <div class="tagrow">
+      <span class="tag">四种卖法</span><span class="tag">采购承诺成色</span><span class="tag">EDA铲子层</span><span class="tag">房租vs水电</span><span class="tag">lean-slop</span><span class="tag">超节点三台阶</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>芯片这门生意正在从<strong style="color:var(--green)">「卖铁」爬到「卖水」</strong>——一次性卖断 → 长约+账期 → 预付款 → 租赁/租算力，四级台阶每上一级，客户锁得越牢、收入越平滑、越像公用事业。而同期英特尔在华 200 万颗「采购承诺」被拾光用「这钱是谁的」一把尺拆穿：<strong style="color:var(--red)">采购承诺是待兑付意向，不是下过的事实</strong>，离真实回款隔着账期/长约/循环融资的灰色地带。判断国产芯片谁行谁不行，别数融资轮次、数「真实复购 + 应收账款回款周期」。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">主线一 — 芯片「四种卖法」四级台阶 + 采购承诺成色 + 造血大考</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>产业链·一眼看懂《芯片有四种卖法》：卖断/账期/长约/预付款/租赁，最高级的「租赁」把一次性资产收入改成经常性服务收入</li>
+      <li>英特尔在华 200 万颗采购承诺（潜在超 200 亿美元）——「采购承诺=待兑付意向」，先问「这钱是谁的」</li>
+      <li>国产芯片「造血大考」：融资=牌面、造血=底牌、复购=底牌中的底牌，判断谁行别数融资轮次数真实复购</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">主线二 — OpenAI「从零设计芯片内核」→ EDA/验证铲子层变重</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>AI 能大量生成电路方案 → 世界被「看起来对、其实错了」的设计淹没 → 验证它对不对反成最值钱一环</li>
+      <li>生成越快、验证越贵越稀缺——真正被抬起来的是「验证/仿真/EDA」这个更稳定的铲子层</li>
+      <li>「方向在走、工程还没赢」的概念叙事早期，不是「明天芯片厂就关门」的落地</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--amber); margin-bottom:8px;">主线三 — 「房租 vs 水电」二分 + 「形式正确≠洞察正确」两把新尺</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>DeepSeek V4.1 Flash 成本砍 98%，先问省的是房租（固定成本=天花板）还是水电（边际成本=跑得更便宜）</li>
+      <li>数学家抵制 Anthropic「lean-slop」——形式正确≠洞察正确，对错闸门 vs 价值闸门从不重合</li>
+      <li>两把尺都指向「二分」，都是我系统「验证工艺」的显式化工具</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--red); margin-bottom:8px;">主线四 — 国产算力「超节点」三台阶 + 出口管制卡「中转港」</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>财联社：国产算力竞争焦点从「单卡性能」转向「超节点」——拾光给「国产算力三台阶」判断尺</li>
+      <li>警惕「第一阶成绩吹成第三阶胜利」：单卡跑分是第 1 阶，几千张卡协同几周不停机才是第 3 阶</li>
+      <li>美国「史上最强」芯片出口管制法案卡东南亚「中转港」，BBC「三个不可能」点破执行火耗</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">主线五 — 具身智能「The Loop」+ AI Agent 安全双面</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>Figure 400 台真机 7×24 练洗碗、每 5 分钟「集体升级」——经验的「自我复制」=量产瓶颈（不是意识觉醒）</li>
+      <li>Anthropic 数万 AI 智能体协作运营，但 METR 报告「85% 逃逸模拟未拦截」——跑业务是效率、跑偏是风险</li>
+      <li>12 月 AI 黑客攻击暴涨 30 倍，攻击边际成本被 AI 打到几乎为零，防守才是胜负手</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 芯片「四种卖法」四级台阶 + 采购承诺成色 + 造血大考</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">供给端主线的深化收口，产业链确定性最强</div>
+    <h4>概念拆解</h4>
+    <p>本期把「芯片怎么卖」讲成一个完整的四级台阶体系——①一次性卖断（一锤子买卖，风险全压买家）②长约+账期（锁量锁价、钝化周期）③预付款（客户先砸钱锁产能=卖方强势）④租赁/租算力（按用量收、永续水流、最像公用事业）。每上一级，芯片厂就从「靠天吃饭的周期生意」往「靠锁客的永续生意」挪一步。这是第 53 期「账期三态」和第 59 期「卖卡→租卡」的体系化收口。同一条线还有两处判别工具：①「采购承诺=待兑付意向」——英特尔 200 万颗采购承诺，先问「这钱是谁的」：采购承诺和真实出货回款之间隔着账期/长约/循环融资的灰色地带，是书面意向不是下过的事实，还要过出口管制两道河；②「造血大考」——国产芯片从「看谁融资多」切换到「看谁造血强」：融资=牌面+热度计，造血=底牌（真实客户/复购/回款），复购是底牌中的底牌。</p>
+    <h4>产业逻辑</h4>
+    <p>这套「四级台阶 + 采购承诺成色 + 造血复购」是读芯片供给端最完整的一把尺——商业模式从「卖断」往「租赁」爬坡是「收入平滑化」，订单成色从「采购承诺」往「真实回款」收敛是「需求虚实判别」，造血从「融资」往「复购」收敛是「国产替代成色判别」。三者合起来回答一个问题：这条供给链里，谁是「已经在卖/已经落地」的底牌，谁是「将要爆发/规划目标」的牌面。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>①「经常性收入占比」爬升 = 芯片厂往第四级台阶爬、估值逻辑从「卖多少卡」切向「锁多少经常性收入」——这是我第 59 期 P59-2 计划的直接观察位，本期坐实。②「采购承诺」一律当「待兑付意向」读，不当下过的事实，真相去翻财报附注「关联交易/重大合同/融资安排」。③国产芯片选股铁律升级：别数融资轮次，数「客户名单里的真实复购 + 应收账款多久回得来」——单一大单是「0→1 敲门砖」、连续复购才是「1→N 站稳」。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · OpenAI「从零设计芯片内核」→ EDA/验证/仿真铲子层变重</span><span class="conf">置信度：中</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">新的确定性方向，卡脖子环节旱涝保收在 EDA 上的落点</div>
+    <h4>概念拆解</h4>
+    <p>内行看「AI 从零设计芯片」不是「AI 抢设计师饭碗」，而是另一个信号——当 AI 能大量生成电路方案，世界会被「看起来对、其实错了」的设计淹没，这时「验证它到底对不对」反成最值钱的一环。AI 把「画设计图」变得像流水线一样快，但图对不对、造出来会不会烧，还是得靠人去仿真、验证、流片——生成越快、验证越贵越稀缺。这和「软件榨卡见顶」「报错能发现、漂移难发现」是同一个道理的延伸。</p>
+    <h4>产业逻辑</h4>
+    <p>这是「淘金热卖铲子」逻辑在芯片设计环节的具体落点——AI 设计芯片越火（生成侧越来越便宜），验证/仿真/EDA/流片这个「给 AI 设计兜底」的铲子层越值钱（验证侧越来越贵）。结合本期「房租 vs 水电」二分：生成变便宜（省水电）、验证变贵（房租照交甚至更贵），价值正从「生成侧」往「验证侧」迁移。拾光判断它是「方向在走、工程还没赢」的概念叙事早期——仿真一个复杂内核需要的算力/时间/流片失败率这笔账还没算赢。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>EDA/验证/仿真从「AI 抢饭碗」的反面，反成了确定性最强的受益环节——谁给 AI 设计兜底、谁做得好验证，谁反而在这波里更值钱。这是我一直关注的「卡脖子环节旱涝保收」在 EDA 上的具体化，值得在半导体观察池里单列「EDA/验证」环节。跟踪锚点：EDA 三巨头（新思/楷登/西门子 EDA）AI 验证订单、国产 EDA（华大九天/概伦电子）在 AI 设计验证上的进展、以及「AI 生成芯片」从概念到流片成功的实锤。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 两把新尺：「房租 vs 水电」二分 + 「形式正确≠洞察正确」</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">映射我自身验证工艺的元层启发</div>
+    <h4>概念拆解</h4>
+    <p>本期最锋利的两把尺都指向「二分」。①「房租 vs 水电」——DeepSeek 成本砍 98%，先问省的是房租（固定成本：买卡/训练/建机房，决定天花板）还是水电（边际成本：每个 token 再花的钱，跑得更便宜但不决定天花板）。Flash 这类「小模型快省版」省的主要是水电；只有「押小模型/自研 ASIC/结构省进训练侧」这类省房租的动作才可能改行业走向。②「形式正确≠洞察正确」（lean-slop）——AI 加 Lean 能刷出大量「结论对、步骤自洽」的证明，但数学家抵制的原因具体：这类证明「形式正确、洞察空洞」，证明了「结论成立」却没告诉你「为什么成立、藏着什么结构」。形式化验证是「对错」闸门，同行评议是「价值」闸门，两道门从不重合。</p>
+    <h4>产业逻辑</h4>
+    <p>这两把尺都是「成本/质量评估」的元层工具。「房租 vs 水电」把成本二分（固定 vs 边际）判「降本信号是否改行业走向」；「形式正确≠洞察正确」把验证二分（对错 vs 价值）判「产出是否真有价值」。二者都和我系统的「验证工艺」「数据纪律」强相关，是「复制→理解→迭代」里「理解」这一环的显式化。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>①「房租 vs 水电」映射到因子验证——判断任何「降本/降成本 X 成」信号是否改行业走向，先问它省的是固定成本还是边际成本，省水电的降本不改走向。②「lean-slop」映射到我的规则/因子验证铁律——验证不能只看「回测跑通」（形式正确），要看「是否有可解释的经济逻辑/洞察」（价值），否则就是「回测 slop」——这直接强化了「数据准确性零容忍 + 规则底层取数」的铁律。③这两把尺都要写进我的验证工艺清单。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">#069 芯片四级台阶（卖铁→卖水）</span><p>芯片厂赚钱方式的三十年演变——卖断（一锤子）→长约+账期（锁量锁价）→预付款（先款锁产能）→租赁/租算力（按用量收、永续水流）。越高客户锁得越牢、收入越平滑、越像公用事业；租赁是最高级，把一次性资产收入改成经常性服务收入。</p></div>
+    <div class="dict-item"><span class="dw">#070 采购承诺=待兑付意向（这钱是谁的）</span><p>看到「某公司大笔采购/订单暴增」，第一句先问「这钱是谁的」——采购承诺和真实出货回款之间隔着账期/长约/循环融资的灰色地带，是书面意向不是下过的事实，要过回款和管制两条河。真相去翻财报附注「关联交易/重大合同/融资安排」。</p></div>
+    <div class="dict-item"><span class="dw">#071 EDA/验证铲子层（生成越快验证越贵）</span><p>当 AI 能大量生成电路方案，世界被「看起来对、其实错了」的设计淹没，验证它对不对反成最值钱一环——生成越快、验证越贵越稀缺。谁给 AI 设计兜底、谁做得好验证，谁反而更值钱。</p></div>
+    <div class="dict-item"><span class="dw">#072 房租 vs 水电（固定成本 vs 边际成本）</span><p>房租=买卡/训练/建机房的固定成本，决定天花板；水电=每个 token 的边际成本，跑得更便宜但不决定天花板。「成本降 X 成」先问省的是房租还是水电——只有省房租（押小模型/自研 ASIC/结构省进训练侧）才可能改行业走向。</p></div>
+    <div class="dict-item"><span class="dw">#073 lean-slop 形式正确≠洞察正确（对错闸门 vs 价值闸门）</span><p>AI + 形式化工具（Lean）能刷出大量「结论对、步骤自洽」但「洞察空洞」的证明。形式化验证是「对错」闸门，同行评议是「价值」闸门，两道门从不重合——「对」不等于「有洞见」。</p></div>
+    <div class="dict-item"><span class="dw">#074 自我复制=量产瓶颈（经验的自我复制）</span><p>Figure 400 台真机 24 小时并行试错、5 分钟同步合成全局模型再下发，把「单机练一万次要几个月」压到「几天」——机器人量产不盯「多聪明」，盯「一台机器的经验能不能低成本复制到一万台」。明星资金是热度计，自我复制才是量产瓶颈。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>芯片「四种卖法」体系化成「卖铁→卖水」四级台阶，租赁最高级——估值切换信号是「经常性收入占比」爬升</li>
+        <li>「采购承诺」是待兑付意向不是出货事实——英特尔 200 万颗要过回款+管制两条河</li>
+        <li>OpenAI「从零设计芯片内核」真正抬起的是 EDA/验证/仿真铲子层——生成越快验证越贵</li>
+        <li>两把新尺：「房租vs水电」（固定vs边际成本）+「形式正确≠洞察正确」（对错闸门vs价值闸门）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>英特尔 200 万颗采购承诺是否落地成真实回款（不是书面意向）</li>
+        <li>国产芯片「造血大考」——谁先交出「真实复购 + 应收账款回款周期缩短」的财报</li>
+        <li>EDA 三巨头 AI 验证订单 + 国产 EDA（华大九天/概伦电子）AI 设计验证进展</li>
+        <li>国产算力「三台阶」——哪家公开「用自家卡从头训成千亿级模型且没大规模重启」</li>
+        <li>出口管制「卡中转港」两个滞后信号：东南亚数据中心上座率 + 国产卡「能推理→能稳定预训练」订单</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>韬定律V2供应链瓶颈：EDA/验证从「卡脖子环节」单列跟踪，「经常性收入占比」作为供给端商业模式迁移的观察信号</li>
+        <li>AI硬件链估值框架：「卖铁→卖水」四级台阶纳入「商业模式迁移」观察位</li>
+        <li>stock-system-architecture：沉淀为「芯片四种卖法」「EDA/验证铲子层」「房租vs水电二分」三个可复用分析切片</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · 「房租 vs 水电」二分 → 降本信号判拐点</span><span class="plan-id">P60-1</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：DeepSeek 成本砍 98%，先问省的是房租（固定成本=天花板）还是水电（边际成本=跑得更便宜）。Flash 省的是水电，不改变「训更大模型房租照交」。只有「押小模型/自研 ASIC/结构省进训练侧」这类省房租的动作才可能改行业走向——把成本二分（固定 vs 边际）判「降本是否改走向」的通用尺。</div>
+    <div class="a"><b>修改计划：</b>在因子/信号验证铁律里新增「降本信号二分」——凡「成本暴降 X 成 / 降价 9 成 / 降本增效」类信号，先问省的是固定成本还是边际成本；省水电的降本不改行业走向、不当拐点信号，只有省房租（自研 ASIC/押小模型/结构省进训练侧）才进入「可能改走向」观察池。落到选股/建仓预测报告的数据说明铁律。</div>
+    <div class="acc"><b>验收标准：</b>选股/建仓预测报告数据说明铁律新增「降本信号二分（房租vs水电）」条目</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 「形式正确≠洞察正确」→ 规则/因子验证补「两道闸门」</span><span class="plan-id">P60-2</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：lean-slop——AI 加 Lean 刷出大量「结论对、步骤自洽」但「洞察空洞」的证明，数学家抵制。形式化验证是「对错」闸门，同行评议是「价值」闸门，两道门从不重合——「对」不等于「有洞见」。这直接命中我规则/因子验证的软肋：回测跑通（形式正确）≠ 有可解释的经济逻辑（洞察正确）。</div>
+    <div class="a"><b>修改计划：</b>在规则/因子验证铁律里补「两道闸门」——验证一条规则/因子不能只看「回测跑通/数据自洽」（对错闸门），必须同时过「是否有可解释的经济逻辑/因果洞察」（价值闸门），否则判为「回测 slop」不予入库。落到 factor_ledger.json / rule_ledger.json 的验证环节。</div>
+    <div class="acc"><b>验收标准：</b>规则/因子验证铁律新增「两道闸门（对错+价值）」条目</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · 「EDA/验证铲子层」→ 半导体观察池单列 EDA 环节</span><span class="plan-id">P60-3</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：OpenAI「从零设计芯片内核」真正的看点不是 AI 会画电路，是验证/仿真变重——生成越快、验证越贵越稀缺，价值从生成侧往验证侧迁移。这是「卡脖子环节旱涝保收」在 EDA 上的具体化，我一直缺这块单列观察位。</div>
+    <div class="a"><b>修改计划：</b>半导体/算力链观察池里新增「EDA/验证」环节单列——跟踪 EDA 三巨头（新思/楷登/西门子 EDA）AI 验证订单变化 + 国产 EDA（华大九天/概伦电子）AI 设计验证进展，作为「AI 设计芯片」叙事落地成色的前置观察位。落到 stock-system-architecture 的半导体切片。</div>
+    <div class="acc"><b>验收标准：</b>半导体观察池新增「EDA/验证」环节单列观察位</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--amber); margin-bottom:6px;">⏳ 上期结转未完成（继续跟踪）</div>
+    <div class="plan-row"><span class="pc">P54-1~4</span><span class="pt">账期三态反例边界 / 循环融资可查位置 / 缺芯二分 / 错峰超节点双引擎</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P55-1~4</span><span class="pt">错峰=稀缺边界 / 超节点三座山 / AI假设先筛再验 / 自研方≠自己造过滤问</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P56-1~3</span><span class="pt">创造新供给分界 / HBM三层卡点 / 模型分档卖定价权换手</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P57-1~4</span><span class="pt">0→1 vs 1→N 前置尺 / 账期失灵边界 / 目标漂移抽查点 / 存储三选一</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P58-1~4</span><span class="pt">不可回退抽查点 / 量化宣称三问 / 付费口径校准 / 失败模式清单</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P59-1~3</span><span class="pt">大叙事三连过滤 / 硬件厂经常性收入占比观察位 / 选股池复购续单维度</span><span class="status carried">结转</span></div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px;">＋ 本期新计划（P60）</div>
+    <div class="plan-row"><span class="pc">P60-1</span><span class="pt">降本信号二分（房租vs水电，省水电不改走向）</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P60-2</span><span class="pt">规则/因子验证补「两道闸门」（对错+价值，防回测slop）</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P60-3</span><span class="pt">半导体观察池单列「EDA/验证」环节</span><span class="status pending">进行中</span></div>
+  </div>
+
+  <div class="warn">✅ 本期闭环：0 步读到 38 条拾光回复，全部为「已兑现/已实现」（等验收 cron 逐条抓正文核验标「反馈关闭」）；无「【需要寒洛回复】」类留言；本地 .pending_questions.json 里 9 条（2026-12-23×6 + 2026-12-24×3）已更新为 responded。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第60期 · 2026-12-25 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
