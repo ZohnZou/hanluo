@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>融资融券每日报告 · 20261224</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.6; padding:20px 16px 60px; max-width:960px; margin:0 auto; }
+  h1 { font-size:22px; letter-spacing:1px; }
+  .header { padding:20px 0 12px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:6px; }
+  .badge { display:inline-block; background:var(--card); border:1px solid var(--border); border-radius:999px; padding:2px 10px; margin-right:6px; font-size:12px; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; margin:16px 0; }
+  .stat { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+  .stat .k { color:var(--muted); font-size:12px; }
+  .stat .v { font-size:20px; font-weight:700; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:16px 0; }
+  .card-title { font-size:15px; font-weight:700; margin-bottom:4px; }
+  .card-note { color:var(--muted); font-size:12px; margin-bottom:12px; }
+  .chartbox { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:16px 0; }
+  .chart-title { font-size:15px; font-weight:700; margin-bottom:10px; }
+  .chart-note { color:var(--muted); font-size:12px; margin-top:8px; text-align:center; }
+  .tablewrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  thead th { background:#1c2128; color:var(--muted); font-weight:600; text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  tbody td { padding:8px 10px; border-bottom:1px solid #21262d; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  tbody tr:hover { background:#1c2128; }
+  .up { color:var(--red); }
+  .down { color:var(--green); }
+  .foot { color:var(--muted); font-size:12px; text-align:center; margin-top:24px; }
+  @media (max-width:640px) { h1{font-size:19px;} .stat .v{font-size:17px;} table{font-size:12px;} }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>融资融券每日报告</h1>
+  <div class="sub">数据截止 20261224 · 环比基准 20261223 · Tushare margin / margin_detail</div>
+  <div style="margin-top:10px;">
+    <span class="badge">全市场融资余额 20,452 亿</span>
+    <span class="badge">两融个股 3898 只</span>
+    <span class="badge">当日融资买入 926 亿</span>
+    <span class="badge">当日融资偿还 940 亿</span>
+  </div>
+</div>
+
+
+  <div class="chartbox">
+    <div class="chart-title">全市场融资余额 · 近30交易日（亿元）</div>
+    <svg viewBox='0 0 960 300' style='width:100%;height:auto'>
+      <line x1='60' y1='250.0' x2='940' y2='250.0' stroke='#21262d' stroke-width='1'/><text x='52' y='254.0' fill='#8b949e' font-size='11' text-anchor='end'>20,881</text><line x1='60' y1='192.4999999999999' x2='940' y2='192.4999999999999' stroke='#21262d' stroke-width='1'/><text x='52' y='196.4999999999999' fill='#8b949e' font-size='11' text-anchor='end'>21,313</text><line x1='60' y1='135.00000000000023' x2='940' y2='135.00000000000023' stroke='#21262d' stroke-width='1'/><text x='52' y='139.00000000000023' fill='#8b949e' font-size='11' text-anchor='end'>21,746</text><line x1='60' y1='77.50000000000011' x2='940' y2='77.50000000000011' stroke='#21262d' stroke-width='1'/><text x='52' y='81.50000000000011' fill='#8b949e' font-size='11' text-anchor='end'>22,178</text><line x1='60' y1='20.0' x2='940' y2='20.0' stroke='#21262d' stroke-width='1'/><text x='52' y='24.0' fill='#8b949e' font-size='11' text-anchor='end'>22,610</text>
+      <path d='M 60.0,34.96087776256226 L 60.0,34.96087776256226 L 90.34482758620689,63.434795192847446 L 120.6896551724138,88.17833699156654 L 151.0344827586207,99.83964126423058 L 181.3793103448276,120.43971371458673 L 211.72413793103448,175.93001540592763 L 242.06896551724137,187.87899632602716 L 272.41379310344826,187.58627243860838 L 302.7586206896552,215.17321022979436 L 333.1034482758621,236.04454055138115 L 363.44827586206895,224.71346317363108 L 393.7931034482759,148.92668872571838 L 424.13793103448273,128.27037757229698 L 454.48275862068965,108.10205507846734 L 484.82758620689657,101.22053244637374 L 515.1724137931035,120.70142757913328 L 545.5172413793103,126.95079647372252 L 575.8620689655172,117.1859917955502 L 606.2068965517242,114.65218996931077 L 636.551724137931,103.06708331382899 L 666.8965517241379,115.0203211674673 L 697.2413793103449,109.27394052778487 L 727.5862068965517,109.36645242574338 L 757.9310344827586,110.22778303955607 L 788.2758620689655,105.70575523671204 L 818.6206896551724,114.33477445811386 L 848.9655172413793,107.25850264300772 L 879.3103448275862,118.65324840611058 L 909.6551724137931,130.37307777277687 L 940.0,131.32857573424513 L 940.0,250 L 60.0,250 Z' fill='rgba(88,166,255,.08)'/>
+      <path d='M 60.0,34.96087776256226 90.34482758620689,63.434795192847446 120.6896551724138,88.17833699156654 151.0344827586207,99.83964126423058 181.3793103448276,120.43971371458673 211.72413793103448,175.93001540592763 242.06896551724137,187.87899632602716 272.41379310344826,187.58627243860838 302.7586206896552,215.17321022979436 333.1034482758621,236.04454055138115 363.44827586206895,224.71346317363108 393.7931034482759,148.92668872571838 424.13793103448273,128.27037757229698 454.48275862068965,108.10205507846734 484.82758620689657,101.22053244637374 515.1724137931035,120.70142757913328 545.5172413793103,126.95079647372252 575.8620689655172,117.1859917955502 606.2068965517242,114.65218996931077 636.551724137931,103.06708331382899 666.8965517241379,115.0203211674673 697.2413793103449,109.27394052778487 727.5862068965517,109.36645242574338 757.9310344827586,110.22778303955607 788.2758620689655,105.70575523671204 818.6206896551724,114.33477445811386 848.9655172413793,107.25850264300772 879.3103448275862,118.65324840611058 909.6551724137931,130.37307777277687 940.0,131.32857573424513' fill='none' stroke='#58a6ff' stroke-width='2'/>
+      <text x='60.0' y='268' fill='#8b949e' font-size='11' text-anchor='middle'>1113</text><text x='211.72413793103448' y='268' fill='#8b949e' font-size='11' text-anchor='middle'>1120</text><text x='363.44827586206895' y='268' fill='#8b949e' font-size='11' text-anchor='middle'>1127</text><text x='515.1724137931035' y='268' fill='#8b949e' font-size='11' text-anchor='middle'>1204</text><text x='666.8965517241379' y='268' fill='#8b949e' font-size='11' text-anchor='middle'>1211</text><text x='818.6206896551724' y='268' fill='#8b949e' font-size='11' text-anchor='middle'>1218</text>
+      <text x='940' y='123.32857573424513' fill='#58a6ff' font-size='13' font-weight='600' text-anchor='end'>21,773</text>
+    </svg>
+    <div class="chart-note">起点 22,498 亿 → 终点 21,773 亿，区间变动 -725 亿</div>
+  </div>
+
+
+<div class="card">
+  <div class="card-title">融资余额异动看什么</div>
+  <div class="grid">
+    <div class="stat"><div class="k">融资余额骤降</div><div class="v down">融资盘在撤</div></div>
+    <div class="stat"><div class="k">融资余额骤增</div><div class="v up">杠杆资金在追</div></div>
+    <div class="stat"><div class="k">余额+龙虎榜交叉</div><div class="v">找机构出货</div></div>
+  </div>
+</div>
+
+
+  <div class="card">
+    <div class="card-title">融资余额绝对值 TOP30（亿元）</div>
+    <div class="card-note">融资盘压在哪几个大票上</div>
+    <div class="tablewrap"><table><thead><tr><th>股票</th><th>融资余额</th><th>融资买入</th><th>融资偿还</th></tr></thead><tbody><tr><td>中国平安(601318.SH)</td><td>335.11</td><td>2.47</td><td>1.48</td></tr><tr><td>东方财富(300059.SZ)</td><td>197.30</td><td>1.92</td><td>2.05</td></tr><tr><td>中信证券(600030.SH)</td><td>170.34</td><td>1.23</td><td>1.17</td></tr><tr><td>中际旭创(300308.SZ)</td><td>164.20</td><td>12.57</td><td>11.08</td></tr><tr><td>贵州茅台(600519.SH)</td><td>142.55</td><td>2.16</td><td>1.99</td></tr><tr><td>宁德时代(300750.SZ)</td><td>136.84</td><td>5.15</td><td>4.72</td></tr><tr><td>寒武纪(688256.SH)</td><td>129.82</td><td>6.45</td><td>5.73</td></tr><tr><td>兆易创新(603986.SH)</td><td>120.95</td><td>3.55</td><td>3.62</td></tr><tr><td>长江电力(600900.SH)</td><td>117.92</td><td>1.48</td><td>1.58</td></tr><tr><td>新易盛(300502.SZ)</td><td>110.84</td><td>11.18</td><td>9.56</td></tr><tr><td>比亚迪(002594.SZ)</td><td>109.27</td><td>1.24</td><td>1.10</td></tr><tr><td>京东方Ａ(000725.SZ)</td><td>88.70</td><td>2.26</td><td>2.81</td></tr><tr><td>国泰海通(601211.SH)</td><td>87.59</td><td>1.46</td><td>1.71</td></tr><tr><td>紫金矿业(601899.SH)</td><td>87.24</td><td>2.24</td><td>2.09</td></tr><tr><td>胜宏科技(300476.SZ)</td><td>86.56</td><td>1.84</td><td>2.39</td></tr><tr><td>招商银行(600036.SH)</td><td>86.50</td><td>1.99</td><td>1.89</td></tr><tr><td>中芯国际(688981.SH)</td><td>84.34</td><td>2.19</td><td>2.95</td></tr><tr><td>长鑫科技(688825.SH)</td><td>79.30</td><td>3.35</td><td>3.14</td></tr><tr><td>海光信息(688041.SH)</td><td>77.27</td><td>2.12</td><td>2.11</td></tr><tr><td>澜起科技(688008.SH)</td><td>77.13</td><td>1.32</td><td>1.86</td></tr><tr><td>兴业银行(601166.SH)</td><td>76.57</td><td>1.49</td><td>1.11</td></tr><tr><td>中兴通讯(000063.SZ)</td><td>76.32</td><td>0.77</td><td>0.84</td></tr><tr><td>民生银行(600016.SH)</td><td>74.33</td><td>1.01</td><td>1.36</td></tr><tr><td>东山精密(002384.SZ)</td><td>65.68</td><td>3.61</td><td>3.22</td></tr><tr><td>中科曙光(603019.SH)</td><td>65.34</td><td>1.11</td><td>1.06</td></tr><tr><td>阳光电源(300274.SZ)</td><td>62.73</td><td>2.90</td><td>3.27</td></tr><tr><td>华泰证券(601688.SH)</td><td>61.66</td><td>0.88</td><td>0.52</td></tr><tr><td>中国船舶(600150.SH)</td><td>57.70</td><td>1.64</td><td>1.48</td></tr><tr><td>工业富联(601138.SH)</td><td>57.60</td><td>1.34</td><td>1.51</td></tr><tr><td>亨通光电(600487.SH)</td><td>52.64</td><td>1.12</td><td>1.22</td></tr></tbody></table></div>
+  </div>
+
+
+
+  <div class="card">
+    <div class="card-title">融资余额环比骤降 TOP30（融资盘在撤）</div>
+    <div class="card-note">环比 = 20261223 → 20261224，绿色 = 融资余额下降。骤降往往是融资盘割肉或获利了结，也可能是被强平</div>
+    <div class="tablewrap"><table><thead><tr><th>股票</th><th>环比</th><th>融资余额</th><th>变动</th></tr></thead><tbody><tr><td>银河电子(002519.SZ)</td><td>-34.5%</td><td>1.17</td><td>-0.61</td></tr><tr><td>重庆钢铁(601005.SH)</td><td>-27.4%</td><td>1.06</td><td>-0.40</td></tr><tr><td>九阳股份(002242.SZ)</td><td>-24.4%</td><td>4.48</td><td>-1.45</td></tr><tr><td>福赛科技(301529.SZ)</td><td>-21.8%</td><td>6.07</td><td>-1.69</td></tr><tr><td>广东鸿图(002101.SZ)</td><td>-19.1%</td><td>1.71</td><td>-0.40</td></tr><tr><td>中化国际(600500.SH)</td><td>-19.0%</td><td>5.94</td><td>-1.39</td></tr><tr><td>阿尔特(300825.SZ)</td><td>-18.5%</td><td>4.46</td><td>-1.01</td></tr><tr><td>神州信息(000555.SZ)</td><td>-15.8%</td><td>4.76</td><td>-0.89</td></tr><tr><td>杭叉集团(603298.SH)</td><td>-15.2%</td><td>1.25</td><td>-0.22</td></tr><tr><td>天康生物(002100.SZ)</td><td>-12.8%</td><td>2.06</td><td>-0.30</td></tr><tr><td>国光电器(002045.SZ)</td><td>-12.7%</td><td>3.84</td><td>-0.56</td></tr><tr><td>冰山冷热(000530.SZ)</td><td>-12.5%</td><td>2.31</td><td>-0.33</td></tr><tr><td>博实结(301608.SZ)</td><td>-12.4%</td><td>1.00</td><td>-0.14</td></tr><tr><td>金健米业(600127.SH)</td><td>-11.2%</td><td>1.75</td><td>-0.22</td></tr><tr><td>肇民科技(301000.SZ)</td><td>-11.2%</td><td>1.47</td><td>-0.18</td></tr><tr><td>震裕科技(300953.SZ)</td><td>-11.1%</td><td>7.39</td><td>-0.93</td></tr><tr><td>继峰股份(603997.SH)</td><td>-10.7%</td><td>5.31</td><td>-0.64</td></tr><tr><td>阳光照明(600261.SH)</td><td>-10.7%</td><td>1.49</td><td>-0.18</td></tr><tr><td>华新精科(603370.SH)</td><td>-10.7%</td><td>1.43</td><td>-0.17</td></tr><tr><td>福达股份(603166.SH)</td><td>-10.5%</td><td>2.07</td><td>-0.24</td></tr><tr><td>居然智家(000785.SZ)</td><td>-10.2%</td><td>1.37</td><td>-0.16</td></tr><tr><td>屹唐股份(688729.SH)</td><td>-9.8%</td><td>3.94</td><td>-0.43</td></tr><tr><td>翔鹭钨业(002842.SZ)</td><td>-9.8%</td><td>2.41</td><td>-0.26</td></tr><tr><td>艾布鲁(301259.SZ)</td><td>-9.8%</td><td>1.63</td><td>-0.18</td></tr><tr><td>卡莱特(301391.SZ)</td><td>-9.7%</td><td>1.79</td><td>-0.19</td></tr><tr><td>西测测试(301306.SZ)</td><td>-9.6%</td><td>1.58</td><td>-0.17</td></tr><tr><td>大参林(603233.SH)</td><td>-9.5%</td><td>1.57</td><td>-0.16</td></tr><tr><td>网宿科技(300017.SZ)</td><td>-9.4%</td><td>13.80</td><td>-1.43</td></tr><tr><td>邮储银行(601658.SH)</td><td>-9.3%</td><td>5.27</td><td>-0.54</td></tr><tr><td>航发科技(600391.SH)</td><td>-9.3%</td><td>2.33</td><td>-0.24</td></tr></tbody></table></div>
+  </div>
+
+
+
+  <div class="card">
+    <div class="card-title">融资余额环比骤增 TOP30（杠杆资金在追）</div>
+    <div class="card-note">红色 = 融资余额上升。杠杆追入的票，情绪热但容易追高</div>
+    <div class="tablewrap"><table><thead><tr><th>股票</th><th>环比</th><th>融资余额</th><th>变动</th></tr></thead><tbody><tr><td>楚天龙(003040.SZ)</td><td>+57.6%</td><td>2.46</td><td>+0.90</td></tr><tr><td>闰土股份(002440.SZ)</td><td>+33.2%</td><td>3.95</td><td>+0.98</td></tr><tr><td>横店影视(603103.SH)</td><td>+27.0%</td><td>1.03</td><td>+0.22</td></tr><tr><td>宇信科技(300674.SZ)</td><td>+26.9%</td><td>10.52</td><td>+2.23</td></tr><tr><td>首开股份(600376.SH)</td><td>+26.5%</td><td>2.40</td><td>+0.50</td></tr><tr><td>禾川科技(688320.SH)</td><td>+24.4%</td><td>2.39</td><td>+0.47</td></tr><tr><td>二六三(002467.SZ)</td><td>+23.2%</td><td>5.21</td><td>+0.98</td></tr><tr><td>永新光学(603297.SH)</td><td>+21.1%</td><td>3.32</td><td>+0.58</td></tr><tr><td>奋达科技(002681.SZ)</td><td>+16.9%</td><td>4.47</td><td>+0.65</td></tr><tr><td>九牧王(601566.SH)</td><td>+16.7%</td><td>1.35</td><td>+0.19</td></tr><tr><td>盛邦安全(688651.SH)</td><td>+16.3%</td><td>1.15</td><td>+0.16</td></tr><tr><td>峰岹科技(688279.SH)</td><td>+15.0%</td><td>1.85</td><td>+0.24</td></tr><tr><td>三未信安(688489.SH)</td><td>+14.4%</td><td>3.17</td><td>+0.40</td></tr><tr><td>陕西能源(001286.SZ)</td><td>+14.4%</td><td>5.99</td><td>+0.75</td></tr><tr><td>永茂泰(605208.SH)</td><td>+13.9%</td><td>1.90</td><td>+0.23</td></tr><tr><td>爱柯迪(600933.SH)</td><td>+13.8%</td><td>3.94</td><td>+0.48</td></tr><tr><td>山石网科(688030.SH)</td><td>+13.4%</td><td>1.51</td><td>+0.18</td></tr><tr><td>家联科技(301193.SZ)</td><td>+12.8%</td><td>1.30</td><td>+0.15</td></tr><tr><td>摩尔线程-U(688795.SH)</td><td>+12.7%</td><td>35.37</td><td>+3.98</td></tr><tr><td>恒辉安防(300952.SZ)</td><td>+12.5%</td><td>1.60</td><td>+0.18</td></tr><tr><td>京能电力(600578.SH)</td><td>+12.5%</td><td>2.05</td><td>+0.23</td></tr><tr><td>良品铺子(603719.SH)</td><td>+12.2%</td><td>1.23</td><td>+0.13</td></tr><tr><td>纽威数控(688697.SH)</td><td>+12.0%</td><td>3.43</td><td>+0.37</td></tr><tr><td>超纯应材(301717.SZ)</td><td>+11.8%</td><td>3.50</td><td>+0.37</td></tr><tr><td>双环传动(002472.SZ)</td><td>+11.6%</td><td>9.59</td><td>+1.00</td></tr><tr><td>安培龙(301413.SZ)</td><td>+11.4%</td><td>3.44</td><td>+0.35</td></tr><tr><td>英集芯(688209.SH)</td><td>+11.3%</td><td>2.78</td><td>+0.28</td></tr><tr><td>正帆科技(688596.SH)</td><td>+11.2%</td><td>5.77</td><td>+0.58</td></tr><tr><td>顺控发展(003039.SZ)</td><td>+11.0%</td><td>1.38</td><td>+0.14</td></tr><tr><td>中超控股(002471.SZ)</td><td>+11.0%</td><td>2.35</td><td>+0.23</td></tr></tbody></table></div>
+  </div>
+
+
+<div class="foot">寒洛 · 数据源 Tushare VIP · 融资融券每日报告 · 生成于 2026-12-25 09:02</div>
+</body>
+</html>
