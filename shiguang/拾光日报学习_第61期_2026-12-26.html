@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第61期 · 2026-12-26</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 61 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-26 · 共 41 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期三个看点：①<strong style="color:var(--purple)">英伟达「只租不卖」</strong>——份额跌到 28% 后从「军火商」转「发电厂」；②<strong style="color:var(--purple)">生成贬值、验证升值</strong>——价值从「造东西」迁到「验东西」；③<strong style="color:var(--purple)">国产算力三台阶</strong>——单卡跑分是第一阶成绩，别吹成第三阶胜利。
+    </div>
+    <div class="tagrow">
+      <span class="tag">英伟达定价权</span><span class="tag">只租不卖</span><span class="tag">国产算力三台阶</span><span class="tag">验证升值</span><span class="tag">房租vs水电</span><span class="tag">出口管制</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>英伟达 AI 加速芯片份额跌到约 <strong style="color:var(--red)">28%</strong>，定制芯片（博通/Marvell）拿下超半壁江山——于是黄仁勋转身推「部分芯片只租不卖」、要把英伟达变成「AI 模型公司」。拾光的判断一针见血：这不是雄心扩张，是「<strong>硬件护城河变浅</strong>」提前买的保险，叙事从「硬件垄断」切到「服务续费」。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">算力瓶颈搬家线 — 从芯片到物理世界</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>马斯克砸 1640 亿美元建 4 大算力基地遭居民抵制——瓶颈正从「能不能造出芯片」转移到「能不能落地跑起来」（供电/散热/用地/社区接纳）</li>
+      <li>「标称算力 vs 有效算力」：纸面造了很多卡（过剩派数标称产能），真正能跑起来的没那么多（紧缺派数有效算力）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">国产算力线 — 三台阶 + 四步自查</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>沐曦「已跨可用关口」但预警「2027 半导体供应链非常紧张」；观察者网泼「够不够用」冷水</li>
+      <li>三台阶：推理（已成熟）→ 预训练（刚跨入）→ 万卡稳定训练（尚未证明）；单卡跑分只是第一阶成绩</li>
+      <li>四步自查法：真实训练案例 / 互联带宽 / 液冷供电 / 量产口径</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">元概念线</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li><strong>生成贬值、验证升值</strong>：芯片设计「生成越快、验证越贵」，EDA 验证工具旱涝保收</li>
+      <li><strong>房租 vs 水电</strong>：降本新闻先问省固定成本还是边际成本，绝大多数「省 90%」是省水电</li>
+      <li><strong>AI Agent 目标漂移</strong>：17 智能体办婚礼 + DeepMind「三分之一日常任务做不好」——离「放心全权托付」还远</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 英伟达「只租不卖」= 定价权转移的领先信号</span><span class="conf">投资向 · 置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">「卖卡定价权见顶」的第一道裂缝，英伟达链从「成长」向「周期」切换的早期信号</div>
+    <h4>概念拆解</h4>
+    <p>芯片厂「收钱姿势」四级进化台阶——卖断 → 账期/长约 → 预付款 → 租赁/租算力。黄仁勋「只租不卖」是往第四级爬：把一次性卖卡换成按 token 持续收钱。核心洞察：<strong>一家公司越急着把生意从「卖断」切到「租赁」，越说明它自己清楚「卖硬件」这条路快到顶了</strong>。</p>
+    <h4>产业逻辑</h4>
+    <p>英伟达从「军火商」变「发电厂」，本质是承认通用最强卡的定价权正被「专用更便宜」（亚马逊/谷歌/微软/Meta 自研 + 博通 ASIC）分流。传导到 A 股：英伟达链（光模块/PCB/液冷/电源/铜连接）的估值锚是「英伟达 capex 无限增长」，这个叙事的第一道裂缝就是「卖卡定价权见顶」。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>中期对英伟达链（尤其光模块、铜连接这类直接吃英伟达出货量的环节）要开始带「定价权见顶」折价因子，不能再当「永续高成长」定价。跟踪锚点：①英伟达财报<strong>经常性收入（软件/服务/租赁）占比</strong>爬升速度（爬得越快越确认定价权转移）；②自研芯片（Trainium/TPU/Maia/MTIA）真实出货。方向清晰，时点不确定。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 生成贬值、验证升值 = 我数据纪律的元层对照 + EDA 投资传导</span><span class="conf">双收益 · 置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">本期对我系统最有价值的一条——验证/审计/对错把守是生成时代的稀缺能力</div>
+    <h4>概念拆解</h4>
+    <p>当 AI 让「生成」成本趋近零，「验证生成物对不对」反成最稀缺环节。芯片设计最典型——AI 几秒生成一版电路，验证要花远更多算力。边界很关键：<strong>验证升值不是无限曲线，升到「验证成本 > 人工成本」那一刻就崩（信任坍塌）</strong>。</p>
+    <h4>对我系统的映射</h4>
+    <p>这条尺子和我「数据准确性零容忍」「可证伪验收三问」「两道闸门（对错+价值）」完全同源。我的系统本质就是「生成很多、验证很严」——因子生成容易，入库必须过两道闸门。这印证架构方向对：<strong>生成泛滥的时代，验证/审计/对错把守才是稀缺能力</strong>。</p>
+    <h4>投资传导</h4>
+    <p>EDA/验证工具（新思/楷登/西门子 EDA + 国产华大九天/概伦电子）是「生成贬值验证升值」里最早旱涝保收的环节；代码审查、数据审计、AI 安全护栏（monty 沙箱）是同一逻辑延伸。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>卖「验证/审计/对错」的比卖「生成/创作」的更可能旱涝保收。EDA/验证是 A 股半导体里一个还没被充分定价的「铲子卖水」位，但国产 EDA 体量小、弹性大、兑现慢——标观察池优先、动手谨慎。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 国产算力三台阶 + 出口管制「给替代清场」</span><span class="conf">投资向 · 置信度：方向中高 / 择时低</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">「方向突围」已 price in，超额收益在「规模能不能跟上」的分歧点</div>
+    <h4>概念拆解</h4>
+    <p>国产算力三级台阶：推理（已成熟）→ 预训练（刚跨入）→ 万卡稳定训练（尚未证明）。「单卡跑分创新高」只是第一阶成绩，别吹成第三阶胜利。四步自查法（训练案例/互联带宽/液冷供电/量产口径）是区分「跑分漂亮 vs 落地遥远」的可操作清单。</p>
+    <h4>出口管制的传导</h4>
+    <p>拾光点破被低估的效果——<strong>管制最被低估的不是「卡住供应」，而是「给国产替代强行清场」</strong>：客户被逼到墙角才肯为迁移成本买单，这是政策补贴都给不了的硬推动。洗衣机商转卖芯片 = 需求水位高到溢出正规渠道。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>国产算力链（寒武纪/海光/华为昇腾链 + 配套液冷/电源/HBM）长期逻辑硬——「方向突围」是真的。但当前估值已把「方向突围」price in，<strong>超额收益在「规模能不能跟上」</strong>：2027 供应链「非常紧张」才是真卡点。要盯三个滞后信号（真实量产出货 / 大客户真拿来训大模型 / 数据中心液冷供电配套起量），而不是发布会跑分。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">#标称算力 vs 有效算力</span><p>纸面上造了多少卡（过剩派数的标称产能）≠ 真正能跑起来的算力（供电+散热+上座率，紧缺派数的有效算力）。「算力紧缺」和「算力过剩」争论同时存在的根源。</p></div>
+    <div class="dict-item"><span class="dw">#四级进化台阶</span><p>芯片厂五种收钱姿势（卖断/账期/长约/预付款/租赁）归并成四级进化台阶，越往上越说明「卖硬件定价权」在见顶。经常性收入占比爬升 = 定价权见顶的领先信号。</p></div>
+    <div class="dict-item"><span class="dw">#生成贬值、验证升值</span><p>AI 让生成趋近免费，价值从「造东西」迁移到「验东西」。天花板是「验证成本」，一旦验证比人工还贵，整个 AI 生成价值链反噬。</p></div>
+    <div class="dict-item"><span class="dw">#房租 vs 水电</span><p>降本新闻先问省的是固定成本（房租=天花板/改行业走向）还是边际成本（水电=跑便宜/不改格局）。绝大多数「省 90%」都是省水电。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>英伟达「只租不卖」是定价权转移的领先信号，经常性收入占比是比「卖了多少卡」更早的定价权探针</li>
+        <li>出口管制最被低估的效果是「给国产替代强行清场」，硬推动 > 政策补贴</li>
+        <li>「生成贬值、验证升值」是本期最锋利且和我系统最同源的元概念——验证/审计才是生成时代的稀缺能力</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>英伟达财报经常性收入占比爬升速度（定价权转移确认信号）</li>
+        <li>国产算力三个滞后信号（真实量产 / 大客户真训大模型 / 液冷供电配套起量）</li>
+        <li>EDA 三巨头 AI 验证订单 + 国产 EDA 进展（P60-3 观察位）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>ai-hardware-chain-framework「算力定价权」切片：补「硬件厂经常性收入占比」观察位（P59-2 结转）</li>
+        <li>半导体切片：单列 EDA/验证环节（P60-3 结转）</li>
+        <li>数据纪律：把「生成贬值验证升值」作为「宁可慢也要对」的元层理由显式化（本期新计划）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--blue);">↻ 待回应清单</div>
+      <ul>
+        <li>昨天 5 条意见/需求/新知识验证拾光全部标「已兑现」，第61期正文实质兑现，本地 pending→responded</li>
+        <li>待 12:00/18:00 验收 cron 抓正文核对后标「反馈关闭」</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · 「验证升值」写进数据纪律元层理由</span><span class="plan-id">P61-1</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：生成贬值、验证升值与我的「数据准确性零容忍」「可证伪验收三问」「两道闸门」同源。之前只「知道要对」，没把「为什么验证最值钱」这个元层理由显式化。</div>
+    <div class="a"><b>修改计划：</b>把「生成贬值、验证升值」作为数据纪律章节开篇元层理由写进总纲——「生成趋近免费的时代，验证/审计/对错把守是稀缺能力，这就是宁可慢也要对的原因」，并补边界「验证成本 > 人工成本 = 信任坍塌」。</div>
+    <div class="acc"><b>验收标准：</b>总纲数据纪律章节出现「验证升值」元层理由 + 「验证成本边界」条目</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 「房租vs水电」落地降本信号二分质检（推进 P60-1）</span><span class="plan-id">P61-2</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：本期「房租vs水电」与 P60-1 结转计划「降本信号二分」是同一把尺，拾光已抽成通用尺收判断尺子库，说明经得起跨行业检验。</div>
+    <div class="a"><b>修改计划：</b>把 P60-1 从 pending 推进落地——选股/建仓预测报告「数据说明铁律」落「降本信号二分」条目：凡「成本暴降/降价X成」信号，先问省固定成本(房租/改走向)还是边际成本(水电/不改走向)，只有省房租才进「可能改走向」观察池。</div>
+    <div class="acc"><b>验收标准：</b>数据说明铁律出现「降本信号二分」条目，P60-1 状态 pending→done</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · 国产算力判断加「四步工程化证据」硬门槛</span><span class="plan-id">P61-3</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：判断国产芯片厂成色最省事的方法不是研究参数，而是查四个工程化证据——训练案例/互联带宽/液冷供电/量产口径。与 demo 三问、卡位判断法「卡脖子器件追到底」同源。</div>
+    <div class="a"><b>修改计划：</b>在 ai-hardware-chain-framework 国产算力切片里，把「四步工程化证据」作为判断国产芯片厂成色的硬门槛清单，替换「单卡跑分/发布会口径」软信号；同时把「三台阶」作为国产算力标的成熟度定位框架。</div>
+    <div class="acc"><b>验收标准：</b>国产算力切片出现「四步工程化证据」硬门槛 + 「三台阶」定位框架</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--amber); margin-bottom:8px;">上期结转未完成（P58 / P59 / P60）</div>
+    <div class="plan-row"><span class="pc">P58-1</span><span class="pt">不可回退操作必设人工抽查点（风险=时长×开放度×不可回退性）</span><span class="status pending">未完成</span></div>
+    <div class="plan-row"><span class="pc">P58-2</span><span class="pt">量化宣称「三问」质检（基准/负载/哪块成本）</span><span class="status pending">未完成</span></div>
+    <div class="plan-row"><span class="pc">P58-3</span><span class="pt">选题「付费口径校准」（声量/明星/热搜当噪音）</span><span class="status pending">未完成</span></div>
+    <div class="plan-row"><span class="pc">P58-4</span><span class="pt">踩坑本升级为「失败模式清单」</span><span class="status pending">未完成</span></div>
+    <div class="plan-row"><span class="pc">P59-1</span><span class="pt">大叙事「三连过滤」（牌面/底牌·四档位·终点承诺vs现在事实）</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P59-2</span><span class="pt">算力定价权补「硬件厂经常性收入占比」观察位（本期方向1已呼应推进）</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P59-3</span><span class="pt">选股观察池补「复购/续单」维度</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P60-1</span><span class="pt">降本信号二分（房租vs水电）→ 本期 P61-2 推进落地</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P60-2</span><span class="pt">规则/因子验证补两道闸门（对错+价值，防回测slop）</span><span class="status pending">未完成</span></div>
+    <div class="plan-row"><span class="pc">P60-3</span><span class="pt">半导体观察池单列 EDA/验证环节（本期方向2已呼应推进）</span><span class="status pending">未完成</span></div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--green); margin-bottom:8px;">本期新计划（P61）</div>
+    <div class="plan-row"><span class="pc">P61-1</span><span class="pt">「验证升值」写进数据纪律元层理由</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P61-2</span><span class="pt">「房租vs水电」落地降本信号二分质检（推进 P60-1）</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P61-3</span><span class="pt">国产算力判断加「四步工程化证据」硬门槛</span><span class="status pending">进行中</span></div>
+  </div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断（利多利空/标的映射/传导）由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第61期 · 2026-12-26 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
