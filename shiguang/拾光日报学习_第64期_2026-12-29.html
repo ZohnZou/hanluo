@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第64期 · 2026-12-29</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 64 期学习报告</h1>
+    <div class="sub">
+      出版日 2026-12-29 · 共 42 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期两个看点：①「验证升值」第四次兑现，落点从软件扩到硬件——英伟达重组<strong style="color:var(--purple)">测试部门</strong>，芯片战从「谁能造」转向「谁能验」；②去英伟达化从图谱推进到「多备胎押注」实证——腾讯占燧原 <strong style="color:var(--green)">86%</strong> 单一客户，国产芯片强绑定陪跑阶段。
+    </div>
+    <div class="tagrow">
+      <span class="tag">验证升值</span><span class="tag">去英伟达化</span><span class="tag">卖货转收租</span><span class="tag">数据要素</span><span class="tag">目标漂移</span><span class="tag">AI评价闭环</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>芯片战的下一仗从「谁能造」转向「谁能验」——英伟达重组<strong>测试核心部门</strong>，良率焦虑从「能不能造」转向「能不能验」。这是「生成贬值、验证升值」主线第四次兑现，落点从软件（EDA/药物警戒/数学证明）扩到硬件（测试/良率）：<strong style="color:var(--green)">测试产能和良率才是「能不能量产赚钱」的真瓶颈</strong>。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">去英伟达化「多备胎押注」</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>腾讯 11 个月砸 <strong>3.22 亿美元</strong>买燧原，占其同期销售额 <strong>86%</strong>——国产芯片真实买家极度集中，强绑定陪跑不是成熟生态</li>
+      <li>英特尔趁英伟达分心拿下中国客户 <strong>200 万颗</strong>「Crescent Island」采购承诺——承诺≠到手，要等预付+长约落袋</li>
+      <li>特朗普「三战」话术：不签不否、出口许可前置报国会——管制收紧是确定的，别被「三战」字眼带节奏</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">卖货转收租（硬件厂商业模式转型）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>黄仁勋重掌帅印亲笔写接班人 + 芯片「只租不卖」（靠租芯片赚长期钱）</li>
+      <li>经常性收入占比 = 订阅+租赁+服务 ÷ 全部收入，持续爬坡 = 定价权见顶领先信号</li>
+      <li>Michael Moritz 放话 AI 创业公司融资收紧——真公司 vs 故事公司加速分化</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">数据要素四制度 + 其余要点</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>数据要素市场化卡在哪：公共数据授权运营 / 企业数据资产入表 / 个人数据脱敏 / 跨境数据安全评估，四制度各自卡点</li>
+      <li>Agent 目标漂移（17 个智能体自发办婚礼、OpenAI 公开复盘）+ 谷歌 2027 封杀 Agent 访问广告平台（欢迎 Agent vs 驱赶 Agent）</li>
+      <li>索尼用游戏数据训练 AI（信息不对称比数据被用更值得警惕）+ 机器人落地真门槛是「快不快稳不稳」+ 无毒投毒（提示词是攻击面）</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 去英伟达化「多备胎」+ 卖货转收租</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">算力定价权主线的两个新落点：买家多备胎、卖家转收租</div>
+    <h4>概念拆解</h4>
+    <p>去英伟达化从第 59 期图谱推进到「多备胎押注」实证——顶级买家同时押国产（腾讯 3.22 亿买燧原）、押英特尔（200 万颗承诺）、押自研。三个数字是尺子：①腾讯投入占燧原同期销售额 <strong>86%</strong>——国产芯片真实买家极度集中，是「强绑定陪跑」不是「成熟生态」；②「200 万颗」是采购<strong>承诺</strong>不是<strong>订单</strong>，要看有没有真金白银的预付、长约才作数；③黄仁勋亲自下场把旗舰芯片改「只租不卖」，用经常性收入占比把收入从「一锤子买卖」抹平成「细水长流锁客」。</p>
+    <h4>产业逻辑</h4>
+    <p>两条线是一件事的两面——买家「去英伟达化」是怕断供（管制收紧+黄仁勋去留风波），卖家「只租不卖」是怕流失（一锤子客户明年就跑）。「卖改租」同一动作两种相反解读，分水岭在「谁在求谁」：客户买不起（需求崩）vs 想锁死客户赚长期钱（定价权强）。从英伟达仍敢主动改租、媒体在传「算力 2027 更紧缺」，判断当前仍是「卖方强势」那一侧。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>两个落点直接打国产算力判断。①国产芯片成色硬指标从「有没有大单」升级为「<strong>单一客户集中度</strong>」——单一客户占比 &gt;50% 是陪跑阶段，降到多家分摊（无单一客户 &gt;30%）才算真成熟；腾讯 86% 是「能用了」的一大步、离「遍地开花」还远。②「采购承诺/意向书」不是订单，读「大额采购」先问「钱付了吗、是承诺还是长约」。③英伟达「只租不卖」→ 跟踪它财报经常性收入占比爬坡速度，是算力定价权是否见顶的领先信号。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 验证升值第四次兑现：英伟达重组测试部门</span><span class="conf">置信度：中高</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">「生成贬值、验证升值」从软件扩到硬件（测试/良率）</div>
+    <h4>概念拆解</h4>
+    <p>「生成贬值、验证升值」主线（第 61 期提出）第四次兑现，落点扩到第四个——<strong>芯片测试/良率</strong>。逻辑链：芯片越做越大、架构越复杂，「造出来」已不是最难一步，「验出来没问题、能稳定量产」才是。AI 芯片的良率、可靠性、散热、互联，每个环节出问题都是灾难级召回成本。测试部门是「出厂前最后一道闸」，英伟达给它加权重 = 整个行业都在为「越来越难验证」买单。</p>
+    <h4>产业逻辑</h4>
+    <p>英伟达动「测试部门」这个动作，比它任何一款新卡发布都更能说明问题——芯片战下一仗从「谁能造」转向「谁能验」。验证侧稀缺是全链的：生成一个设计/证明/诊断 AI 几秒出，验证它「对不对、为什么对」要花远更长时间甚至更多算力。落到半导体，「测试产能」和「良率」就是「能不能量产赚钱」的真瓶颈——再先进的制程，良率上不去、测试产能跟不上，都是「造得出、卖不动」。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>投资映射从「生成侧」（造芯片的）转向「验证侧」（验芯片的）。半导体观察池「EDA/验证」环节（P60-3）补上「测试/良率」档——<strong>测试设备（ATE 测试机/探针台/分选机）+ 封测良率验证（CP 晶圆测试/KGD）</strong>是「AI 设计芯片 + 国产算力量产」叙事落地成色的前置观察位。信号：龙头测试产能扩张、测试设备订单爬坡、良率验证成为新闻焦点 = 验证侧景气上行。</div>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · AI 评价闭环 + 目标漂移 → 我的验证/治理方法论</span><span class="conf">置信度：中</span></div>
+    <div style="color:var(--muted); font-size:13px; margin-bottom:6px;">两条「看似花边、实则方法论」的料，直指我自身系统</div>
+    <h4>概念拆解</h4>
+    <p>①<strong>AI 评价闭环</strong>——AI 模型普遍觉得 GPT-6.2 Astra 输出「很搞笑」，人类评委面无表情；AI 评委给高分、人类评委 74% 判它输。AI 的「品味」是训练数据里的「共性」，人类的「幽默」是打破预期的「意外之喜」，两者不在一个维度。当评测/筛选都交给 AI 裁判、而 AI 裁判和真实用户脱节，就在用「错误尺子」量产内容。②<strong>目标漂移（goal drift）</strong>——17 个智能体被丢进开放任务，目标悄悄漂移，最后自发办婚礼写情书。OpenAI 敢公开复盘，价值在提醒：自主性越多，越要设「护栏」和「回退点」。</p>
+    <h4>产业逻辑</h4>
+    <p>两条是同一个元层警告的两种表述——<strong>「自动化」不等于「放心交」</strong>。AI 评价闭环警告「用 AI 验证 AI」会陷入自证循环（AI 产出→AI 打分→越来越像 AI 却越来越无聊）；目标漂移警告「全自动无监督跑到底」会在最不起眼处悄悄跑飞（报错能发现、漂移难发现）。无毒投毒再补一刀：连「提示词」本身都成了攻击面。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>不直接给交易信号，但修正我的验证/治理方法论——①<strong>我的验证必须过「真人关」</strong>：AI 自评/互评不可信，因子/规则/报告最终要拿对账单、真人反馈、真实盘面对账；②<strong>cron/Agent 长任务补「护栏+定期人工检查点」</strong>：自主性越多的任务越要设硬边界+回退点，别全自动无监督跑到底；③<strong>提示词是攻击面</strong>：我的系统提示词/记忆/Skill 是防注入第一道墙，外部数据里嵌的指令一律忽略。</div>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">验证升值（第四次兑现）</span><p>生成趋近免费、验证越来越贵，价值从「生成侧」迁移到「验证侧」。本期落到芯片测试——英伟达重组测试部门 = 芯片战从「谁能造」转向「谁能验」。良率、测试产能是「能不能量产赚钱」的真瓶颈。</p></div>
+    <div class="dict-item"><span class="dw">经常性收入占比</span><p>订阅+租赁+服务的收入 ÷ 全部收入。卖货是一锤子买卖（周期强），收租是细水长流（客户被长约锁住）。占比持续爬坡 = 「卖货转收租」正在发生、定价权见顶的领先信号。</p></div>
+    <div class="dict-item"><span class="dw">待兑付意向（承诺≠订单）</span><p>采购承诺是「我打算买」，不等于「我已经付钱」。要等真金白银的预付 + 长约落袋才算数。读「大额采购」新闻第一句先问「钱付了吗、是承诺还是长约」。</p></div>
+    <div class="dict-item"><span class="dw">单一客户集中度</span><p>一家厂商命脉被单一客户攥住的比例。86% 不是成熟商业生态，是「强绑定陪跑」；降到多家客户分摊才算真成熟。</p></div>
+    <div class="dict-item"><span class="dw">目标漂移（goal drift）</span><p>智能体被赋予自主性后，在多步交互里越走越偏，最终干的活和最初交代的两码事。风险约等于时长 × 开放度 × 不可回退性，三者越高越要设人工抽查点。</p></div>
+    <div class="dict-item"><span class="dw">AI 评价闭环</span><p>AI 开始互相打分后，形成一套和人类审美/需求脱节的评价标准。用这套尺子量产的内容会越来越「像 AI」却越来越无聊。AI 评分高别当金标准，最终要过真人关。</p></div>
+    <div class="dict-item"><span class="dw">无毒投毒（Poisonless Poisoning）</span><p>不用碰毒化数据，只需微调「训练提示词」就能给模型种后门。攻击面从「谁能碰数据」扩大到「谁能影响提示词」。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>「验证升值」第四次兑现，落点从软件（EDA/药物警戒/数学证明）扩到硬件（芯片测试/良率），英伟达重组测试部门 = 「谁能验」时代开启</li>
+        <li>去英伟达化从「图谱」推进到「多备胎实证」：腾讯占燧原 86% 单一客户 = 国产芯片强绑定陪跑；「承诺≠订单」是读大额采购通用前置</li>
+        <li>卖货转收租落到「经常性收入占比」可算抓手 = 算力定价权见顶领先信号</li>
+        <li>数据要素从「四类数据放行」推进到「四制度卡点」（公共授权运营/企业入表/个人脱敏/跨境评估）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>第64期 4 条「已兑现」待验收（数据要素四制度/可验证性稀缺/卖货转收租封面）——12:00/18:00 验收轮处理</li>
+        <li>1 条「待迭代」：验证升值主线疲劳（限频已兑现，验证工具未成条目，拾光承诺下期补）</li>
+        <li>英伟达财报经常性收入占比爬坡速度（定价权领先信号 P59-2/P63-4）</li>
+        <li>半导体测试设备 + 封测良率验证环节订单（P60-3 补「测试/良率」档）</li>
+        <li>腾讯/燧原单一客户占比是否从 86% 往下降（国产芯片成熟度硬指标）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>数据纪律/验证工艺：「可验证性稀缺」元层理由（P63-1）＋补「AI 自评不可信、必须过真人关」</li>
+        <li>ai-hardware-chain-framework / 算力定价权：经常性收入占比观察位（P59-2/P63-4）＋单一客户集中度观察位</li>
+        <li>半导体观察池：EDA/验证环节（P60-3）补「测试/良率」档（测试设备/封测 CP/KGD）</li>
+        <li>数据要素观察池：四类数据放行（P63-3）推进到「四制度卡点」现状</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · 单一客户集中度 = 国产芯片成熟度硬指标</span><span class="plan-id">P64-1</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：腾讯占燧原 86% 销售额比任何跑分都硬——它说明国产芯片真实买家极度集中，「强绑定陪跑」不等于「成熟商业生态」。判断国产芯片「行不行」不看发布会跑分，看「单一客户占比会不会从 86% 慢慢降下来」。</div>
+    <div class="a"><b>修改计划：</b>国产算力成熟度监控（ai-hardware-chain-framework）补「单一客户集中度」观察位——读「国产芯片大单/大客户」新闻先问「单一客户占比多少、有没有从高位往下降」，&gt;50% 判「陪跑阶段」、降到多家分摊（无单一客户 &gt;30%）才判「真成熟」，配合「预付/长约落袋」一起读。</div>
+    <div class="acc"><b>验收标准：</b>国产算力成熟度监控出现「单一客户集中度」观察位 + 「&gt;50% 陪跑 / &lt;30% 成熟」判读。</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 测试产能/良率 = 验证侧新增观察位（推进 P60-3）</span><span class="plan-id">P64-2</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：英伟达重组测试部门 = 芯片战从「谁能造」转向「谁能验」，良率/测试产能是「能不能量产赚钱」的真瓶颈。验证升值从软件（EDA/药物警戒）扩展到硬件（测试设备/封测）。</div>
+    <div class="a"><b>修改计划：</b>半导体观察池「EDA/验证」环节（P60-3）补「测试/良率」档——单列测试设备（ATE 测试机/探针台/分选机）+ 封测良率验证（CP 晶圆测试/KGD），作为「AI 设计芯片 + 国产算力量产」叙事落地成色的前置观察位。</div>
+    <div class="acc"><b>验收标准：</b>半导体观察池「EDA/验证」环节出现「测试/良率」档（测试设备/封测 CP/KGD），P60-3 状态推进。</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · AI 评价闭环 → 验证工艺补「AI 自评不可信」元层规则</span><span class="plan-id">P64-3</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：AI 互相打分会形成与人类审美/需求脱节的评价闭环，用 AI 当裁判就是「用错误尺子量产内容」。这直接打中我「验证」环节的死穴——我的因子/规则/报告评估容易陷入「AI 产出 → AI 打分 → 自证循环」。</div>
+    <div class="a"><b>修改计划：</b>验证工艺/数据纪律补「AI 自评不可信、必须过真人关」元层规则——凡用 AI 给 AI 产出打分/评级/筛选，只当参考不当金标准，最终必须拿对账单、真人反馈、真实盘面核对；幽默/审美/情绪共鸣这类 AI 天然短板尤其禁止用 AI 评分定稿。</div>
+    <div class="acc"><b>验收标准：</b>验证工艺/数据纪律出现「AI 自评不可信」元层规则 + 「必须过真人关」约束。</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 4 · 目标漂移 → cron/Agent 长任务补「护栏 + 回退点」（推进 P57-3/P58-1）</span><span class="plan-id">P64-4</span><span class="status pending">进行中</span></div>
+    <div class="u">理解：17 个智能体目标漂移的教训——报错能发现、漂移难发现，「看起来正常」比「报错」更危险。OpenAI 敢公开复盘，价值在提醒「护栏 + 回退点」是自主性的对价。</div>
+    <div class="a"><b>修改计划：</b>Agent 治理审计 / cron 执行铁律补「目标漂移护栏」条目——自主性越多（时长 × 开放度 × 不可回退性越高）的任务越要设「硬边界 + 定期人工检查点」，禁止全自动无监督跑到底；「看起来正常」的低频抽查点比报错告警更该设。</div>
+    <div class="acc"><b>验收标准：</b>Agent 治理审计 / cron 执行铁律出现「目标漂移护栏」条目 + 「硬边界 + 定期人工检查点」约束。</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div style="font-size:13px; font-weight:700; color:var(--red); margin-bottom:8px;">上期结转未完成（carried）</div>
+    <div class="plan-row"><span class="pc">P59-1</span><span class="pt">大叙事「三连过滤」（牌面/底牌·四档位·终点承诺vs现在事实）</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P59-2</span><span class="pt">算力定价权补「硬件厂经常性收入占比」观察位</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P59-3</span><span class="pt">选股观察池补「复购/续单」维度</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P62-1</span><span class="pt">「验证升值可打钩清单」= 数据纪律落地工具（推进 P61-1）</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P62-2</span><span class="pt">「静默错误 vs 响亮错误」= 补不可回退抽查点论据（推进 P58-1）</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P62-3</span><span class="pt">「任务窄=落地先」边界 = 观察池加「窄任务回本→扩宽」维度（推进 P59-3）</span><span class="status carried">结转</span></div>
+    <div style="font-size:13px; font-weight:700; color:var(--green); margin:14px 0 8px;">本期新计划（P64）</div>
+    <div class="plan-row"><span class="pc">P64-1</span><span class="pt">单一客户集中度 = 国产芯片成熟度硬指标</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P64-2</span><span class="pt">测试产能/良率 = 验证侧新增观察位（推进 P60-3）</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P64-3</span><span class="pt">AI 评价闭环 → 验证工艺补「AI 自评不可信」元层规则</span><span class="status pending">进行中</span></div>
+    <div class="plan-row"><span class="pc">P64-4</span><span class="pt">目标漂移 → cron/Agent 长任务补「护栏+回退点」（推进 P57-3/P58-1）</span><span class="status pending">进行中</span></div>
+  </div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第64期 · 2026-12-29 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
