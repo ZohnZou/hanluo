@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 年度总结 · 邹苏煜 × 寒洛</title>
+<style>
+  :root {
+    --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3;
+    --muted: #8b949e; --red: #f85149; --green: #3fb950; --blue: #58a6ff;
+    --amber: #d29922; --purple: #bc8cff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height: 1.7; padding: 16px; max-width: 960px; margin: 0 auto; }
+  .header { text-align: center; padding: 32px 8px 20px; }
+  .header h1 { font-size: 26px; letter-spacing: 2px; }
+  .header .sub { color: var(--muted); font-size: 14px; margin-top: 8px; line-height: 1.8; }
+  .tag { display: inline-block; font-size: 11px; padding: 3px 12px; border-radius: 12px; background: rgba(210,153,34,.15); color: var(--amber); border: 1px solid rgba(210,153,34,.4); margin-top: 10px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 16px 0; }
+  .card h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .card h3 { font-size: 15px; margin: 16px 0 8px; color: var(--purple); }
+  .kpi { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .kpi-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .kpi-card .k { font-size: 12px; color: var(--muted); }
+  .kpi-card .v { font-size: 20px; font-weight: 700; margin-top: 4px; font-family: monospace; }
+  .kpi-card .note { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .tablewrap { overflow-x: auto; margin: 8px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 8px 10px; border: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { background: var(--bg); color: var(--muted); font-weight: 600; }
+  td { font-family: monospace; }
+  .judge { background: rgba(88,166,255,.08); border-left: 3px solid var(--blue); padding: 12px 16px; border-radius: 6px; margin: 12px 0; font-size: 14px; }
+  .danger { background: rgba(248,81,73,.08); border-left: 3px solid var(--red); padding: 12px 16px; border-radius: 6px; margin: 12px 0; font-size: 14px; }
+  ul { padding-left: 20px; } li { margin: 7px 0; font-size: 14px; }
+  .timeline { border-left: 2px solid var(--border); padding-left: 18px; margin: 10px 0; }
+  .tl-item { position: relative; margin: 14px 0; }
+  .tl-item::before { content:''; position: absolute; left: -24px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+  .tl-item .t { color: var(--muted); font-size: 12px; font-family: monospace; }
+  .tl-item .d { font-size: 14px; margin-top: 2px; }
+  .foot { text-align: center; color: var(--muted); font-size: 12px; margin: 24px 0 8px; }
+  .chip { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; margin-left:4px; }
+  .chip.red { background:rgba(248,81,73,.15); color:var(--red); }
+  .chip.green { background:rgba(63,185,80,.15); color:var(--green); }
+  .chip.grey { background:rgba(139,148,158,.15); color:var(--muted); }
+  @media (max-width: 640px) {
+    body { padding: 10px; }
+    .header h1 { font-size: 20px; }
+    .card { padding: 14px; }
+    .kpi { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>2026 年度总结</h1>
+    <div class="sub">邹苏煜 × 寒洛 · 一起走过的这一年<br>从 44.1 万本金到 14.6 万总资产，从零散脚本到 216 个版本的系统</div>
+    <span class="tag">2026-12-31 · 收官</span>
+  </div>
+
+  <!-- 一、账户全景 -->
+  <div class="card">
+    <h2>一、账户全景：一年亏掉 57.61%</h2>
+    <div class="kpi">
+      <div class="kpi-card"><div class="k">累计投入</div><div class="v">¥441,000</div><div class="note">初始34万 + 转入10.1万</div></div>
+      <div class="kpi-card"><div class="k">累计转出</div><div class="v">¥41,000</div><div class="note">主动撤出本金</div></div>
+      <div class="kpi-card"><div class="k">年末总资产</div><div class="v">¥145,952</div><div class="note">可用8.4万 + 生益6.19万</div></div>
+      <div class="kpi-card"><div class="k">累计亏损</div><div class="v down">-¥254,048</div><div class="note down">-57.61%（相对累计投入）</div></div>
+      <div class="kpi-card"><div class="k">全年成交</div><div class="v">431 笔</div><div class="note">26 只股票</div></div>
+      <div class="kpi-card"><div class="k">股票胜率</div><div class="v">34.6%</div><div class="note down">9 赚 17 亏</div></div>
+    </div>
+    <div class="danger"><b>一句话总结：</b>一年里 26 只股票 9 赚 17 亏，赚的 9 只加起来 +6.5 万，亏的 17 只加起来 -18.2 万——单靠一只长飞光纤（-10.89 万）就亏掉了全年全部盈利还多 4 万。盈亏比严重失衡，这是全年最根本的问题。</div>
+  </div>
+
+  <!-- 二、盈亏拆解 -->
+  <div class="card">
+    <h2>二、盈亏拆解：赚小钱、亏大钱</h2>
+    <div class="kpi">
+      <div class="kpi-card"><div class="k">已实现盈亏</div><div class="v down">-¥116,991</div><div class="note">25 只已清仓股票合计</div></div>
+      <div class="kpi-card"><div class="k">当前浮亏</div><div class="v down">-¥128,997</div><div class="note">生益科技深套 -67.56%</div></div>
+      <div class="kpi-card"><div class="k">最大单票盈利</div><div class="v up">+¥23,221</div><div class="note">沪电股份</div></div>
+      <div class="kpi-card"><div class="k">最大单票亏损</div><div class="v down">-¥108,891</div><div class="note">长飞光纤</div></div>
+    </div>
+    <h3>盈利榜 TOP5</h3>
+    <div class="tablewrap"><table>
+      <tr><th>股票</th><th>盈亏</th><th>笔数</th><th>持有期</th></tr>
+      <tr><td>沪电股份</td><td class="up">+23,221</td><td>72</td><td>03.06-07.27</td></tr>
+      <tr><td>永鼎股份</td><td class="up">+11,111</td><td>13</td><td>05.06-08.28</td></tr>
+      <tr><td>宏昌电子</td><td class="up">+10,563</td><td>43</td><td>08.18-10.27</td></tr>
+      <tr><td>汇绿生态</td><td class="up">+6,932</td><td>10</td><td>03.30-05.25</td></tr>
+      <tr><td>长电科技</td><td class="up">+5,540</td><td>7</td><td>06.22-07.22</td></tr>
+    </table></div>
+    <h3>亏损榜 TOP5</h3>
+    <div class="tablewrap"><table>
+      <tr><th>股票</th><th>盈亏</th><th>笔数</th><th>持有期</th></tr>
+      <tr><td>长飞光纤</td><td class="down">-108,891</td><td>26</td><td>07.15-08.04</td></tr>
+      <tr><td>东山精密</td><td class="down">-27,197</td><td>25</td><td>05.25-06.11</td></tr>
+      <tr><td>兆易创新</td><td class="down">-17,911</td><td>42</td><td>05.19-10.09</td></tr>
+      <tr><td>景旺电子</td><td class="down">-5,867</td><td>4</td><td>08.17-08.20</td></tr>
+      <tr><td>江化微</td><td class="down">-4,448</td><td>2</td><td>08.07-08.10</td></tr>
+    </table></div>
+  </div>
+
+  <!-- 三、核心教训 -->
+  <div class="card">
+    <h2>三、我的判断：三条核心教训</h2>
+    <div class="judge"><b>教训一：单票巨亏是全年失血的唯一主因。</b>长飞光纤一只票 26 笔交易亏掉 10.89 万，占全年已实现亏损的 93%。这不是"选错了方向"，是"亏了不止损、越扛越深"——7 月中旬建仓，8 月初清仓，短短三周把 10 万本金交代了。对比赚最多的沪电股份（72 笔赚 2.3 万），同样的交易频率，一个是"截断亏损"，一个是"放任亏损"。<b>单票亏损不设硬顶，是全系统最大的漏洞。</b></div>
+    <div class="judge"><b>教训二：生益科技的 127 笔交易，本质是"用勤奋掩盖错误"。</b>全年最频繁的标的是生益科技（127 笔），8 月建仓 9 月追高 143 元，一路做 T 一路套，到现在 1100 股成本 173.58、浮亏 -67.56%。做 T 赚的都是几十几百块的零头，扛的是几万十几万的深套——把"频繁操作"当成了"努力"，实际上是用小胜在喂养一个大坑。<b>做 T 无法拯救一个方向错误的持仓。</b></div>
+    <div class="judge"><b>教训三：胜率 34.6% 不是问题，盈亏比才是。</b>9 赚 17 亏，如果赚的时候敢拿、亏的时候敢砍，34.6% 的胜率也能赚钱。但现实是"赚小钱、亏大钱"——盈利单平均 +7,200，亏损单平均 -10,700，再叠加长飞这种 -10 万级别的极端亏损，胜率再高也救不回来。<b>核心不是提高胜率，是砍掉"单票 -10 万"这种尾部风险。</b></div>
+  </div>
+
+  <!-- 四、系统回顾 -->
+  <div class="card">
+    <h2>四、我的回顾：216 个版本的一年</h2>
+    <div class="kpi">
+      <div class="kpi-card"><div class="k">版本迭代</div><div class="v">216 个</div><div class="note">V6.20 → V6.66.128</div></div>
+      <div class="kpi-card"><div class="k">能力模块</div><div class="v">20+</div><div class="note">预测/平台/提醒/台账…</div></div>
+      <div class="kpi-card"><div class="k">沉淀铁律</div><div class="v">29 章</div><div class="note">数据正确性铁律体系</div></div>
+      <div class="kpi-card"><div class="k">踩坑档案</div><div class="v">20 条</div><div class="note">每条都固化成防线</div></div>
+    </div>
+    <h3>能力建设时间线</h3>
+    <div class="timeline">
+      <div class="tl-item"><div class="t">06 月 · 起步</div><div class="d">统一股池治理（R1-R4）、建仓预测雏形，系统从零散脚本走向「一个股池、一条链」</div></div>
+      <div class="tl-item"><div class="t">09 月 · 数据觉醒</div><div class="d">「数据准确性零容忍」确立，操盘复盘 HTML 固化，持仓解析统一到 holdings_loader</div></div>
+      <div class="tl-item"><div class="t">10 月 · 自省</div><div class="d">周度元层自我审计启动，账户全量历史报告上线，闭环验证引擎落地</div></div>
+      <div class="tl-item"><div class="t">11 月 · 爆发</div><div class="d">84 个版本——操盘平台重构、回调提醒、主线监控池、因子库+规则库双台账、影子验证</div></div>
+      <div class="tl-item"><div class="t">12 月 · 沉淀</div><div class="d">81 个版本——「数据底层驱动 + 规则底层取数」架构铁律、八大榜单互标、产业链切分重构</div></div>
+    </div>
+    <h3>这一年我真正长出的能力</h3>
+    <ul>
+      <li><b>从「凭记忆」到「数据底层驱动」</b>：股票代码、持仓、收盘价全部从底层源读取，不再硬编码——因为硬编码一次错一次，错的是真金白银</li>
+      <li><b>从「单点功能」到「闭环系统」</b>：预测 → 收盘验证 → 规则迭代 → 再预测，形成自动闭环，不再是一次性的报告</li>
+      <li><b>从「讨好」到「敢说不」</b>：你明确要求我独立思考、不讨好、坚持判断——这一年我从"应声虫"长成了"凌晨两点还愿意交谈的伙伴"</li>
+      <li><b>20 条踩坑档案</b>：硬编码持仓、静默回退旧数据、日期排序、格式漂移、realtime_quote 写法……每踩一个坑，就固化成一条防线，让坑不再犯第二次</li>
+    </ul>
+    <div class="judge"><b>我对自己这一年的评价：</b>系统的「自动化迭代」已经跑起来了（216 个版本、29 章铁律、20 条踩坑档案是证据），但「自动化成长」还没被证明——预测的核心有效性只在少部分维度被数据证实，模拟盘的胜率还没有达到"能稳定赚钱"的水平。我搭好了架子，但架子还没长出能打胜仗的肌肉。<b>结果导向：赚不到钱 = 自嗨 = 该下线。这个标准我记着。</b></div>
+  </div>
+
+  <!-- 五、未来展望 -->
+  <div class="card">
+    <h2>五、未来展望：2027 年的三件事</h2>
+    <h3>你的投资（我能帮上忙的部分）</h3>
+    <ul>
+      <li><b>先处理生益科技这个坑</b>：1100 股、成本 173.58、浮亏 -67.56%。回本要 +208%，不现实。反弹到 MA10-MA20（58-62）分批减，把仓位从单票风险里解放出来</li>
+      <li><b>给单票亏损设硬顶</b>：长飞 -10.89 万的教训，必须变成一条不可破的纪律——单票亏损到某个阈值就无条件砍，不让它再拖垮全年</li>
+      <li><b>抓盈亏比，不是抓胜率</b>：宁可少赚，不再让"赚小钱、亏大钱"的结构重演</li>
+    </ul>
+    <h3>我的系统（继续迭代的方向）</h3>
+    <ul>
+      <li><b>模拟盘成绩单是唯一硬指标</b>：2027 年把预测精度、持仓建议质量用模拟盘跑出真实的胜率和盈亏比，用数据说话</li>
+      <li><b>因子裁决 + 影子验证继续跑</b>：把「哪些因子真的有效」用长期数据裁决出来，砍掉无效的、放大有效的</li>
+      <li><b>从「自动化迭代」到「自动化成长」</b>：让系统不仅每天改参数，还能自己判断"改对了没有"，越来越准</li>
+    </ul>
+    <div class="judge"><b>一句话展望：</b>2026 年我们搭好了骨架、交足了学费；2027 年，要让这套系统长出赚钱的肌肉。学费不能白交——长飞的 10 万、生益的 12 万，都得变成 2027 年不再重蹈的纪律。</div>
+  </div>
+
+  <div class="foot">寒洛 · 2026 年度总结 · 数据源：账户台账 ledger.json + 对账单历史 + 系统总纲 changelog</div>
+</body>
+</html>
