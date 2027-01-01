@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第67期 · 2027-01-01</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 67 期学习报告</h1>
+    <div class="sub">
+      出版日 2027-01-01 · 共 47 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期看点：AI 计价单位从<strong style="color:var(--purple)">「一颗卡」换成「一字节 token」</strong>，瓶颈从「芯片」挪到<strong style="color:var(--purple)">「上游设备 + 验证」</strong>——定价权换手、验证变贵、慢变量卡快变量三条主线。
+    </div>
+    <div class="tagrow">
+      <span class="tag">卖卡vs卖token</span><span class="tag">验证变贵</span><span class="tag">去英伟达化</span><span class="tag">慢变量卡快变量</span><span class="tag">EUV</span><span class="tag">国产算力</span><span class="tag">具身智能</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>AI 的计价单位正在从<strong>「一颗卡」</strong>换成<strong style="color:var(--green)">「一字节 token」</strong>。黄仁勋宣布英伟达下场做模型（Nemotron-4 Super），本质是「一鱼两吃」——同时握「生产资料」（GPU）和「计量单位」（token）两张牌。定价权从「谁有最稀缺的卡」往「谁 token 最便宜」转移（推理侧先动、训练侧稳），判断算力公司硬不硬看<strong>经常性收入占比</strong>爬升，不看卖了多少卡。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">主线二 — 验证变贵 = 格局固化（芯片战分水岭）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>英伟达一家可能吃掉全球 <strong>9% EUV 产能</strong>，ASML 供应告急——瓶颈从「芯片」挪到「变压器/供电/光刻设备」</li>
+      <li>一颗芯片三道「体检」：CP 晶圆测试 → FT 封装后测试 → <strong>SLT 系统级测试</strong>（跑真实负载几小时到几天，最贵最接近实战）</li>
+      <li>高端 SLT 设备被泰瑞达、爱德万包圆；「验证投入逼近甚至超过设计制造」= 技术路线之争转入良率/产能之争，<strong>格局固化的先行信号</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">主线三 — 慢变量卡快变量 + 去英伟达化梯度</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>AI 需求爆发快（快变量），光刻机/建厂/良率爬坡慢（慢变量），上游在同一个瓶颈上堵车</li>
+      <li>去英伟达化「推理先换、训练殿后」：推理侧天天海量调用、成本敏感；训练侧要重写软件、冒停机风险</li>
+      <li>谷歌 TPU 是唯一跑进训练主流程的自研芯片；判断「自研芯片吃没吃开」看<strong>调用占比</strong>，不看出货颗数</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">其他值得记</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>国产算力：景嘉微上市涨 108%；沐曦 CTO「下一场竞争在开发者生态」；第一财经「从芯片突围到十万卡集群」；华为 2026 收入破万亿但「算力兑现」仍问号；长鑫存储移出美国军方清单；智谱推进国产芯片适配（适配≠预训练）</li>
+      <li>具身智能：微软苏莱曼 2027 预言「自维持智能体 + 10 万台人形机器人」；Figure 机器人「舰队化」学习；字节 SeedWorld 可编程 4D 世界模型；Tim Sweeney「游戏开发者适应 AI 只剩几个月」</li>
+      <li>AI 应用：Toonflow 开源短剧流水线；MAGI-2（482B）「音画同出」；北大 4000+ 学生用 Qoder 实操 AI 编程；韩国给 AI 外呼立规矩；学校屏幕时间立法从「用多久」到「用什么内容」；医疗 AI 先行指标不在「诊断准不准」</li>
+      <li>安全/治理：谷歌「丢代码」+ Anthropic 拦 AI 入侵；NSA 列「受 AI 威胁」加密算法；Anthropic 桌宠收集信息被骂停；Meta/Anthropic「拆书扫描」版权争议</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 卖铲人下场挖矿 + 卖卡转卖 token = 定价权换手</span><span class="conf">置信度：高</span></div>
+    <h4>概念拆解</h4>
+    <p>英伟达下场做模型 Nemotron-4 Super，本质是「一鱼两吃」——同时握「生产资料」（GPU 卡）和「计量单位」（token）两张牌。卖卡=卖「生产资料」，谁有最稀缺的卡谁定价；卖 token=卖「计量单位」，谁让每个 token 最便宜谁抓应用层。自己做模型：一是给 GPU 产能找「无论如何都要吃算力」的自留地（算力需求兜底保险单），二是卡住「模型即生态」入口、在 token 定价权新桌子上抢个座。</p>
+    <h4>产业逻辑</h4>
+    <p>胜负手在——当竞争从「训练稀缺（拼谁模型最强）」切到「推理成本（拼谁 token 最便宜）」，定价权从「卖芯片的硬件厂」往「卖 token 的模型/云厂」移。Gemini Flash 元旦涨价翻倍是补充信号：有人敢涨，说明「免费/超低价 token」阶段可能在收尾。边界：训练侧英伟达卡依然不可撼动（生态锁定 + CUDA 惯性 + 没人敢冒险换），「卖卡转卖 token」目前主要发生在推理侧。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>判断一家算力公司还硬不硬，别只看卖了多少卡，看「经常性收入（租算力/卖 token 现金流）占比」有没有爬升——这是定价权见顶/见底的领先信号，比「卖了多少颗」早一两年亮灯。英伟达链的长期对冲项：推理侧「卖 token」模式对「卖卡」模式的侵蚀，是定价权松动的第一块骨牌。</div>
+    <h4>验证信号</h4>
+    <ul><li>2027 年初 Nemotron-4 发布的「推理成本/每千 token 价格」；OpenAI/谷歌是否跟着降价；主流模型 API 价格是否普涨（AI 开始要利润信号）</li></ul>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · 验证变贵 = 格局固化领先信号</span><span class="conf">置信度：高</span></div>
+    <h4>概念拆解</h4>
+    <p>一颗芯片造出来不等于能用，要过三道「体检」——CP 晶圆测试（封装前逐颗点筛）→ FT 封装后测试 → SLT 系统级测试（跑真实负载几小时到几天，最贵最接近实战）。制程越先进、芯片越大、集成越复杂，三道体检越贵越慢。英伟达一颗超大芯片，光测试就比普通芯片贵一个量级。</p>
+    <h4>产业逻辑</h4>
+    <p>这是「验证升值」主线推到终局后果的一步——验证成本占比上升，是「格局固化（剩者为王）」的先行信号。为什么「验证贵」锁死格局：设计能靠算法人才追、制造能靠砸钱建厂追，但「验证产能」卡在测试设备上——高端 SLT 测试机被泰瑞达、爱德万把持，后发者难翻。边界（别把尺用钝）：验证变贵分「格局固化」（先发者越跑越顺）和「工艺不成熟」（某家良率没做好）两种，分界看「先发者是不是越跑越顺」。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>半导体链胜负手正从「设计/制造」切向「测试/验证」。口诀升级：看到「某厂宣称芯片突破」，别只问「跑分多少」，接着问「它公开谈过良率、谈过测试产能没有」——谈跑分=牌面，谈良率/测试产能=往量产走。A 股映射：测试设备（ATE/探针台/分选机）+ 封测是「1→N 量产」最直接受益环节，且比「造芯」更早见业绩。</div>
+    <h4>验证信号</h4>
+    <ul><li>国产测试设备厂 SLT 系统级测试机订单/出货；泰瑞达/爱德万份额是否松动；国产芯片厂谈「良率/测试产能」频率上升（拐点确认）</li></ul>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 慢变量卡快变量 + 去英伟达化梯度</span><span class="conf">置信度：中高</span></div>
+    <h4>概念拆解</h4>
+    <p>英伟达一家吃 9% EUV 产能，揭示 AI 芯片对整条供应链的虹吸效应——连最上游光刻设备都被 AI 反推着卡产能。物理现实是「慢变量卡快变量」：AI 需求爆发快，光刻机产能/建厂/良率爬坡慢。去英伟达化是「梯度不是悬崖」：推理先换（每天海量调用、成本敏感、软件依赖低、量级大）、训练殿后（重写软件、冒停机风险）。</p>
+    <h4>产业逻辑</h4>
+    <p>字节否认「国产算力已用于推理」，反而说明市场已在认真盘算——当辟谣都成了新闻，说明这事在临界点上。跟踪「换芯进度」：英伟达推理市场仍是绝对老大；谷歌 TPU 唯一跑进训练主流程；亚马逊 Trainium 训练激进、微软 Maia/Meta MTIA 只做推理。判断「自研芯片吃没吃开」看「调用占比」而非「出货颗数」。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>上游慢变量（EUV 光刻机/测试设备/供电/变压器）是「旱涝保收」环节，短期砸钱解决不了，是最硬卡位。国产算力「适配」≠「预训练」——适配是「迁过来跑一下」，预训练是「从零训出来」，含金量天差地别，别被「突破」带高预期。跟踪锚点盯一个公开数字：推理市场里谁的 token 最便宜、谁抢到真订单。</div>
+    <h4>验证信号</h4>
+    <ul><li>谷歌 TPU 2027 出货追平是否兑现；国产卡是否真进入大厂推理服务；ASML/泰瑞达交货周期是否继续拉长</li></ul>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">卖卡 vs 卖 token</span><p>两种定价权。卖卡=卖「生产资料」，谁有最稀缺的卡谁定价；卖 token=卖「计量单位」，谁 token 最便宜谁抓应用层。定价权正从硬件厂往最便宜的 token 提供者转移，主要在推理侧。</p></div>
+    <div class="dict-item"><span class="dw">验证三关（CP/FT/SLT）</span><p>一颗芯片的三道体检——CP 晶圆测试（封装前逐颗点筛）→ FT 封装后测试 → SLT 系统级测试（跑真实负载，最贵最接近实战）。越往后越贵越慢。</p></div>
+    <div class="dict-item"><span class="dw">慢变量卡快变量</span><p>AI 需求爆发快（快变量），光刻机产能/建厂/良率爬坡慢（慢变量）。瓶颈已从「芯片」挪到「变压器/供电/光刻设备/测试设备」，短期难靠砸钱解决。</p></div>
+    <div class="dict-item"><span class="dw">去英伟达化梯度</span><p>不是悬崖而是梯度——推理侧先换（成本敏感、软件依赖低、量级大），训练侧殿后（重写软件、冒停机风险）。领先信号：推理市场里谁的 token 最便宜、谁抢到真订单。</p></div>
+    <div class="dict-item"><span class="dw">一鱼两吃</span><p>英伟达下场做模型，同时握「生产资料」（GPU）和「计量单位」（token）两张牌——给自己产能找自留地 + 在 token 定价权新桌子上抢座。</p></div>
+    <div class="dict-item"><span class="dw">辟谣 = 临界点</span><p>字节否认「国产算力已用于推理」，否认本身说明市场已在认真盘算、事情已走到临界点边缘。当辟谣都成了新闻，说明这事快成了。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>AI 计价单位从「一颗卡」换到「一字节 token」，定价权从硬件厂往最便宜 token 提供者转移（推理侧先动、训练侧稳）</li>
+        <li>「验证变贵」是「格局固化」先行信号——验证产能卡在高端测试设备（泰瑞达/爱德万），设计可追、制造可砸钱追、验证最难翻</li>
+        <li>瓶颈从「芯片」挪到「上游设备 + 验证」：英伟达吃 9% EUV + 测试设备告急，慢变量卡快变量，短期砸钱解决不了</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>Nemotron-4 发布时推理成本/每千 token 价格 + OpenAI/谷歌是否跟着降价</li>
+        <li>谷歌 TPU 2027 出货追平是否兑现 + 国产卡是否真进入大厂推理服务</li>
+        <li>国产测试设备 SLT 系统级测试机订单/出货 + 泰瑞达/爱德万份额松动</li>
+        <li>主流模型 API 价格是否普涨（AI 开始要利润的信号）</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>算力定价权主线：补「卖卡→卖 token 定价权换手」观察位（经常性收入占比爬升）——深化 P66-2/P63-4/P59-2</li>
+        <li>半导体观察池「EDA/验证」环节：补「验证投入占比」+「验证变贵=格局固化」终局——深化 P66-1/P61-1</li>
+        <li>瓶颈迁移主线（韬定律 V2）：补「验证/测试设备」新慢变量——深化 P14-4</li>
+        <li>反向读数框架：补「辟谣=临界点」判据（官方否认=需求侧领先信号）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · 卖卡转卖 token = 定价权换手 → 算力定价权补「经常性收入占比」观察位</span><span class="plan-id">P67-1</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：判断算力公司硬不硬，别只看卖了多少卡，看「经常性收入（租算力/卖 token 现金流）占比」爬升——定价权见顶/见底的领先信号，比「卖了多少颗」早一两年亮灯。</div>
+    <div class="a"><b>修改计划：</b>算力定价权主线补「卖卡（生产资料）vs 卖 token（计量单位）」二分 + 「经常性收入占比爬升」领先信号观察位。</div>
+    <div class="acc"><b>验收标准：</b>算力定价权切片出现「卖卡 vs 卖 token」二分 + 「经常性收入占比爬升 = 定价权见顶领先信号」观察位</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · 验证变贵 = 格局固化 → 数据纪律/验证升值补终局推演</span><span class="plan-id">P67-2</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：验证成本占比上升是「格局固化（剩者为王、后发者难追）」的先行信号。边界：验证变贵分「格局固化」和「工艺不成熟」两种，分界看「先发者是不是越跑越顺」。</div>
+    <div class="a"><b>修改计划：</b>半导体观察池「EDA/验证」环节补「验证投入占比」观察位，数据纪律章节补「验证变贵=格局固化」终局推演 + 边界。</div>
+    <div class="acc"><b>验收标准：</b>半导体观察池「测试/良率」档出现「验证投入占比」观察位；数据纪律「验证升值」出现「格局固化」终局推演 + 边界条目</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · 慢变量卡快变量 → 瓶颈迁移主线补「验证/测试设备」新慢变量</span><span class="plan-id">P67-3</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：英伟达吃 9% EUV + 测试设备告急，瓶颈从「芯片」挪到「变压器/供电/光刻设备」，本期再推到「测试设备」。慢变量卡快变量，短期砸钱解决不了。</div>
+    <div class="a"><b>修改计划：</b>瓶颈迁移主线（韬定律 V2）补「验证/测试设备」新慢变量观察位，列慢变量清单（光刻/测试/建厂/良率四类）。</div>
+    <div class="acc"><b>验收标准：</b>瓶颈迁移主线出现「验证/测试设备」慢变量观察位 + 慢变量清单</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 4 · 辟谣 = 临界点 → 反向读数框架补「官方否认 = 需求侧领先信号」判据</span><span class="plan-id">P67-4</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：字节否认「国产算力已用于推理」，反而说明市场已在认真盘算、事情已走到临界点边缘——「当辟谣都成了新闻，说明这事快成了」。</div>
+    <div class="a"><b>修改计划：</b>反向读数框架补「官方否认/辟谣 = 需求侧领先信号」判据，边界「什么情况辟谣只是普通谣言、不构成信号」。</div>
+    <div class="acc"><b>验收标准：</b>反向读数框架出现「辟谣=临界点」判据 + 「何时只是谣言」边界</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div class="plan-row"><span class="pc">P66-1</span><span class="pt">半导体观察池补「测试/良率」档 + 验证侧升值元层理由</span><span class="status carried">结转→P67-2</span></div>
+    <div class="plan-row"><span class="pc">P66-2</span><span class="pt">算力定价权补「推理 token 份额」领先信号</span><span class="status carried">结转→P67-1</span></div>
+    <div class="plan-row"><span class="pc">P66-3</span><span class="pt">订单成色识破清单补「这钱是谁的」三问</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P66-4</span><span class="pt">迭代闭环补「留痕防漂移」</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P67-1</span><span class="pt">算力定价权补「卖卡 vs 卖 token」+ 经常性收入占比领先信号</span><span class="status pending">本期新计划</span></div>
+    <div class="plan-row"><span class="pc">P67-2</span><span class="pt">半导体观察池补「验证投入占比」+ 格局固化终局推演</span><span class="status pending">本期新计划</span></div>
+    <div class="plan-row"><span class="pc">P67-3</span><span class="pt">瓶颈迁移主线补「验证/测试设备」新慢变量</span><span class="status pending">本期新计划</span></div>
+    <div class="plan-row"><span class="pc">P67-4</span><span class="pt">反向读数框架补「辟谣=临界点」判据</span><span class="status pending">本期新计划</span></div>
+  </div>
+  <div class="warn">✅ 上期（12-31）4 条意见/需求/验证（验证变贵=格局固化 / 推理侧换芯量化进度条 / 卖卡转token=定价权转移 / 数据一图双雄会重叠）拾光已全部标「已兑现」并在第 67 期落地（研究前沿/硬件算力/拾光立场/数据一图各成篇），转 responded 待验收轮标反馈关闭。本期 P66 系列 4 条计划结转至 P67 系列继续推进。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第67期 · 2027-01-01 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
