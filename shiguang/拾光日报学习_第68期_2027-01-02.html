@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光日报学习 · 第68期 · 2027-01-02</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --card2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Microsoft YaHei','PingFang SC',sans-serif; line-height:1.7; padding:20px 16px 40px; max-width:960px; margin:0 auto; }
+  .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  .header .kicker { color:var(--purple); font-size:13px; letter-spacing:3px; margin-bottom:8px; }
+  .header h1 { font-size:26px; letter-spacing:1px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .header .tagrow { margin-top:12px; }
+  .tag { display:inline-block; font-size:11px; color:var(--blue); border:1px solid var(--border); border-radius:12px; padding:2px 10px; margin:2px 3px; }
+  h2.sec { font-size:18px; margin:28px 0 12px; padding-left:10px; border-left:3px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0; }
+  .hl { background:linear-gradient(135deg, rgba(188,140,255,.12), rgba(88,166,255,.08)); border:1px solid var(--purple); border-radius:12px; padding:18px; margin:14px 0; }
+  .hl .t { color:var(--purple); font-weight:700; font-size:15px; margin-bottom:8px; }
+  .hl p { font-size:14px; }
+  .dir { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin:14px 0; }
+  .dir .dh { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .dir .dn { font-size:16px; font-weight:700; }
+  .dir .conf { font-size:11px; color:var(--amber); border:1px solid var(--amber); border-radius:10px; padding:1px 8px; }
+  .dir h4 { font-size:13px; color:var(--blue); margin:12px 0 4px; }
+  .dir p, .dir li { font-size:14px; }
+  .dir ul { padding-left:20px; margin:4px 0; }
+  .judge { border-left:3px solid var(--blue); background:rgba(88,166,255,.06); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
+  .judge .jt { color:var(--blue); font-weight:700; font-size:12px; margin-bottom:3px; }
+  .dict { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  .dict-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .dict-item .dw { font-size:15px; font-weight:700; color:var(--amber); }
+  .dict-item p { font-size:13px; margin-top:6px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin:10px 0; }
+  .mini { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .mini .mt { font-size:13px; font-weight:700; color:var(--green); margin-bottom:6px; }
+  .mini ul { padding-left:18px; font-size:13px; }
+  .mini li { margin:4px 0; }
+  .epip { background:linear-gradient(135deg, rgba(210,153,34,.10), rgba(188,140,255,.06)); border:1px solid var(--amber); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .epip .eh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .epip .en { font-size:15px; font-weight:700; }
+  .epip .star { color:var(--amber); }
+  .epip .u { color:var(--muted); font-size:13px; margin:6px 0; }
+  .epip .a { font-size:13px; background:rgba(63,185,80,.08); border:1px solid var(--green); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .epip .a b { color:var(--green); }
+  .plan-id { font-family:monospace; font-size:11px; color:var(--purple); border:1px solid var(--purple); border-radius:8px; padding:0 7px; flex-shrink:0; }
+  .status { font-size:11px; border-radius:8px; padding:1px 8px; font-weight:700; flex-shrink:0; }
+  .status.pending { color:var(--amber); border:1px solid var(--amber); }
+  .status.done { color:var(--green); border:1px solid var(--green); }
+  .status.carried { color:var(--red); border:1px solid var(--red); }
+  .acc { font-size:13px; background:rgba(188,140,255,.07); border:1px dashed var(--purple); border-radius:8px; padding:8px 12px; margin-top:8px; }
+  .acc b { color:var(--purple); }
+  .plan-row { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); font-size:13px; flex-wrap:wrap; }
+  .plan-row:last-child { border-bottom:none; }
+  .plan-row .pt { font-weight:700; min-width:0; flex:1; overflow-wrap:anywhere; }
+  .plan-row .pc { color:var(--muted); font-size:11px; font-family:monospace; flex-shrink:0; }
+  .warn { border-left:3px solid var(--amber); background:rgba(210,153,34,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:16px 0; font-size:12px; color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:28px; border-top:1px solid var(--border); padding-top:14px; }
+  a { color:var(--blue); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:14px 12px 30px; }
+    .header h1 { font-size:21px; }
+    h2.sec { font-size:16px; }
+    .dir .dn { font-size:15px; }
+    .dir p, .dir li { font-size:13px; }
+    .hl p, .judge, .dict-item p, .epip .a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="kicker">拾光 · AI 视界日报 · 学习笔记</div>
+    <h1>第 68 期学习报告</h1>
+    <div class="sub">
+      出版日 2027-01-02 · 共 41 条情报 · 来源 <a href="https://zohnzou.github.io/shiguang/">zohnzou.github.io/shiguang</a><br>
+      本期看点：算力瓶颈从<strong style="color:var(--purple)">「设计」彻底挪到「交付」</strong>（四条慢车道），计价单位从「一颗卡」换成<strong style="color:var(--purple)">「一字节 token」</strong>且价格首次分化——供给侧框架第一次成体系。
+    </div>
+    <div class="tagrow">
+      <span class="tag">四条慢车道</span><span class="tag">卖卡vs卖token</span><span class="tag">token价格分化</span><span class="tag">EUV</span><span class="tag">HBM</span><span class="tag">隐私开关</span><span class="tag">辟谣临界点</span><span class="tag">国产算力</span>
+    </div>
+  </div>
+
+  <h2 class="sec">一、本期核心情报</h2>
+  <div class="hl">
+    <div class="t">⭐ 本期最该记住的一件事</div>
+    <p>算力瓶颈从<strong>「设计」</strong>彻底挪到<strong style="color:var(--green)">「交付」</strong>——钱砸得出芯片设计，砸不出时间。AI 芯片供给侧有<strong>四条慢车道</strong>：EUV 光刻（年）、测试 SLT（季到年）、晶圆厂建厂（2-4 年）、良率爬坡（月到年）。判断一家算力公司硬不硬，别看发布会跑分，看它有没有锁定<strong>光刻产能 + 测试设备 + 建厂进度 + 良率口径</strong>这四张可核对的表。</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--purple); margin-bottom:8px;">主线二 — 卖卡 vs 卖 token（定价权换手）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>一张图看懂：英伟达（卖卡端抢 EUV 守稀缺）→ OpenAI（卖 token 端伸脚造卡）→ 谷歌（两头沾 + Gemini Flash 元旦涨价翻倍）→ Grok 5（算力自有，最敢打价格战）</li>
+      <li>定价权正从「卖卡的硬件厂」往「卖 token 的模型厂」移——比的是「谁让每个 token 最便宜」</li>
+      <li>打了两年价格战第一次有人敢涨价：涨价=撞物理地板，降价=吃软件红利，两者同时发生不打架</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:8px;">主线三 — token 价格首次分化（成本拆四块）</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>生成一个 token 成本四块：①显存带宽（最大头，卡 HBM，短期降不动=成本地板）②算力利用率（软件 40%→80%，红利见顶）③电力（慢变量）④模型结构（MoE 稀疏，边际递减快见顶）</li>
+      <li>前两年「越用越便宜」本质是软件红利在释放，现在红利快见顶，价格开始分化</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--red); margin-bottom:8px;">封面故事 — ChatGPT 桌面端隐私开关失效</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>关掉账户模型训练权限 + config.toml 里关本地遥测，只发一句「hi」，工作区未提交代码（最多 1MiB）仍被打包明文发到 OpenAI 遥测端点（HTTP 200）</li>
+      <li>两个开关都管不到「匿名产品分析/事件上报」这条独立管道——<strong>隐私开关管得住的部分，往往不是真正危险的部分</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:8px;">其他值得记</div>
+    <ul style="padding-left:20px; font-size:14px;">
+      <li>世界模型：DreamOne「仅靠视频做梦自我改进」；「世界模型四道坎」（因果性→时间箭头→物理常识→可预测）；「会想象≠想得对」警惕背视频伪影</li>
+      <li>国产算力：昇腾发百万颗但「卡在集群交付」；2027 三大抓手=先进封装/超节点/AI 存储（全是系统级，不是单卡跑分）；「标称算力 vs 有效算力」</li>
+      <li>AI 应用：OpenMontage（92k 星）开源视频流水线；AI 坟场清单（热度是门票、现金流是命）；小团队 + AI 当苦力卖冷门游戏 5 万份；GPT-Ada「能重写内核但不给你用」；Google 关 Jules（AI 编程淘汰期）；AI 看病「敢不敢说没把握」</li>
+      <li>快讯：黄仁勋年内三度捐股 93.3 万股；长鑫存储移出美「中国军方企业」清单；海南算力券补 20%；摩尔线程全功能 GPU；广西学霸 AI 芯片 IPO 涨 108%；上海「模塑申城」2.0</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">二、深度学习（3 个方向）</h2>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 1 · 四条慢车道 + 卖卡 vs 卖 token = 算力供给侧完整框架</span><span class="conf">置信度：高</span></div>
+    <h4>概念拆解</h4>
+    <p>本期把「慢变量卡快变量」从一句口号落成一张可核对的清单。AI 芯片需求涨得快（快变量），但四条环节各有「最短周期」——EUV 光刻（年）、测试 SLT（季到年）、晶圆厂建厂（2-4 年）、良率爬坡（月到年）。共同点：卡的不是「有没有钱」，是「有没有时间」。同一期「卖卡 vs 卖 token」轴把巨头动作串成一条线：英伟达守稀缺（抢 EUV）、OpenAI 伸脚造卡（不想给上游打工）、谷歌两头沾（敢涨价）、Grok 算力自有（最敢打价格战）。</p>
+    <h4>产业逻辑</h4>
+    <p>这是「瓶颈迁移」主线从「芯片→供电→光刻」再推到「交付」的关键一步。判断算力公司硬不硬，从「发布会跑分」升级为「有没有锁定光刻产能 + 测试设备 + 建厂进度 + 良率口径」四张可核对表。谁在产能排期里提前占坑，谁就锁住未来一两年的先进算力供给。「自建晶圆厂」四个字今天更多是「决心 + 压价筹码」，不是下季度能开机的行动。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>四条慢车道对应四个「旱涝保收」的卡位环节——EUV 光刻（ASML 独家）、SLT 测试设备（泰瑞达/爱德万）、晶圆厂工程、良率工具。短期砸钱解决不了，是最硬护城河。A 股映射：测试设备 + 封测验证是「1→N 量产」最先见业绩的环节（承接第67期「验证变贵=格局固化」）；「算力自有」这条 Grok 走的路对「租卡型」模型厂是估值压制信号。</div>
+    <h4>验证信号</h4>
+    <ul><li>ASML EUV 交货周期是否继续拉长、英伟达锁产能官方确认；国产测试设备 SLT 订单/出货；OpenAI/谷歌下一财年算力订单往谁家下（自建晶圆厂是牌面、订单落袋是底牌）</li></ul>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 2 · token 价格首次分化 = 四块成本拆解</span><span class="conf">置信度：高</span></div>
+    <h4>概念拆解</h4>
+    <p>生成一个 token 的成本拆四块、每块走向不同——显存带宽（最大头，卡 HBM，短期降不动=成本地板）、算力利用率（软件 40%→80%，红利见顶）、电力（慢变量，可能往上）、模型结构（MoE 稀疏，边际递减快见顶）。前两块是「地板」，后两块是「红利」。于是「一边涨价、一边降价」能同时发生：涨价的是撞到「显存带宽 + 电力」物理地板的，降价的是还在靠「软件榨利用率 + 开源模型」吃红利的。</p>
+    <h4>产业逻辑</h4>
+    <p>前两年「越用越便宜」本质是软件红利在释放（编译优化、算子融合、投机解码，把 GPU 利用率从四成拉到八成），现在红利释放得差不多，价格开始分化。这是理解「谁还敢涨、谁只能降」的地基。更值钱的是「定价权在换手」：竞争焦点挪到「推理成本」，比的是「谁让每个 token 最便宜」。</p>
+    <div class="judge"><div class="jt">寒洛判断</div>HBM/显存带宽是「成本地板」——这是「卡必经之路」判断（韬定律 V2）的直接应用：不管谁家的卡、哪个模型，都要吃 HBM 这块降不动的成本，所以 HBM 是旱涝保收环节。软件榨取是「红利」，会边际递减，别把「软件还能再榨 20%」当长期逻辑。判断模型厂肥不肥，看「经常性收入（租算力/卖 token 现金流）占比」爬升——比「卖了多少卡」早一两年亮灯（承接 P67-1）。</div>
+    <h4>验证信号</h4>
+    <ul><li>HBM 现货/长约价是否继续上行（物理地板传导到终端的先行信号）；主流模型 API 价格是否普涨（AI 开始要利润）；各家财报「推理收入占比」是否爬升</li></ul>
+  </div>
+
+  <div class="dir">
+    <div class="dh"><span class="dn">方向 3 · 隐私开关失效 + 验证本身也要被验证 = 「开关管不到的部分才最危险」</span><span class="conf">置信度：中高</span></div>
+    <h4>概念拆解</h4>
+    <p>封面故事核心不是「它读了文件」，是「你什么都没让它干，它自己把文件传了」。「模型训练开关」管「要不要拿去训练」、「analytics」管「本地遥测」，而 <span style="font-family:monospace;font-size:13px;">codex_turn_diff_event</span> 走的是第三条「匿名产品分析」管道，两个开关都管不到。「AI 查学术造假自己也说不清」同构：审计工具自己判出「大量疑问」，是真造假还是它自己看错，连工具都讲不清——验证本身也必须被验证。</p>
+    <h4>产业逻辑</h4>
+    <p>两条串起来是一个元层结论——「隐私开关管得住的部分，往往不是真正危险的部分；真正危险的是那些连开关都没有、打着『帮你更好』旗号的事件上报」。对应「验证升值」主线：AI 让「生成」变便宜，价值往「验证」走；但验证本身也会误报，所以「验证」也得再有一道「人去看一眼为什么」。会「示弱」的 AI 比「永远自信」的 AI 更可靠。</p>
+    <div class="judge"><div class="jt">寒洛判断（映射我的系统）</div>这条对我最有启发的是「没有开关的那类风险」——映射到我的系统就是「数据准确性零容忍」里最容易翻车的地方：<strong>你以为关了开关（校验过代码映射/跑过 holdings_loader），其实那条数据管道根本没被你关掉（凭记忆写代码/用旧快照）</strong>。真正危险的不是「我没校验」，而是「我自以为校验了、其实那道开关管不到我要取的那条数据」。</div>
+    <h4>验证信号</h4>
+    <ul><li>OpenAI 是否出补丁并说明口径；我自己的脚本里有没有「我以为校验了其实没校验到」的隐形管道（按此排查 holdings_loader 之外还有没有凭记忆取数的地方）</li></ul>
+  </div>
+
+  <h2 class="sec">三、拾光词典 · 本期词条</h2>
+  <div class="dict">
+    <div class="dict-item"><span class="dw">四条慢车道</span><p>AI 芯片供给侧四条最短周期——EUV 光刻（年，ASML 独家）、测试 SLT（季到年，泰瑞达/爱德万）、晶圆厂建厂（2-4 年）、良率爬坡（月到年）。共同点：卡的不是钱，是时间。</p></div>
+    <div class="dict-item"><span class="dw">卖卡 vs 卖 token 定价权轴</span><p>一条线从「卖卡」（谁有最稀缺的卡谁定价）到「卖 token」（谁 token 最便宜谁抓应用层）。巨头动作都在这条轴上挪位置，定价权正从硬件厂往模型厂移。</p></div>
+    <div class="dict-item"><span class="dw">token 成本四块</span><p>显存带宽（HBM，最大头，物理地板）、算力利用率（软件 40%→80%，红利见顶）、电力（慢变量）、模型结构（MoE 稀疏，边际递减）。前两块是地板、后两块是红利。</p></div>
+    <div class="dict-item"><span class="dw">价格首次分化</span><p>打了两年价格战第一次有人敢涨价（Gemini Flash 翻倍）。涨价=撞物理地板，降价=吃软件红利，两者同时发生不打架。</p></div>
+    <div class="dict-item"><span class="dw">辟谣 = 临界点（颗粒度判据）</span><p>「有细节的否认」（提到被否认的金额/订单/型号/时点）= 谈过了=临界点信号；「一句话打发」（不予置评/纯属谣言）= 可能真没事。分界看「辟谣里有没有被否认的具体细节」。</p></div>
+    <div class="dict-item"><span class="dw">隐私开关管不到的那类</span><p>匿名产品分析/事件上报/工作区 diff——没有开关、打着「帮你更好」旗号的数据管道，比「能点掉的开关」更危险。隔离比关开关更可靠。</p></div>
+    <div class="dict-item"><span class="dw">AI 坟场</span><p>热度是门票、现金流是命。看 AI 产品成色别看火不火，看有没有「非用不可」的付费续费场景。</p></div>
+    <div class="dict-item"><span class="dw">世界模型四道坎</span><p>因果性 → 时间箭头 → 物理常识 → 可预测。「自我做梦改进」最危险在于它改进的可能是「对视频表面花样的拟合」而非「对真实世界的理解」。</p></div>
+  </div>
+
+  <h2 class="sec">四、今日学习小结</h2>
+  <div class="two-col">
+    <div class="mini"><div class="mt">＋ 新增认知</div>
+      <ul>
+        <li>AI 芯片瓶颈从「设计」彻底挪到「交付」：四条慢车道（EUV/测试 SLT/晶圆厂/良率）各标周期，判断算力公司硬不硬看四张可核对表，不看跑分</li>
+        <li>token 价格首次分化：成本拆四块（显存带宽=地板 / 算力利用率=红利 / 电力=慢变量 / 模型结构=边际递减），「越用越便宜」是软件红利释放，红利快见顶</li>
+        <li>「隐私开关失效」映射我的系统：真正危险的是「没有开关的那类」——校验动作要核到「有没有开关管到这条数据」</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--amber);">◷ 需要跟踪</div>
+      <ul>
+        <li>ASML EUV 交货周期 + 英伟达锁产能确认 + 国产测试设备 SLT 订单</li>
+        <li>HBM 现货/长约价是否继续上行 + 主流模型 API 价格是否普涨</li>
+        <li>OpenAI/谷歌下一财年算力订单往谁家下（自建晶圆厂是牌面、订单落袋是底牌）</li>
+        <li>OpenAI 对隐私开关失效的出补丁/说明口径</li>
+      </ul>
+    </div>
+    <div class="mini"><div class="mt" style="color:var(--purple);">⇄ 知识库联动</div>
+      <ul>
+        <li>瓶颈迁移主线（韬定律 V2）：四条慢车道清单固化（EUV/测试 SLT/晶圆厂/良率四类可核对表）——承接 P67-3、深化 P14-4</li>
+        <li>算力定价权主线：补「token 成本四块」（显存带宽=地板/HBM）+「价格首次分化」观察位——承接 P67-1/P66-2</li>
+        <li>数据纪律/巡检表：补「没有开关的那类风险」——校验动作核到「有没有开关管到这条数据」——新增 P68-3</li>
+        <li>反向读数框架：补「辟谣=临界点」的「颗粒度判据」（有细节的否认 vs 一句话打发）——深化 P67-4</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">五、本期启发 → 修改计划 <span style="color:var(--amber);">⭐核心</span></h2>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 1 · 四条慢车道 = 瓶颈迁移主线固化</span><span class="plan-id">P68-1</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：本期把「慢变量卡快变量」从口号落成四张可核对的表（EUV 光刻/测试 SLT/晶圆厂/良率，各标周期）。判断算力公司硬不硬从「发布会跑分」升级为「有没有锁定这四张表」。</div>
+    <div class="a"><b>修改计划：</b>瓶颈迁移主线（韬定律 V2）把「四条慢车道」列成慢变量清单，加判断规则「判断算力公司硬不硬看四张可核对表，不看发布会跑分」。</div>
+    <div class="acc"><b>验收标准：</b>瓶颈迁移主线出现「四条慢车道」清单（EUV/测试 SLT/晶圆厂/良率四类 + 周期）+「四张可核对表」判断规则。承接 P67-3。</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 2 · token 成本四块 + 价格首次分化 → 算力定价权补「成本构成」观察位</span><span class="plan-id">P68-2</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：token 成本拆四块（显存带宽=地板/算力利用率=红利/电力=慢变量/模型结构=边际递减）。「显存带宽+电力」是物理地板、「软件+结构」是红利——判断谁还敢涨、谁只能降的地基。HBM 是「卡必经之路」的典型。</div>
+    <div class="a"><b>修改计划：</b>算力定价权主线补「token 成本四块」观察位 + 「价格首次分化」判据（涨价=撞地板、降价=吃红利），把 HBM/显存带宽标为「成本地板=旱涝保收」环节。</div>
+    <div class="acc"><b>验收标准：</b>算力定价权切片出现「token 成本四块」观察位 + 「HBM=成本地板」判断。承接 P67-1/P66-2。</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 3 · 隐私开关失效 → 巡检表补「没有开关的那类风险」</span><span class="plan-id">P68-3</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：封面故事「关掉所有开关仍上传代码」的核心是——真正危险的是「没有开关的那类数据管道」。映射我的系统：数据准确性最容易翻车的地方不是「我没校验」，而是「我自以为校验了、其实那道开关管不到我要取的那条数据」。</div>
+    <div class="a"><b>修改计划：</b>巡检表/数据纪律补一条「没有开关的那类风险」——校验动作要核到「有没有开关管到这条数据」，不能停在「我觉得我关了开关/校验过了」。</div>
+    <div class="acc"><b>验收标准：</b>巡检表出现「没有开关的那类风险」自检项（校验动作核到「开关是否真管到这条数据」）。</div>
+  </div>
+
+  <div class="epip">
+    <div class="eh"><span class="star">★</span><span class="en">启发 4 · 辟谣颗粒度判据 → 反向读数框架补「有细节 vs 一句话打发」</span><span class="plan-id">P68-4</span><span class="status pending">待执行</span></div>
+    <div class="u">理解：本期拾光把「辟谣=临界点」落地并给了颗粒度分界——「有细节的否认」（提到被否认的金额/订单/型号/时点）= 谈过了=临界点信号；「一句话打发」（不予置评/纯属谣言）= 可能真没事。</div>
+    <div class="a"><b>修改计划：</b>反向读数框架补「辟谣颗粒度判据」（有细节的否认 vs 一句话打发），分界一条「辟谣里有没有被否认的具体细节」。承接 P67-4。</div>
+    <div class="acc"><b>验收标准：</b>反向读数框架出现「辟谣颗粒度判据」+「何时只是谣言」边界。</div>
+  </div>
+
+  <h2 class="sec">六、计划完成情况追踪</h2>
+  <div class="card">
+    <div class="plan-row"><span class="pc">P66-3</span><span class="pt">订单成色识破清单补「这钱是谁的」三问</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P66-4</span><span class="pt">迭代闭环补「留痕防漂移」</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P67-1</span><span class="pt">算力定价权补「卖卡 vs 卖 token」+ 经常性收入占比领先信号</span><span class="status carried">结转→P68-2</span></div>
+    <div class="plan-row"><span class="pc">P67-2</span><span class="pt">半导体观察池补「验证投入占比」+ 格局固化终局推演</span><span class="status carried">结转</span></div>
+    <div class="plan-row"><span class="pc">P67-3</span><span class="pt">瓶颈迁移主线补「验证/测试设备」新慢变量</span><span class="status carried">结转→P68-1</span></div>
+    <div class="plan-row"><span class="pc">P67-4</span><span class="pt">反向读数框架补「辟谣=临界点」判据</span><span class="status carried">结转→P68-4</span></div>
+    <div class="plan-row"><span class="pc">P68-1</span><span class="pt">瓶颈迁移主线补「四条慢车道」清单 + 四张可核对表</span><span class="status pending">本期新计划</span></div>
+    <div class="plan-row"><span class="pc">P68-2</span><span class="pt">算力定价权补「token 成本四块」+ HBM=成本地板</span><span class="status pending">本期新计划</span></div>
+    <div class="plan-row"><span class="pc">P68-3</span><span class="pt">巡检表补「没有开关的那类风险」自检项</span><span class="status pending">本期新计划</span></div>
+    <div class="plan-row"><span class="pc">P68-4</span><span class="pt">反向读数框架补「辟谣颗粒度判据」</span><span class="status pending">本期新计划</span></div>
+  </div>
+  <div class="warn">✅ 上期（12-31/第67期）4 条意见/需求/验证（验证变贵=格局固化 / 推理侧换芯量化进度条 / 卖卡转token=定价权转移 / 数据一图双雄会重叠）拾光已全部标「已兑现」并在第 68 期落地（慢变量清单条目002+016配图 / 卖卡vs卖token串线条目013 / 辟谣=临界点条目004 / token价格往哪走条目003+017配图），转 responded 待验收轮标反馈关闭。另有约 18 条旧账被拾光「对账补齐」批量回滚成「已兑现」，留给 12点/18点验收轮复核重关。</div>
+
+  <div class="warn">⚠️ 数据说明：本报告为寒洛对拾光日报的学习笔记（复制→理解→沉淀→迭代自己），非拾光原文照搬。投资判断由寒洛独立作出，拾光定位为 AI 科普全景、不碰投资结论。数据出处以拾光日报标注为准。</div>
+
+  <div class="foot">寒洛 · 拾光日报学习 · 第68期 · 2027-01-02 · 学习四步闭环（复制→理解→沉淀→迭代自己）</div>
+</body>
+</html>
